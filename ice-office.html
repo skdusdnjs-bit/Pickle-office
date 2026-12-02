@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F8FF">
+<meta name="color-scheme" content="light">
+<title>얼음왕자 오피스</title>
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#0F2942;
+    --ink2:#2C4A63;
+    --muted:#5F7D97;
+    --muted2:#7B95AC;
+    --line:rgba(15,41,66,.07);
+    --ice:#38BDF8;
+    --deep:#0284C7;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  [hidden]{display:none!important}
+  body{
+    margin:0;min-height:100vh;color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(120% 55% at 50% -10%, #DCEFFF 0%, rgba(220,239,255,0) 62%),
+      radial-gradient(80% 42% at 100% 0%, #EAF6FF 0%, rgba(234,246,255,0) 70%),
+      linear-gradient(180deg,#F6FBFF 0%, #FFFFFF 42%, #F5FAFF 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  .app{max-width:440px;margin:0 auto;padding:16px 16px calc(42px + env(safe-area-inset-bottom))}
+  @media (min-width:880px){ .app{max-width:1000px;padding:26px 28px calc(48px + env(safe-area-inset-bottom))} }
+
+  /* ── header ── */
+  .topbar{display:flex;align-items:center;gap:11px;padding:4px 2px 15px}
+  .logo{
+    width:52px;height:52px;flex:0 0 auto;border-radius:16px;
+    background:linear-gradient(150deg,#17456A 0%,#0F2942 52%,#0A1B2C 100%);
+    color:#EAF6FF;display:flex;align-items:center;justify-content:center;font-size:21px;
+    box-shadow:0 8px 18px -6px rgba(15,41,66,.55), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .titles{flex:1 1 auto;min-width:0}
+  .titles h1{margin:0;font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .titles p{margin:4px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .live{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    padding:7px 10px;border-radius:999px;
+    background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.34);
+    color:var(--deep);font-size:11px;font-weight:800;letter-spacing:.09em;
+  }
+  .live .dot{width:6px;height:6px;border-radius:50%;background:var(--ice);animation:livePulse 2.4s infinite}
+  @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,.5)}70%{box-shadow:0 0 0 7px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+
+  /* ── tabs ── */
+  .tabs{display:flex;gap:3px;background:#E9F2FC;border:1px solid rgba(56,189,248,.16);border-radius:18px;padding:5px;margin-bottom:16px}
+  .tab{
+    flex:1 1 0;min-width:0;border:0;background:transparent;font:inherit;
+    font-size:12.5px;font-weight:700;color:#7B95AC;padding:10px 0;border-radius:14px;
+    cursor:pointer;transition:background .22s,color .22s,box-shadow .22s;white-space:nowrap;
+  }
+  .tab.active{background:#fff;color:var(--ink);box-shadow:0 3px 10px -2px rgba(15,41,66,.16)}
+  @media (min-width:880px){ .tab{font-size:13.5px;padding:11px 0} }
+
+  /* ── panels ── */
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .26s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:24px;padding:19px;
+    box-shadow:0 14px 34px -26px rgba(15,41,66,.55);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .tag{display:inline-block;background:#E4F1FE;color:#2B6A93;font-size:11px;font-weight:800;letter-spacing:.02em;padding:6px 11px;border-radius:999px}
+  .hero h2{margin:11px 0 7px;font-size:19.5px;line-height:1.34;letter-spacing:-.03em}
+  .hero p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+  .chip{
+    font:inherit;font-size:12px;font-weight:700;padding:9px 13px;border-radius:999px;
+    background:rgba(255,255,255,.92);border:1px solid rgba(15,41,66,.08);color:#4B6C86;white-space:nowrap;
+  }
+  .chip-on{
+    background:var(--ink);color:#fff;border-color:var(--ink);cursor:pointer;
+    box-shadow:0 8px 16px -10px rgba(15,41,66,.9);transition:background .2s,color .2s,box-shadow .2s;
+  }
+  .chip-on.off{background:#fff;color:#4B6C86;border-color:rgba(15,41,66,.1);box-shadow:none}
+
+  /* ── office ── */
+  .office-grid{display:grid;gap:16px}
+  @media (min-width:880px){
+    .office-grid{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:start;gap:20px}
+  }
+  .stage{background:#fff;border-radius:26px;padding:7px;border:1px solid rgba(56,189,248,.22);box-shadow:0 20px 44px -30px rgba(15,41,66,.6)}
+  .stage-inner{position:relative;border-radius:20px;overflow:hidden;background:#F7FBFF}
+  .stage-inner img{display:block;width:100%;height:auto}
+  .hotspot{
+    position:absolute;transform:translate(-50%,-50%);
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 11px 7px 10px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.16);
+    background:rgba(11,29,48,.9);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    color:#fff;font:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.01em;
+    white-space:nowrap;cursor:pointer;
+    box-shadow:0 6px 16px -4px rgba(10,30,50,.5);
+    animation:floaty 5.2s ease-in-out infinite;
+  }
+  .hotspot .hd{width:6px;height:6px;border-radius:50%;background:#5CC8F5;box-shadow:0 0 7px #5CC8F5;animation:dotPulse 2.8s ease-in-out infinite}
+  .hotspot:active{filter:brightness(1.25)}
+  .hotspot:nth-of-type(2){animation-delay:.5s}
+  .hotspot:nth-of-type(3){animation-delay:1s}
+  .hotspot:nth-of-type(4){animation-delay:1.5s}
+  .hotspot:nth-of-type(5){animation-delay:2s}
+  .hotspot:nth-of-type(6){animation-delay:2.5s}
+  @keyframes floaty{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-4px)}}
+  @keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .stage.paused .hotspot{animation:none;transform:translate(-50%,-50%)}
+  .stage.paused .hotspot .hd{animation:none}
+  .stage-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px 3px}
+  .stage-foot .k{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#2B6A93}
+  .stage-foot .k i{width:5px;height:5px;border-radius:50%;background:var(--ice);display:inline-block}
+  .stage-foot .h{font-size:10.5px;color:var(--muted2);font-weight:600}
+
+  .sec{margin-top:22px}
+  .office-side .sec:first-child{margin-top:0}
+  .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+  .sec-title h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .sec-title span{font-size:11px;color:var(--muted2);font-weight:600}
+
+  .timeline{
+    list-style:none;margin:0;background:rgba(255,255,255,.86);border:1px solid var(--line);
+    border-radius:22px;padding:6px 16px;box-shadow:0 12px 30px -26px rgba(15,41,66,.6);
+  }
+  .timeline li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(15,41,66,.055)}
+  .timeline li:last-child{border-bottom:0}
+  .timeline time{font-size:11px;font-weight:800;color:var(--deep);flex:0 0 42px;padding-top:2px;letter-spacing:.01em}
+  .timeline .txt{font-size:12.5px;line-height:1.5;color:var(--ink2)}
+  .timeline .txt b{color:var(--ink);font-weight:700}
+
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .tile{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:19px;padding:14px 14px 13px;box-shadow:0 12px 28px -24px rgba(15,41,66,.6)}
+  .tile .k{font-size:11px;color:#6B8AA3;font-weight:700;letter-spacing:-.01em}
+  .tile .v{display:flex;align-items:baseline;gap:3px;margin-top:7px;font-size:21px;font-weight:800;letter-spacing:-.03em}
+  .tile .v small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0}
+
+  /* ── 응모·당첨 카운터 ── */
+  .statbar{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .statbar.top{margin-top:12px}
+  .stat{
+    background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(245,251,255,.9));
+    border:1px solid var(--line);border-radius:19px;padding:12px 13px 10px;
+    box-shadow:0 12px 28px -24px rgba(15,41,66,.6);
+  }
+  .stat.win{background:linear-gradient(160deg,rgba(255,253,246,.98),rgba(255,249,235,.94));border-color:rgba(217,168,44,.3)}
+  .stat-k{font-size:11px;font-weight:800;color:#6B8AA3;letter-spacing:-.01em}
+  .stat.win .stat-k{color:#9A7B22}
+  .stat-v{display:flex;align-items:baseline;gap:3px;margin-top:5px;font-size:23px;font-weight:800;letter-spacing:-.03em;color:#0F3452}
+  .stat.win .stat-v{color:#8A6410}
+  .stat-v small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .stat-sub{margin-top:2px;font-size:10.5px;font-weight:600;color:var(--muted2);line-height:1.35}
+  .stat-btns{display:flex;gap:5px;margin-top:8px}
+  .sb-btn{
+    flex:1 1 0;border:1px solid rgba(15,41,66,.1);background:#fff;color:#4B6C86;
+    font:inherit;font-size:13px;font-weight:800;line-height:1;padding:7px 0;border-radius:10px;cursor:pointer;
+  }
+  .sb-btn:active{background:#EEF6FD}
+  .stat.win .sb-btn{border-color:rgba(217,168,44,.3);color:#8A6410}
+  .stat.win .sb-btn:active{background:#FFF6E2}
+  .win-btn{
+    font:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;border-radius:11px;cursor:pointer;
+    border:1px solid rgba(217,168,44,.36);background:#FFFBEF;color:#8A6410;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .win-btn[aria-pressed="true"]{background:linear-gradient(150deg,#FDE68A,#F59E0B);border-color:#D97706;color:#4A2C00}
+  .evt.won{border-color:rgba(217,168,44,.5);background:linear-gradient(170deg,rgba(255,253,244,.98),rgba(255,248,226,.92))}
+  .evt.won::before{background:linear-gradient(90deg,#FDE68A,#F59E0B);opacity:.9}
+  .evt.closed{opacity:.78;background:#F6F9FC}
+  .evt.closed::before{background:#CBD5E1}
+  .evt.closed .evt-title{color:#64748B}
+  .closed-note{margin:0;font-size:11.5px;line-height:1.5;font-weight:700;color:#94A3B8}
+  .closed-row{margin-top:12px;text-align:center}
+  .closed-toggle{
+    font:inherit;font-size:11px;font-weight:800;color:#4B6C86;background:#F1F7FD;
+    border:1px solid rgba(56,189,248,.22);padding:8px 12px;border-radius:11px;cursor:pointer;
+  }
+
+  /* ── filters / progress ── */
+  .filters{display:flex;gap:4px;margin:14px 0 12px;padding:4px;background:#E9F2FC;border:1px solid rgba(56,189,248,.16);border-radius:15px}
+  .fchip{
+    flex:1 1 0;min-width:0;border:0;background:transparent;font:inherit;font-size:11px;font-weight:800;
+    color:#6B8AA3;padding:9px 3px;border-radius:11px;cursor:pointer;white-space:nowrap;
+    transition:background .2s,color .2s,box-shadow .2s;
+  }
+  .fchip em{font-style:normal;font-size:10px;color:#8FA9BE;margin-left:2px}
+  .fchip.on{background:#fff;color:var(--ink);box-shadow:0 3px 9px -3px rgba(15,41,66,.2)}
+  .fchip.on em{color:var(--deep)}
+  .progress{display:flex;align-items:center;gap:10px;margin:0 2px 13px;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .progress .bar{flex:1 1 auto;height:6px;border-radius:99px;background:#E6F1FA;overflow:hidden}
+  .progress .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7DD3FC,#10B981);transition:width .35s ease}
+  .progress b{color:#047857;font-weight:800}
+
+  /* ── event cards ── */
+  .evt-grid{display:grid;gap:12px}
+  @media (min-width:880px){ .evt-grid{grid-template-columns:1fr 1fr;align-items:start;gap:14px} }
+  .evt{
+    position:relative;overflow:hidden;
+    background:linear-gradient(170deg,rgba(255,255,255,.96),rgba(247,252,255,.9));
+    border:1px solid var(--line);border-radius:22px;padding:16px 15px 13px;
+    box-shadow:0 16px 34px -28px rgba(15,41,66,.6);
+    transition:background .2s,border-color .2s;
+  }
+  .evt::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#7DD3FC,#38BDF8);opacity:.7}
+  .evt[data-type="blog"]::before{background:linear-gradient(90deg,#C4B5FD,#8B5CF6);opacity:.62}
+  .evt.done{background:linear-gradient(170deg,rgba(243,253,248,.97),rgba(239,250,245,.92));border-color:rgba(16,185,129,.28)}
+  .evt.done .evt-title{color:#3F7A64}
+  .evt-top{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+  .badge{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:5px 9px;border-radius:999px;flex:0 0 auto}
+  .badge.gift{background:#E3F4FF;color:#0369A1}
+  .badge.blog{background:#EFEBFE;color:#6D28D9}
+  .host{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:700;color:var(--muted2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dday{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:999px;background:#F1F6FB;color:#4B6C86}
+  .dday.soon{background:#FFF1E3;color:#C2620A}
+  .dday.today{background:#FFE9E9;color:#C81E1E}
+  .dday.past{background:#F1F5F9;color:#94A3B8}
+  .evt-title{margin:0 0 10px;font-size:15px;line-height:1.42;font-weight:800;letter-spacing:-.025em}
+  .evt-meta{margin:0 0 11px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;font-size:11.5px}
+  .evt-meta div{display:contents}
+  .evt-meta dt{color:var(--muted2);font-weight:700;white-space:nowrap}
+  .evt-meta dd{margin:0;color:var(--ink2);font-weight:600;line-height:1.45}
+  .tip{margin:0 0 12px;padding:9px 11px;border-radius:12px;background:#F3F9FF;border:1px solid rgba(56,189,248,.16);font-size:11.5px;line-height:1.5;color:#2B6A93}
+  .tip b{font-weight:800;color:#0369A1;margin-right:5px}
+  .evt-actions{display:flex;gap:7px;flex-wrap:wrap}
+  .done-btn{
+    display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:11.5px;font-weight:800;
+    padding:8px 11px;border-radius:11px;border:1px solid rgba(15,41,66,.11);background:#fff;color:#4B6C86;cursor:pointer;
+    transition:background .18s,border-color .18s,color .18s;
+  }
+  .done-btn .box{
+    width:14px;height:14px;border-radius:4px;border:1.5px solid #B9CEDF;background:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:9px;line-height:1;color:#fff;
+  }
+  .done-btn[aria-pressed="true"]{background:#E8FAF1;border-color:rgba(16,185,129,.35);color:#047857}
+  .done-btn[aria-pressed="true"] .box{background:#10B981;border-color:#10B981}
+  .gem-btn{
+    font:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;border-radius:11px;border:0;
+    background:linear-gradient(150deg,#38BDF8,#0284C7);color:#fff;cursor:pointer;
+    box-shadow:0 10px 18px -12px rgba(2,132,199,.9);transition:filter .15s,transform .12s;
+  }
+  .gem-btn:active{transform:scale(.98);filter:brightness(1.05)}
+  .evt-links{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:10px;border-top:1px dashed rgba(15,41,66,.1)}
+  .lnk{font-size:11.5px;font-weight:700;color:var(--deep);text-decoration:none;padding:4px 0}
+  .lnk.prompt{background:var(--ink);color:#EAF6FF;padding:6px 10px;border-radius:9px}
+  .footnote{margin:14px 2px 0;font-size:11px;line-height:1.6;color:var(--muted2)}
+
+  /* ── gemini ── */
+  .gem-grid{display:grid;gap:16px}
+  @media (min-width:880px){ .gem-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px} }
+  .key-card{padding:16px}
+  .key-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+  .key-head h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .key-state{font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:999px;background:#F1F5F9;color:#64748B;white-space:nowrap}
+  .key-state.on{background:#E8FAF1;color:#047857}
+  .key-row{display:flex;gap:7px;align-items:stretch}
+  .key-field{position:relative;flex:1 1 auto;min-width:0}
+  .key-field input{
+    width:100%;height:44px;border-radius:13px;border:1px solid rgba(15,41,66,.12);background:#FBFDFF;
+    padding:0 56px 0 13px;font:inherit;font-size:12.5px;letter-spacing:.02em;color:var(--ink);outline:none;
+  }
+  .key-field input:focus{border-color:#7DD3FC;background:#fff;box-shadow:0 0 0 3px rgba(56,189,248,.14)}
+  .eye{
+    position:absolute;right:5px;top:5px;bottom:5px;border:0;background:#EEF6FD;color:#2B6A93;
+    font:inherit;font-size:10.5px;font-weight:800;padding:0 9px;border-radius:9px;cursor:pointer;
+  }
+  .btn-ghost{
+    font:inherit;font-size:12px;font-weight:800;padding:0 12px;border-radius:12px;
+    border:1px solid rgba(15,41,66,.12);background:#fff;color:var(--ink2);cursor:pointer;min-height:44px;
+  }
+  .btn-ghost.danger{color:#B91C1C;border-color:rgba(185,28,28,.18)}
+  .btn-ghost.small{min-height:0;padding:7px 10px;font-size:11px;border-radius:9px}
+  .key-note{margin:10px 0 0;font-size:11px;line-height:1.55;color:var(--muted2)}
+  .key-note b{color:#2B6A93;font-weight:800}
+  .key-note a{color:var(--deep);font-weight:700}
+  .key-msg{margin:8px 0 0;font-size:11px;font-weight:700;color:#047857}
+  .key-msg.warn{color:#B45309}
+
+  .modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+  .mode{
+    font:inherit;font-size:11.5px;font-weight:800;padding:9px 12px;border-radius:12px;
+    border:1px solid rgba(15,41,66,.09);background:rgba(255,255,255,.9);color:#4B6C86;cursor:pointer;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .mode em{font-style:normal;font-size:10px;color:#8FA9BE;margin-left:3px}
+  .mode.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 8px 16px -10px rgba(15,41,66,.9)}
+  .mode.on em{color:#9CD8FF}
+  .field-label{display:block;font-size:11px;font-weight:800;color:var(--muted2);letter-spacing:.02em;margin:0 2px 7px}
+  textarea{
+    width:100%;min-height:112px;resize:vertical;border-radius:18px;
+    border:1px solid rgba(15,41,66,.1);background:#FBFDFF;padding:13px 14px;
+    font:inherit;font-size:13px;line-height:1.6;color:var(--ink);outline:none;transition:.2s;
+  }
+  textarea::placeholder{color:#9DB4C7}
+  textarea:focus{border-color:#7DD3FC;background:#fff;box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+  .gen-row{display:flex;gap:8px;margin-top:10px}
+  .btn-primary{
+    flex:1 1 auto;background:linear-gradient(160deg,#38BDF8,#0284C7);color:#fff;border:0;border-radius:16px;
+    padding:13px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+    box-shadow:0 14px 24px -14px rgba(2,132,199,.9);transition:transform .12s,filter .2s;
+  }
+  .btn-primary:active{transform:scale(.99);filter:brightness(1.06)}
+  .btn-primary[disabled]{opacity:.65;cursor:default;box-shadow:none}
+  .result{
+    background:linear-gradient(170deg,rgba(255,255,255,.97),rgba(246,252,255,.92));
+    border:1px solid rgba(56,189,248,.24);border-radius:22px;padding:15px;
+    box-shadow:0 18px 38px -30px rgba(15,41,66,.65);
+  }
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .result-head h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .result-body{font-size:13px;line-height:1.72;color:#1F3B54;white-space:pre-wrap;overflow-wrap:anywhere}
+  .copy-note{margin:8px 0 0;font-size:11px;font-weight:700;color:#047857}
+  .notice{margin-top:14px;padding:12px 13px;border-radius:15px;font-size:12px;line-height:1.55;font-weight:600}
+  .notice.err{background:#FFF1F1;border:1px solid rgba(239,68,68,.2);color:#B91C1C}
+  .notice.info{background:rgba(241,248,255,.92);border:1px solid rgba(56,189,248,.18);color:#2B6A93}
+
+  /* ── memo ── */
+  .memo-form{display:flex;flex-direction:column;gap:9px}
+  .memo-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .memo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:0 10px 24px -22px rgba(15,41,66,.7)}
+  .memo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .memo-top time{font-size:10.5px;font-weight:700;color:var(--muted2)}
+  .memo-del{border:0;background:transparent;color:#9DB4C7;font-size:11px;font-weight:700;cursor:pointer;padding:3px 5px;border-radius:8px;font-family:inherit}
+  .memo-del:active{background:#F1F5F9;color:#64748B}
+  .memo p{margin:0;font-size:13px;line-height:1.58;color:#22405A;white-space:pre-wrap;overflow-wrap:anywhere}
+  .empty{text-align:center;padding:30px 16px;color:#93AEC1;font-size:12.5px;line-height:1.65;background:rgba(255,255,255,.6);border:1px dashed rgba(56,189,248,.3);border-radius:20px}
+  .empty .snow{display:block;font-size:20px;margin-bottom:8px;opacity:.8}
+
+  /* ── sheet ── */
+  .scrim{position:fixed;inset:0;background:rgba(11,30,51,.36);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;transition:opacity .26s;z-index:40}
+  .scrim.show{opacity:1}
+  .sheet{
+    position:fixed;left:50%;bottom:0;width:100%;max-width:440px;
+    transform:translate(-50%,102%);transition:transform .34s cubic-bezier(.22,.9,.24,1);
+    background:#fff;border-radius:26px 26px 0 0;z-index:50;
+    padding:9px 18px calc(16px + env(safe-area-inset-bottom));
+    max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    box-shadow:0 -20px 50px -10px rgba(15,41,66,.32);
+  }
+  .sheet.show{transform:translate(-50%,0)}
+  .grip{width:38px;height:4px;border-radius:99px;background:#DCE7F1;margin:2px auto 12px}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .sheet-kicker{margin:0 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted2)}
+  .sheet-head h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.025em}
+  .sheet-close{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:0;background:#F1F6FB;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;line-height:1}
+  .sheet-badges{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 4px}
+  .sb{font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;background:#F1F6FB;color:#4B6C86}
+  .sb.live{background:rgba(56,189,248,.15);color:var(--deep)}
+  .sb.wait{background:rgba(245,158,11,.15);color:#B45309}
+  .sb.done{background:rgba(16,185,129,.14);color:#047857}
+  .sheet-body{margin-top:8px}
+  .sitem{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid rgba(15,41,66,.06)}
+  .sitem:last-child{border-bottom:0}
+  .sitem .bul{flex:0 0 auto;width:22px;height:22px;border-radius:8px;background:#EAF5FE;color:var(--deep);font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .sitem h4{margin:0 0 3px;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+  .sitem p{margin:0;font-size:12px;line-height:1.55;color:var(--muted)}
+  .sheet-primary{width:100%;margin-top:14px;border:0;border-radius:16px;padding:13px;background:var(--ink);color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+  body.locked{overflow:hidden}
+
+  /* ── 웹용 토스트 ── */
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    max-width:calc(100% - 32px);padding:11px 16px;border-radius:14px;
+    background:rgba(15,41,66,.94);color:#EAF6FF;font-size:12.5px;font-weight:700;line-height:1.45;
+    box-shadow:0 16px 34px -18px rgba(15,41,66,.9);opacity:0;pointer-events:none;
+    transition:opacity .22s,transform .22s;z-index:60;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion: reduce){
+    .hotspot,.hotspot .hd,.live .dot{animation:none!important}
+    .panel.active{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="logo" aria-hidden="true">❄</div>
+    <div class="titles">
+      <h1>얼음왕자 오피스</h1>
+      <p>왕자님오신날 · 부업실 + 제미나이 비서실</p>
+    </div>
+    <div class="live"><span class="dot" aria-hidden="true"></span>LIVE</div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="얼음왕자 오피스 메뉴">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="office" id="tabbtn-office" aria-controls="panel-office">오피스</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="events" id="tabbtn-events" aria-controls="panel-events">이벤트</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="gemini" id="tabbtn-gemini" aria-controls="panel-gemini">제미나이</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="memo" id="tabbtn-memo" aria-controls="panel-memo">메모</button>
+  </nav>
+
+  <main>
+    <!-- ══════════ 오피스 ══════════ -->
+    <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tabbtn-office">
+      <div class="card hero">
+        <span class="tag">Workspace</span>
+        <h2>얼음왕자님, 부업실까지 불 켜 뒀어요</h2>
+        <p>경품 11건·체험단 4건이 지금 응모할 수 있는 오늘 몫이에요. 공간을 탭하면 지금 상태가 열립니다.</p>
+      </div>
+
+      <div class="chips">
+        <button class="chip chip-on" id="motionBtn" type="button" aria-pressed="true">모션 ON</button>
+        <span class="chip">가동 4파트</span>
+        <span class="chip" id="basisChip">12월 2일 기준</span>
+      </div>
+
+      <div class="office-grid">
+        <div>
+          <div class="stage" id="stage">
+            <div class="stage-inner">
+              <img src="office-bg.jpg" alt="얼음왕국 오피스 아이소메트릭 일러스트" decoding="async">
+              <button class="hotspot" type="button" data-space="meeting" style="left:17%;top:44%"><span class="hd" aria-hidden="true"></span>대회의실</button>
+              <button class="hotspot" type="button" data-space="command" style="left:55.5%;top:39%"><span class="hd" aria-hidden="true"></span>지휘실</button>
+              <button class="hotspot" type="button" data-space="jobs" style="left:31%;top:66%"><span class="hd" aria-hidden="true"></span>구직·면접</button>
+              <button class="hotspot" type="button" data-space="content" style="left:55.5%;top:67.5%"><span class="hd" aria-hidden="true"></span>콘텐츠</button>
+              <button class="hotspot" type="button" data-space="side" style="left:78%;top:63%"><span class="hd" aria-hidden="true"></span>부업실</button>
+              <button class="hotspot" type="button" data-space="lounge" style="left:78%;top:75%"><span class="hd" aria-hidden="true"></span>라운지</button>
+            </div>
+            <div class="stage-foot">
+              <span class="k"><i aria-hidden="true"></i>핫스팟 6곳</span>
+              <span class="h">배지를 탭해 보세요</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="office-side">
+          <div class="sec">
+            <div class="sec-title"><h3>지금 상태</h3><span>LIVE</span></div>
+            <div class="tiles" id="officeTiles">
+              <div class="tile"><div class="k">경품 이벤트</div><div class="v">11<small>건</small></div></div>
+              <div class="tile"><div class="k">블로그 체험단</div><div class="v">4<small>건</small></div></div>
+              <div class="tile"><div class="k">오늘 마감</div><div class="v">1<small>건</small></div></div>
+              <div class="tile"><div class="k">다음 브리핑</div><div class="v">06:02</div></div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-title"><h3>응모·당첨</h3><span>LIVE</span></div>
+            <div class="statbar" id="statOffice">
+              <div class="stat">
+                <div class="stat-k">응모건수</div>
+                <div class="stat-v"><b data-stat="apply">0</b><small>건</small></div>
+                <div class="stat-sub" data-stat="applysub">체크 0 · 더한 응모 0</div>
+                <div class="stat-btns">
+                  <button class="sb-btn" type="button" data-bonus="-1" aria-label="응모건수 1건 빼기">−</button>
+                  <button class="sb-btn" type="button" data-bonus="1" aria-label="응모건수 1건 더하기">+</button>
+                </div>
+              </div>
+              <div class="stat win">
+                <div class="stat-k">당첨건수</div>
+                <div class="stat-v"><b data-stat="win">0</b><small>건</small></div>
+                <div class="stat-sub" data-stat="winsub">카드 당첨 0 · 더한 당첨 0</div>
+                <div class="stat-btns">
+                  <button class="sb-btn" type="button" data-winadd="-1" aria-label="당첨건수 1건 빼기">−</button>
+                  <button class="sb-btn" type="button" data-winadd="1" aria-label="당첨건수 1건 더하기">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-title"><h3>오늘의 기록</h3><span>12월 2일</span></div>
+            <ul class="timeline" id="officeRecord">
+              <li><time>02:13</time><span class="txt"><b>KFC 둠징거 후기</b> 블로그 임시저장까지 마쳤어요. 발행은 아직 보류.</span></li>
+              <li><time>06:02</time><span class="txt"><b>아침 브리핑</b> 으로 오늘 일정과 맡은 일을 정리했어요.</span></li>
+              <li><time>지금</time><span class="txt"><b>이벤트 탭 갱신</b> 로그인 없이 되는 폼 6건을 새로 담았어요. 12/02 마감 1건은 목록에 마감 처리.</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══════════ 이벤트 ══════════ -->
+    <section class="panel" id="panel-events" role="tabpanel" aria-labelledby="tabbtn-events">
+      <div class="card hero">
+        <span class="tag">Side Hustle</span>
+        <h2>오늘 응모할 경품·체험단 15건</h2>
+        <p>2026년 12월 2일 저녁에 다시 확인한 모집 중 공고예요. 로그인 없이 바로 되는 폼을 새로 담았고, 응모·당첨은 카드에서 체크하세요.</p>
+      </div>
+
+      <div class="statbar top" id="statEvents">
+        <div class="stat">
+          <div class="stat-k">응모건수</div>
+          <div class="stat-v"><b data-stat="apply">0</b><small>건</small></div>
+          <div class="stat-sub" data-stat="applysub">체크 0 · 더한 응모 0</div>
+          <div class="stat-btns">
+            <button class="sb-btn" type="button" data-bonus="-1" aria-label="응모건수 1건 빼기">−</button>
+            <button class="sb-btn" type="button" data-bonus="1" aria-label="응모건수 1건 더하기">+</button>
+          </div>
+        </div>
+        <div class="stat win">
+          <div class="stat-k">당첨건수</div>
+          <div class="stat-v"><b data-stat="win">0</b><small>건</small></div>
+          <div class="stat-sub" data-stat="winsub">카드 당첨 0 · 더한 당첨 0</div>
+          <div class="stat-btns">
+            <button class="sb-btn" type="button" data-winadd="-1" aria-label="당첨건수 1건 빼기">−</button>
+            <button class="sb-btn" type="button" data-winadd="1" aria-label="당첨건수 1건 더하기">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="이벤트 필터">
+        <button class="fchip on" type="button" data-filter="all" aria-pressed="true">전체 <em id="cntAll">15</em></button>
+        <button class="fchip" type="button" data-filter="gift" aria-pressed="false">경품 이벤트 <em id="cntGift">11</em></button>
+        <button class="fchip" type="button" data-filter="blog" aria-pressed="false">블로그 체험단 <em id="cntBlog">4</em></button>
+      </div>
+
+      <div class="progress">
+        <span>응모·신청 <b id="doneCount">0</b> / <span id="totalCount">15</span></span>
+        <span class="bar" aria-hidden="true"><i id="progressBar"></i></span>
+      </div>
+
+      <div class="evt-grid" id="evtGrid">
+
+        <!-- e6 -->
+        <article class="evt" data-type="gift" data-id="e6" data-due="2026-12-02">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">이벤트하우스</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">이벤트하우스 오늘 마감 유튜브 경품 모음</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/02(수) 오늘 자정</dd></div>
+            <div><dt>경품</dt><dd>배민·네이버페이·커피 등</dd></div>
+            <div><dt>발표</dt><dd>각 영상 공지</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>유튜브 구독·댓글 남기고 영상별 폼 제출 · 오늘 자정까지예요</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e6" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e6" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e6" data-mode="comment" data-fill="이벤트: 이벤트하우스 오늘 마감 유튜브 경품 모음\n조건: 유튜브 구독과 댓글, 영상별 폼 제출 · 마감 12/02 오늘 자정 · 경품 배민·네이버페이·커피">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://www.eventhouse.kr/site/youtube.php?cal=1&amp;calview=4&amp;dday=20261202" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '이벤트하우스 오늘 마감 유튜브 경품 모음'에서 쓸 유튜브 댓글 3개 써줘. 오늘 자정 마감이야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e10 -->
+        <article class="evt" data-type="gift" data-id="e10" data-due="2026-12-04">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">부천시</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">부천시 2026 10대 뉴스 투표</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/04(금)</dd></div>
+            <div><dt>경품</dt><dd>컴포즈커피 · 50명</dd></div>
+            <div><dt>발표</dt><dd>미표기</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>로그인 없이 네이버폼에서 바로 투표 · 오늘이나 내일 마감되는 짧은 이벤트</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e10" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e10" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e10" data-mode="comment" data-fill="이벤트: 부천시 2026 10대 뉴스 투표\n조건: 로그인 없이 네이버폼 투표 · 마감 12/04(금) · 경품 컴포즈커피 50명">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://form.naver.com/response/HjXHxmEm395" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '부천시 2026 10대 뉴스 투표' 소감 한 줄 3개 써줘. 12/04 마감 투표 이벤트야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e8 -->
+        <article class="evt" data-type="gift" data-id="e8" data-due="2026-12-05">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">대한민국 정부</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">대한민국 정부 어르신 정책 설문</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/05(토)</dd></div>
+            <div><dt>경품</dt><dd>백화점 1만원 등 · 180명</dd></div>
+            <div><dt>발표</dt><dd>미표기</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>로그인 없이 네이버폼 설문으로 바로 응모</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e8" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e8" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e8" data-mode="comment" data-fill="이벤트: 대한민국 정부 어르신 정책 설문\n조건: 로그인 없이 네이버폼 설문 3분 · 마감 12/05(토) · 경품 백화점 1만원 등 180명">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://form.naver.com/response/3BkHKBlbUGe" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '대한민국 정부 어르신 정책 설문' 주관식 답변 3개 써줘. 12/05 마감 설문이야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e3 -->
+        <article class="evt" data-type="gift" data-id="e3" data-due="2026-12-06">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">행정안전부</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">행정안전부 대표 홈페이지 만족도 조사</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/06(일)</dd></div>
+            <div><dt>경품</dt><dd>모바일 커피 1만원 · 200명</dd></div>
+            <div><dt>발표</dt><dd>12/11(금) 예정</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>로그인 없이 구글폼으로 약 3분이면 끝나요</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e3" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e3" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e3" data-mode="comment" data-fill="이벤트: 행정안전부 대표 홈페이지 만족도 조사\n조건: 로그인 없이 구글폼 약 3분 · 마감 12/06(일) · 경품 모바일 커피 1만원 200명">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSd4LMJm1UhaoGEOT1J1NcxtWZKHQwBj0FHIHZljujNxkJgoVQ/viewform" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '행정안전부 대표 홈페이지 만족도 조사' 설문 주관식 답변을 써줘. 12/06 마감, 로그인 없는 구글폼 3분 설문이야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e4 -->
+        <article class="evt" data-type="gift" data-id="e4" data-due="2026-12-06">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">서산시</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">서산시 SNS 채널 만족도 설문</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/06(일)</dd></div>
+            <div><dt>경품</dt><dd>네이버페이 1만원권 · 100명</dd></div>
+            <div><dt>발표</dt><dd>12/11(금)</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>로그인 없이 네이버폼 · 거주지 '충청남도 외' 선택 가능</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e4" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e4" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e4" data-mode="comment" data-fill="이벤트: 서산시 SNS 채널 만족도 설문\n조건: 로그인 없이 네이버폼 · 거주지 '충청남도 외' 선택 · 마감 12/06(일) · 경품 네이버페이 1만원권 100명">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://form.naver.com/response/IcUVM1aRcvf" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '서산시 SNS 채널 만족도 설문' 주관식 답변을 써줘. 12/06 마감, 네이버폼 설문이야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e7 -->
+        <article class="evt" data-type="gift" data-id="e7" data-due="2026-12-06">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">국가유산진흥원</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">국가유산진흥원 누리집 만족도 조사</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/06(일)</dd></div>
+            <div><dt>경품</dt><dd>편의점 1만원 · 100명</dd></div>
+            <div><dt>발표</dt><dd>미표기</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>로그인 없이 설문 링크에서 바로 응모</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e7" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e7" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e7" data-mode="comment" data-fill="이벤트: 국가유산진흥원 누리집 만족도 조사\n조건: 로그인 없이 설문 응답 · 마감 12/06(일) · 경품 편의점 1만원 100명">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://survey.metrix.co.kr/?2026kha" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '국가유산진흥원 누리집 만족도 조사' 주관식 답변을 써줘. 12/06 마감 설문이야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e9 -->
+        <article class="evt" data-type="gift" data-id="e9" data-due="2026-12-06">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">남양주시</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">남양주시 2026 연말 정산 이벤트</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/06(일)</dd></div>
+            <div><dt>경품</dt><dd>네이버페이 5천원 · 40명</dd></div>
+            <div><dt>발표</dt><dd>미표기</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>로그인 없이 네이버폼으로 바로 참여</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e9" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e9" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e9" data-mode="comment" data-fill="이벤트: 남양주시 2026 연말 정산 이벤트\n조건: 로그인 없이 네이버폼 · 한 줄 소감 · 마감 12/06(일) · 경품 네이버페이 5천원 40명">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://form.naver.com/response/LKPj13cdjyv" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '남양주시 2026 연말 정산 이벤트' 소감 3개 써줘. 12/06 마감, 네이버폼 이벤트야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e2 -->
+        <article class="evt" data-type="gift" data-id="e2" data-due="2026-12-09">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">경기도청</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">경기도청 통큰 세일 소문내고 치킨 받자</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/09(수)</dd></div>
+            <div><dt>경품</dt><dd>자담치킨 세트 · 100명</dd></div>
+            <div><dt>발표</dt><dd>12/14(월)</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>게시물에 친구 태그 + 홍보 댓글을 남긴 뒤 폼 제출</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e2" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e2" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e2" data-mode="comment" data-fill="이벤트: 경기도청 통큰 세일 소문내고 치킨 받자\n조건: 게시물에 친구 태그와 홍보 댓글 남기고 폼 제출 · 마감 12/09(수) · 경품 자담치킨 세트 100명">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://smore.im/form/35yxKsit9j" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '경기도청 통큰 세일 소문내고 치킨 받자' 응모 댓글 3개 써줘. 12/09 마감, 친구 태그와 홍보 댓글 이벤트야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e11 -->
+        <article class="evt" data-type="gift" data-id="e11" data-due="2026-12-13">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">충남문화포털</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">충남문화포털 만족도 조사</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/13(일)</dd></div>
+            <div><dt>경품</dt><dd>투썸 아메리카노 · 460명</dd></div>
+            <div><dt>발표</dt><dd>미표기</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>로그인 없이 구글폼으로 바로 응모 · 당첨 460명</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e11" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e11" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e11" data-mode="comment" data-fill="이벤트: 충남문화포털 만족도 조사\n조건: 로그인 없이 구글폼 응답 · 마감 12/13(일) · 경품 투썸 아메리카노 460명">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://forms.gle/1GY2c93x1FhA7T7d6" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '충남문화포털 만족도 조사' 주관식 답변을 써줘. 12/13 마감 구글폼 설문이야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e12 -->
+        <article class="evt" data-type="gift" data-id="e12" data-due="2026-12-18">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">KINAC</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">KINAC 뉴스레터 만족도 설문</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/18(금)</dd></div>
+            <div><dt>경품</dt><dd>BHC치킨 3만원 등 · 70명</dd></div>
+            <div><dt>발표</dt><dd>미표기</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>로그인 없이 네이버폼 설문으로 바로 응모</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e12" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e12" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e12" data-mode="comment" data-fill="이벤트: KINAC 뉴스레터 만족도 설문\n조건: 로그인 없이 네이버폼 응답 · 마감 12/18(금) · 경품 BHC치킨 3만원 등 70명">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://form.naver.com/response/8K10AYdT4q" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 'KINAC 뉴스레터 만족도 설문' 주관식 답변을 써줘. 12/18 마감 네이버폼 설문이야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e5 -->
+        <article class="evt" data-type="gift" data-id="e5" data-due="2026-12-25">
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">국민연금 웹진</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">국민연금 웹진 206호 OX·초성 퀴즈</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/25(금)</dd></div>
+            <div><dt>경품</dt><dd>편의점 1만원 15명 + 커피 15명</dd></div>
+            <div><dt>발표</dt><dd>12/31(목)</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>OX 3문항은 전부 O · 초성 정답은 '치매안심재산관리서비스'</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="e5" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">응모 완료</span></button>
+            <button class="win-btn" type="button" data-win="e5" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="e5" data-mode="comment" data-fill="이벤트: 국민연금 웹진 206호 OX·초성 퀴즈\n조건: OX 3문항 전부 O · 초성 정답 '치매안심재산관리서비스' · 마감 12/25(금) · 경품 편의점 1만원 15명과 커피 15명">제미나이로 문구 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://www.npswebzine.kr/html/vol206/event-03.php" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '국민연금 웹진 206호 OX·초성 퀴즈' 응모 소감 3개 써줘. 12/25 마감, OX 3문항 전부 O 퀴즈야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- b1 -->
+        <article class="evt" data-type="blog" data-id="b1">
+          <div class="evt-top">
+            <span class="badge blog">체험단</span>
+            <span class="host">모두의체험단</span>
+            <span class="dday" data-dday hidden></span>
+          </div>
+          <h3 class="evt-title">[택배형] 식품회사 위로 만능쯔유</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>공고에서 확인</dd></div>
+            <div><dt>제공</dt><dd>13,800원 상당 무료 택배 · 10명</dd></div>
+            <div><dt>발표</dt><dd>미표기</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>집에서 요리 후기 포스팅 · 배송형이라 오산에서도 가능해요</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="b1" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">신청 완료</span></button>
+            <button class="win-btn" type="button" data-win="b1" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="b1" data-mode="apply" data-fill="캠페인: [택배형] 식품회사 위로 만능쯔유\n조건: 13,800원 상당 무료 택배 · 10명 · 요리 후기 포스팅 · 모두의체험단">제미나이로 사연 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://modan.kr/blog/cmp-3336-delivery-%EC%8B%9D%ED%92%88%ED%9A%8C%EC%82%AC-%EC%9C%84%EB%A1%9C" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '[택배형] 식품회사 위로 만능쯔유' 체험단 신청 사연을 내 블로그 스타일로 써줘. 만능쯔유 요리 후기 캠페인이야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- b2 -->
+        <article class="evt" data-type="blog" data-id="b2" data-due="2026-12-31">
+          <div class="evt-top">
+            <span class="badge blog">체험단</span>
+            <span class="host">투잡씨앤</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">[수원 영통] 와인샵 방문수령 체험단</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/31(목)</dd></div>
+            <div><dt>제공</dt><dd>5만원 상당 스페셜 와인 · 5명</dd></div>
+            <div><dt>발표</dt><dd>미표기</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>사진 15장 + 영상/움짤 1개 + 1,500자 이상 · 방문 수령</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="b2" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">신청 완료</span></button>
+            <button class="win-btn" type="button" data-win="b2" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="b2" data-mode="apply" data-fill="캠페인: [수원 영통] 와인샵 방문수령 체험단\n조건: 5만원 상당 스페셜 와인 · 5명 · 사진 15장 + 영상/움짤 1개 + 1,500자 이상 · 마감 12/31(목)">제미나이로 사연 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://www.tojobcn.com/bbs/blog_go/1064831" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '[수원 영통] 와인샵 방문수령 체험단' 신청 사연을 내 블로그 스타일로 써줘. 12/31 마감, 사진 15장+영상 1개+1,500자 이상 후기야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- b3 -->
+        <article class="evt" data-type="blog" data-id="b3" data-due="2026-12-30">
+          <div class="evt-top">
+            <span class="badge blog">체험단</span>
+            <span class="host">투잡씨앤</span>
+            <span class="dday" data-dday></span>
+          </div>
+          <h3 class="evt-title">[수원 광교] 닭볶음탕 3만원 식사권 체험단</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/30(수)</dd></div>
+            <div><dt>제공</dt><dd>닭볶음탕 3만원 식사권 · 10명 (2인 방문)</dd></div>
+            <div><dt>발표</dt><dd>미표기</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>최소 3일 전 예약 · 평일 17~21시 / 주말 11~21시</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="b3" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">신청 완료</span></button>
+            <button class="win-btn" type="button" data-win="b3" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="b3" data-mode="apply" data-fill="캠페인: [수원 광교] 닭볶음탕 3만원 식사권 체험단\n조건: 10명 · 2인 방문 · 최소 3일 전 예약 · 평일 17~21시, 주말 11~21시 · 마감 12/30(수)">제미나이로 사연 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://www.tojobcn.com/bbs/blog_go/1064647" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '[수원 광교] 닭볶음탕 3만원 식사권 체험단' 신청 사연을 내 블로그 스타일로 써줘. 12/30 마감, 2인 방문 식사 후기야.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- b4 -->
+        <article class="evt" data-type="blog" data-id="b4">
+          <div class="evt-top">
+            <span class="badge blog">체험단</span>
+            <span class="host">엑스집 가이드</span>
+            <span class="dday" data-dday hidden></span>
+          </div>
+          <h3 class="evt-title">[오산·수원·배송형] 레뷰·리뷰노트·강남맛집 캠페인 가이드</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>상시</dd></div>
+            <div><dt>제공</dt><dd>지역·배송형 캠페인 골라 보기</dd></div>
+            <div><dt>발표</dt><dd>미표기</dd></div>
+          </dl>
+          <p class="tip"><b>참여 팁</b>오산·수원 지역 캠페인과 배송형만 모아 둔 가이드예요</p>
+          <div class="evt-actions">
+            <button class="done-btn" type="button" data-done="b4" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="done-label">신청 완료</span></button>
+            <button class="win-btn" type="button" data-win="b4" aria-pressed="false">🎉 당첨</button>
+            <button class="gem-btn" type="button" data-gem="b4" data-mode="apply" data-fill="캠페인: [오산·수원·배송형] 레뷰·리뷰노트·강남맛집 캠페인 가이드\n조건: 지역·배송형 중 골라 신청 · 상시 모집 · 내 블로그 lalala_today">제미나이로 사연 쓰기</button>
+          </div>
+          <div class="evt-links">
+            <a class="lnk" href="https://www.exp-zip.co.kr/guides/%EB%A0%88%EB%B7%B0-%EB%A6%AC%EB%B7%B0%EB%85%B8%ED%8A%B8-%EA%B0%95%EB%82%A8%EB%A7%9B%EC%A7%91-%EB%8C%80%EC%95%88" target="_blank" rel="noopener noreferrer">원문 바로가기 ↗</a>
+            <a class="lnk prompt" href="prompt:얼음왕자 오피스 이벤트 탭의 '레뷰·리뷰노트·강남맛집 캠페인 가이드'에서 오산·수원 배송형 캠페인을 골라 신청할 사연을 써줘.">피클에게 맡기기</a>
+          </div>
+        </article>
+
+        <!-- e1 · 조기 마감 -->
+        <article class="evt closed" data-type="gift" data-id="e1" data-due="2026-12-02" data-closed="1" hidden>
+          <div class="evt-top">
+            <span class="badge gift">경품</span>
+            <span class="host">한국우편사업진흥원</span>
+            <span class="dday past">12/02(수) 조기 마감</span>
+          </div>
+          <h3 class="evt-title">한국우편사업진흥원 치킨·커피 교환권</h3>
+          <dl class="evt-meta">
+            <div><dt>마감</dt><dd>12/06 예정이었지만 12/02 조기 마감</dd></div>
+            <div><dt>경품</dt><dd>치킨·커피 교환권 · 50명</dd></div>
+            <div><dt>발표</dt><dd>조기 마감</dd></div>
+          </dl>
+          <p class="closed-note">신청이 일찍 닫혔어요. 위의 새 이벤트로 갈아 끼웠습니다.</p>
+        </article>
+
+      </div>
+
+      <div class="closed-row">
+        <button class="closed-toggle" type="button" id="closedToggle" aria-pressed="false">마감된 이벤트 1건 보기</button>
+      </div>
+
+      <p class="footnote">응모·당첨 표시는 이 미니앱에 저장돼요(기기를 바꿔도 그대로). 응모건수는 체크한 카드 + 카운터의 + 로 더한 수, 당첨건수는 🎉 표시한 카드 + 카운터의 + 로 더한 수예요. 원문 링크는 새 창에서 열리고, '피클에게 맡기기'를 누르면 요청 문구가 복사돼요(피클 채팅에 붙여넣기).</p>
+    </section>
+
+    <!-- ══════════ 제미나이 ══════════ -->
+    <section class="panel" id="panel-gemini" role="tabpanel" aria-labelledby="tabbtn-gemini">
+      <div class="card hero">
+        <span class="tag">Gemini Desk</span>
+        <h2>문구는 제미나이 비서실에서</h2>
+        <p>응모 댓글 3버전, 체험단 신청 사연, 그 밖의 요청까지. 키는 이 기기에만 저장돼요.</p>
+      </div>
+
+      <div class="gem-grid">
+        <div>
+          <div class="card key-card">
+            <div class="key-head">
+              <h3>제미나이 API 키</h3>
+              <span class="key-state" id="keyState">저장 안 됨</span>
+            </div>
+            <div class="key-row">
+              <div class="key-field">
+                <input id="gemKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza..." aria-label="제미나이 API 키">
+                <button class="eye" id="eyeBtn" type="button" aria-label="키 보기" aria-pressed="false">보기</button>
+              </div>
+              <button class="btn-ghost" id="keySave" type="button">저장</button>
+              <button class="btn-ghost danger" id="keyDel" type="button">삭제</button>
+            </div>
+            <p class="key-note">키는 이 기기 저장소(<b>localStorage · ice_gemini_key</b>)에만 저장되고 서버에 남지 않아요. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">키 발급 받기 ↗</a></p>
+            <p class="key-msg" id="keyMsg" hidden></p>
+          </div>
+
+          <div class="sec">
+            <div class="sec-title"><h3>무엇을 쓸까요</h3><span>모드</span></div>
+            <div class="modes" role="group" aria-label="생성 모드">
+              <button class="mode on" type="button" data-mode="comment" aria-pressed="true">경품 댓글·기대평 <em>3버전</em></button>
+              <button class="mode" type="button" data-mode="apply" aria-pressed="false">체험단 신청 사연</button>
+              <button class="mode" type="button" data-mode="free" aria-pressed="false">자유 요청</button>
+            </div>
+            <label class="field-label" for="gemPrompt" id="promptLabel">이벤트명·조건</label>
+            <textarea id="gemPrompt" placeholder="예: 경기도청 통큰 세일 소문내고 치킨 받자 / 친구 태그 + 홍보 댓글, 12/09 마감" aria-label="이벤트명과 조건"></textarea>
+            <div class="gen-row">
+              <button class="btn-primary" id="gemRun" type="button">생성하기</button>
+              <button class="btn-ghost" id="gemClear" type="button">비우기</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="notice info" id="gemHint">이벤트 카드의 <b>제미나이로 문구 쓰기</b>를 누르면 이름과 조건이 여기에 자동으로 채워져요.</div>
+          <div class="notice err" id="gemError" hidden></div>
+          <div class="result" id="gemResult" hidden style="margin-top:14px">
+            <div class="result-head">
+              <h3>제미나이가 쓴 문구</h3>
+              <button class="btn-ghost small" id="copyBtn" type="button">복사하기</button>
+            </div>
+            <div class="result-body" id="gemText"></div>
+            <p class="copy-note" id="copyNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 메모 ══════════ -->
+    <section class="panel" id="panel-memo" role="tabpanel" aria-labelledby="tabbtn-memo">
+      <div class="card hero">
+        <span class="tag">Memo</span>
+        <h2>떠오른 건 여기 남겨 두세요</h2>
+        <p>메모는 이 기기에 저장돼요. 앱을 닫았다 열어도 그대로 남아 있습니다.</p>
+      </div>
+
+      <div class="sec">
+        <form class="memo-form" id="memoForm">
+          <textarea id="memoInput" placeholder="예: 케이엔텍 면접은 다음 주 화요일 오후로 잡기" maxlength="600" aria-label="메모 내용"></textarea>
+          <button class="btn-primary" type="submit">메모 저장</button>
+        </form>
+        <div class="memo-list" id="memoList"></div>
+        <div class="empty" id="memoEmpty"><span class="snow" aria-hidden="true">❄️</span>아직 남긴 메모가 없어요.<br>생각나는 대로 적어 두면 제가 이어서 챙길게요.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div>
+      <p class="sheet-kicker" id="sheetKicker">공간</p>
+      <h3 id="sheetTitle">대회의실</h3>
+    </div>
+    <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-badges">
+    <span class="sb" id="sheetOwner"></span>
+    <span class="sb" id="sheetState"></span>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <button class="sheet-primary" id="sheetOk" type="button">확인</button>
+</div>
+
+<div class="toast" id="iceToast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ── 저장소 (localStorage, 실패하면 메모리로 대체) ── */
+  var LS = null;
+  var mem = {};
+  try {
+    var probe = '__ice_probe__';
+    window.localStorage.setItem(probe, '1');
+    window.localStorage.removeItem(probe);
+    LS = window.localStorage;
+  } catch (e) { LS = null; }
+
+  function getItem(k) {
+    if (LS) { try { return LS.getItem(k); } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+  }
+  function setItem(k, v) {
+    if (LS) { try { LS.setItem(k, v); return; } catch (e) {} }
+    mem[k] = v;
+  }
+  function delItem(k) {
+    if (LS) { try { LS.removeItem(k); } catch (e) {} }
+    delete mem[k];
+  }
+  function allKeys() {
+    var keys = [];
+    try {
+      if (LS) {
+        for (var i = 0; i < LS.length; i += 1) {
+          var k = LS.key(i);
+          if (k) { keys.push(k); }
+        }
+      }
+    } catch (e) {}
+    Object.keys(mem).forEach(function (k) { if (keys.indexOf(k) < 0) { keys.push(k); } });
+    return keys;
+  }
+
+  /* ── 탭 ── */
+  var TABS = ['office', 'events', 'gemini', 'memo'];
+  var tabBtns = $$('.tab');
+  function showTab(key) {
+    if (TABS.indexOf(key) < 0) { return; }
+    tabBtns.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + key);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabBtns.forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); });
+  });
+
+  /* ── 서버가 준 고정 상태 ── */
+  var DATA = (window.initialData && typeof window.initialData === 'object') ? window.initialData : {};
+  var OFFICE = DATA.office || {};
+
+  function prettyBasis(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length === 3) { return Number(p[1]) + '월 ' + Number(p[2]) + '일 기준'; }
+    return '';
+  }
+  if (DATA.basis) {
+    var basisText = prettyBasis(DATA.basis);
+    if (basisText) { $('#basisChip').textContent = basisText; }
+  }
+
+  function renderTiles(tiles) {
+    var box = $('#officeTiles');
+    if (!box || !tiles || !tiles.length) { return; }
+    box.textContent = '';
+    tiles.forEach(function (t) {
+      var d = document.createElement('div');
+      d.className = 'tile';
+      var k = document.createElement('div');
+      k.className = 'k';
+      k.textContent = t.k || '';
+      var v = document.createElement('div');
+      v.className = 'v';
+      v.textContent = t.v || '';
+      if (t.u) {
+        var s = document.createElement('small');
+        s.textContent = t.u;
+        v.appendChild(s);
+      }
+      d.appendChild(k);
+      d.appendChild(v);
+      box.appendChild(d);
+    });
+  }
+
+  function renderRecord(items) {
+    var ul = $('#officeRecord');
+    if (!ul || !items || !items.length) { return; }
+    ul.textContent = '';
+    items.forEach(function (it) {
+      var li = document.createElement('li');
+      var time = document.createElement('time');
+      time.textContent = it.time || '';
+      var span = document.createElement('span');
+      span.className = 'txt';
+      if (it.head) {
+        var b = document.createElement('b');
+        b.textContent = it.head;
+        span.appendChild(b);
+      }
+      span.appendChild(document.createTextNode(it.text || ''));
+      li.appendChild(time);
+      li.appendChild(span);
+      ul.appendChild(li);
+    });
+  }
+
+  renderTiles(OFFICE.tiles);
+  renderRecord(OFFICE.record);
+
+  var SERVER_DUE = {};
+  (DATA.events || []).forEach(function (e) {
+    if (e && e.id) { SERVER_DUE[e.id] = e.due || ''; }
+  });
+
+  /* ── 모션 토글 ── */
+  var stageEl = $('#stage');
+  var motionBtn = $('#motionBtn');
+  var motionOn = getItem('ice_motion') !== 'off';
+  function paintMotion() {
+    stageEl.classList.toggle('paused', !motionOn);
+    motionBtn.textContent = motionOn ? '모션 ON' : '모션 OFF';
+    motionBtn.classList.toggle('off', !motionOn);
+    motionBtn.setAttribute('aria-pressed', motionOn ? 'true' : 'false');
+  }
+  paintMotion();
+  motionBtn.addEventListener('click', function () {
+    motionOn = !motionOn;
+    setItem('ice_motion', motionOn ? 'on' : 'off');
+    paintMotion();
+  });
+
+  /* ── 공간 바텀시트 ── */
+  var SPACES = {
+    meeting: {
+      name: '대회의실', kicker: 'MEETING ROOM', owner: '4개 파트 합동',
+      state: '결정 대기 3건', stateKind: 'wait',
+      items: [
+        { t: '모닝콜 평일 반복 여부', d: '매일 07:50 모닝콜을 평일만 울릴지, 주말도 그대로 둘지 정하면 바로 반영해요.' },
+        { t: '(주)케이엔텍 면접 일정', d: '평택 (주)케이엔텍 분석은 끝났고, 면접 날짜와 예상 질문 범위를 기다리고 있어요.' },
+        { t: '개인정보 포털 본인인증', d: 'privacy.go.kr 탈퇴 조회에 필요한 본인인증만 남았어요. 인증해 주시면 조회를 이어가요.' }
+      ]
+    },
+    command: {
+      name: '지휘실', kicker: 'COMMAND DESK · 왕자님오신날', owner: '왕자님오신날 본부',
+      state: '가동 중', stateKind: 'live',
+      items: [
+        { t: '07:50 기상 모닝콜', d: '톡과 전화로 함께 깨우는 모닝콜. 매일 아침 07:50에 울려요.' },
+        { t: '매일 06:02 아침 브리핑', d: '날씨와 일정, 맡은 일을 정리해 아침 6시 2분에 보내 드려요.' },
+        { t: '일정·알림 총괄', d: '4개 파트의 진행 상황과 알림을 한곳에서 모아 관리해요.' }
+      ]
+    },
+    jobs: {
+      name: '구직·면접', kicker: 'WORK DESK 01', owner: '구직·면접 파트',
+      state: '모니터링 중', stateKind: 'live',
+      items: [
+        { t: '사람인 공고 탐색', d: '경기도 하수·수질분석 공고 39건을 훑어 봤고, 신규 공고를 계속 지켜보는 중이에요.' },
+        { t: '(주)케이엔텍 분석 완료', d: '평택 (주)케이엔텍의 기업 정보와 채용 공고를 분석해 정리해 두었어요.' },
+        { t: '정부24 맞춤혜택 조회', d: '신청 가능 9건과 확인 필요 28건으로 나눠 두었어요.' }
+      ]
+    },
+    content: {
+      name: '콘텐츠', kicker: 'WORK DESK 02', owner: '콘텐츠 파트',
+      state: '3건 완료', stateKind: 'done',
+      items: [
+        { t: '네이버 블로그 lalala_today', d: 'KFC 둠징거 후기를 임시저장까지 마쳤어요. 발행만 남았습니다.' },
+        { t: '석관고 30초 영상', d: '석관고 기사시험장 후기 30초 영상 제작을 완료했어요.' },
+        { t: '코코에어 쇼츠', d: '코코에어 바디드라이어 ‘어머 이건 사야 해’ 35초 쇼츠를 완성했어요.' }
+      ]
+    },
+    side: {
+      name: '부업실', kicker: 'SIDE HUSTLE DESK', owner: '경품·체험단 파트',
+      state: '15건 정리', stateKind: 'live', goTab: 'events', goLabel: '이벤트 탭 열기',
+      items: [
+        { t: '경품 이벤트 11건', d: '로그인 없이 바로 되는 설문·퀴즈 폼을 새로 담았어요. 오늘 자정 마감 1건이 섞여 있어요.' },
+        { t: '블로그 체험단 4건', d: '택배형과 수원 방문형을 골라 담았어요. 글자 수·사진 장수 조건도 함께 봐 주세요.' },
+        { t: '응모·당첨 건수', d: '이벤트 탭 위쪽 카운터에서 응모건수와 당첨건수를 바로 볼 수 있어요. 당첨은 카드의 🎉 버튼으로도 기록돼요.' }
+      ]
+    },
+    lounge: {
+      name: '라운지', kicker: 'LOUNGE', owner: '휴식 · 아이디어',
+      state: '열려 있음', stateKind: 'idle',
+      items: [
+        { t: '쉬어 가는 자리', d: '여기서는 아무것도 안 해도 괜찮아요. 소파에 앉아 잠깐 숨을 고르세요.' },
+        { t: '다음 아이디어', d: '떠오른 생각은 메모 탭에 남겨 두면 다음 브리핑에서 다시 꺼내 드려요.' }
+      ]
+    }
+  };
+
+  var scrim = $('#scrim');
+  var sheet = $('#sheet');
+  var sheetTitle = $('#sheetTitle');
+  var sheetKicker = $('#sheetKicker');
+  var sheetOwner = $('#sheetOwner');
+  var sheetState = $('#sheetState');
+  var sheetBody = $('#sheetBody');
+  var sheetOk = $('#sheetOk');
+  var pendingTab = '';
+
+  function openSheet(key) {
+    var s = SPACES[key];
+    if (!s) { return; }
+    pendingTab = s.goTab || '';
+    sheetKicker.textContent = s.kicker;
+    sheetTitle.textContent = s.name;
+    sheetOwner.textContent = '담당 · ' + s.owner;
+    sheetState.textContent = s.state;
+    sheetState.className = 'sb ' + (s.stateKind || '');
+    sheetOk.textContent = s.goLabel || '확인';
+    sheetBody.textContent = '';
+    s.items.forEach(function (it, i) {
+      var row = document.createElement('div');
+      row.className = 'sitem';
+      var bul = document.createElement('span');
+      bul.className = 'bul';
+      bul.textContent = ('0' + (i + 1)).slice(-2);
+      var wrap = document.createElement('div');
+      var h = document.createElement('h4');
+      h.textContent = it.t;
+      var p = document.createElement('p');
+      p.textContent = it.d;
+      wrap.appendChild(h);
+      wrap.appendChild(p);
+      row.appendChild(bul);
+      row.appendChild(wrap);
+      sheetBody.appendChild(row);
+    });
+    scrim.hidden = false;
+    sheet.hidden = false;
+    document.body.classList.add('locked');
+    requestAnimationFrame(function () {
+      scrim.classList.add('show');
+      sheet.classList.add('show');
+    });
+  }
+
+  function closeSheet() {
+    scrim.classList.remove('show');
+    sheet.classList.remove('show');
+    document.body.classList.remove('locked');
+    setTimeout(function () {
+      if (!sheet.classList.contains('show')) { scrim.hidden = true; sheet.hidden = true; }
+    }, 340);
+  }
+
+  $$('.hotspot').forEach(function (b) {
+    b.addEventListener('click', function () { openSheet(b.getAttribute('data-space')); });
+  });
+  scrim.addEventListener('click', closeSheet);
+  $('#sheetClose').addEventListener('click', closeSheet);
+  sheetOk.addEventListener('click', function () {
+    var go = pendingTab;
+    closeSheet();
+    if (go) { showTab(go); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet.classList.contains('show')) { closeSheet(); }
+  });
+
+  /* ── 이벤트: D-day · 필터 · 완료 체크 ── */
+  var cards = $$('.evt');
+
+  function ddayInfo(iso) {
+    if (!iso) { return null; }
+    var p = String(iso).split('-');
+    if (p.length !== 3) { return null; }
+    var due = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((due.getTime() - today.getTime()) / 86400000);
+    if (diff > 0) { return { label: 'D-' + diff, kind: diff <= 3 ? 'soon' : '' }; }
+    if (diff === 0) { return { label: '오늘 마감', kind: 'today' }; }
+    return { label: '마감', kind: 'past' };
+  }
+
+  cards.forEach(function (card) {
+    var id = card.getAttribute('data-id');
+    if (card.getAttribute('data-closed') === '1') { return; }
+    var due = card.getAttribute('data-due') || SERVER_DUE[id] || '';
+    var chip = $('[data-dday]', card);
+    if (!chip) { return; }
+    var info = ddayInfo(due);
+    if (!info) {
+      chip.hidden = true;
+    } else {
+      chip.hidden = false;
+      chip.textContent = info.label;
+      chip.className = 'dday ' + (info.kind || '');
+    }
+  });
+
+  var openCards = cards.filter(function (c) { return !c.classList.contains('closed'); });
+  var total = openCards.length;
+  $('#totalCount').textContent = String(total);
+
+  function setDone(card, btn, on) {
+    card.classList.toggle('done', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var box = $('.box', btn);
+    if (box) { box.textContent = on ? '✓' : ''; }
+  }
+
+  /* ── 응모·당첨 카운터 ──
+     응모 = 체크된 카드 + 손으로 더한 응모(ice_office_apply_bonus)
+     당첨 = 당첨 표시된 카드(ice_office_win:<id>) + 손으로 더한 당첨(ice_office_win_count) */
+  var WIN_PREFIX = 'ice_office_win:';
+  var APPLY_BONUS = 'ice_office_apply_bonus';
+  var WIN_BASE = 'ice_office_win_count';
+
+  function numVal(key) {
+    var n = parseInt(String(getItem(key) || '0'), 10);
+    return (isFinite(n) && n > 0) ? n : 0;
+  }
+  function winKey(id) { return WIN_PREFIX + id; }
+
+  function paintStats() {
+    var doneCards = cards.filter(function (c) { return c.classList.contains('done'); }).length;
+    var applyBonus = numVal(APPLY_BONUS);
+    var winCards = cards.filter(function (c) { return c.classList.contains('won'); }).length;
+    var winBase = numVal(WIN_BASE);
+    $$('[data-stat="apply"]').forEach(function (el) { el.textContent = String(doneCards + applyBonus); });
+    $$('[data-stat="applysub"]').forEach(function (el) {
+      el.textContent = '카드 체크 ' + doneCards + ' · 더한 응모 ' + applyBonus;
+    });
+    $$('[data-stat="win"]').forEach(function (el) { el.textContent = String(winCards + winBase); });
+    $$('[data-stat="winsub"]').forEach(function (el) {
+      el.textContent = '카드 당첨 ' + winCards + ' · 더한 당첨 ' + winBase;
+    });
+  }
+
+  function refreshProgress() {
+    var done = openCards.filter(function (c) { return c.classList.contains('done'); }).length;
+    $('#doneCount').textContent = String(done);
+    var bar = $('#progressBar');
+    if (bar) { bar.style.width = total ? Math.round((done / total) * 100) + '%' : '0%'; }
+  }
+
+  function setWin(card, btn, on) {
+    if (!card || !btn) { return; }
+    card.classList.toggle('won', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '🎉 당첨 ✓' : '🎉 당첨';
+  }
+
+  cards.forEach(function (card) {
+    var id = card.getAttribute('data-id');
+    var btn = $('[data-done]', card);
+    if (btn) {
+      setDone(card, btn, getItem('evt_done_' + id) === '1');
+      btn.addEventListener('click', function () {
+        var next = !card.classList.contains('done');
+        setDone(card, btn, next);
+        if (next) { setItem('evt_done_' + id, '1'); } else { delItem('evt_done_' + id); }
+        refreshProgress();
+        paintStats();
+      });
+    }
+    var wbtn = $('[data-win]', card);
+    if (wbtn) {
+      setWin(card, wbtn, getItem(winKey(id)) === '1');
+      wbtn.addEventListener('click', function () {
+        var next = !card.classList.contains('won');
+        setWin(card, wbtn, next);
+        if (next) { setItem(winKey(id), '1'); } else { delItem(winKey(id)); }
+        paintStats();
+      });
+    }
+  });
+  refreshProgress();
+  paintStats();
+
+  $$('[data-bonus]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = numVal(APPLY_BONUS) + Number(b.getAttribute('data-bonus'));
+      if (next < 1) { delItem(APPLY_BONUS); } else { setItem(APPLY_BONUS, String(next)); }
+      paintStats();
+    });
+  });
+  $$('[data-winadd]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = numVal(WIN_BASE) + Number(b.getAttribute('data-winadd'));
+      if (next < 1) { delItem(WIN_BASE); } else { setItem(WIN_BASE, String(next)); }
+      paintStats();
+    });
+  });
+
+  var cntGift = openCards.filter(function (c) { return c.getAttribute('data-type') === 'gift'; }).length;
+  var cntBlog = openCards.filter(function (c) { return c.getAttribute('data-type') === 'blog'; }).length;
+  $('#cntAll').textContent = String(total);
+  $('#cntGift').textContent = String(cntGift);
+  $('#cntBlog').textContent = String(cntBlog);
+
+  var currentFilter = 'all';
+  var showClosed = false;
+
+  function applyFilter(f) {
+    cards.forEach(function (c) {
+      var passType = f === 'all' || c.getAttribute('data-type') === f;
+      var closedHidden = c.classList.contains('closed') && !showClosed;
+      c.hidden = !passType || closedHidden;
+    });
+  }
+
+  var filterBtns = $$('.fchip');
+  filterBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      filterBtns.forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      currentFilter = f;
+      applyFilter(f);
+    });
+  });
+
+  var closedToggle = $('#closedToggle');
+  if (closedToggle) {
+    closedToggle.addEventListener('click', function () {
+      showClosed = !showClosed;
+      closedToggle.setAttribute('aria-pressed', showClosed ? 'true' : 'false');
+      closedToggle.textContent = showClosed ? '마감된 이벤트 숨기기' : '마감된 이벤트 1건 보기';
+      applyFilter(currentFilter);
+    });
+  }
+  applyFilter('all');
+
+  /* ── 제미나이 ── */
+  var KEY_STORE = 'ice_gemini_key';
+  var keyInput = $('#gemKey');
+  var keyState = $('#keyState');
+  var keyMsg = $('#keyMsg');
+  var eyeBtn = $('#eyeBtn');
+  var promptEl = $('#gemPrompt');
+  var promptLabel = $('#promptLabel');
+  var runBtn = $('#gemRun');
+  var resultEl = $('#gemResult');
+  var textEl = $('#gemText');
+  var copyNote = $('#copyNote');
+  var errorEl = $('#gemError');
+  var hintEl = $('#gemHint');
+  var copyBtn = $('#copyBtn');
+  var currentMode = 'comment';
+  var lastText = '';
+
+  var MODES = {
+    comment: {
+      label: '이벤트명·조건',
+      placeholder: '예: 경기도청 통큰 세일 소문내고 치킨 받자 / 친구 태그 + 홍보 댓글, 12/09 마감'
+    },
+    apply: {
+      label: '캠페인명·조건',
+      placeholder: '예: [수원 영통] 와인샵 방문수령 체험단 / 사진 15장+영상 1개+1,500자 이상, 12/31 마감'
+    },
+    free: {
+      label: '무엇을 써 드릴까요',
+      placeholder: '예: 체험단 신청서에 넣을 자기소개 3줄, 블로그 소개 문구'
+    }
+  };
+
+  function setMode(mode) {
+    if (!MODES[mode]) { mode = 'free'; }
+    currentMode = mode;
+    $$('.mode').forEach(function (b) {
+      var on = b.getAttribute('data-mode') === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    promptLabel.textContent = MODES[mode].label;
+    promptEl.placeholder = MODES[mode].placeholder;
+  }
+
+  $$('.mode').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+  });
+  setMode('comment');
+
+  function paintKey() {
+    var has = String(getItem(KEY_STORE) || '').trim().length > 0;
+    keyState.textContent = has ? '저장됨 · 기기 보관' : '저장 안 됨';
+    keyState.classList.toggle('on', has);
+  }
+  var savedKey = getItem(KEY_STORE) || '';
+  if (savedKey) { keyInput.value = savedKey; }
+  paintKey();
+
+  function showKeyMsg(text, warn) {
+    keyMsg.hidden = false;
+    keyMsg.textContent = text;
+    keyMsg.className = 'key-msg' + (warn ? ' warn' : '');
+  }
+
+  $('#keySave').addEventListener('click', function () {
+    var v = keyInput.value.trim();
+    if (!v) {
+      showKeyMsg('키를 붙여넣고 저장해 주세요.', true);
+      keyInput.focus();
+      return;
+    }
+    setItem(KEY_STORE, v);
+    keyInput.value = v;
+    paintKey();
+    showKeyMsg('저장했어요. 이 기기에서만 쓰여요.', false);
+  });
+
+  $('#keyDel').addEventListener('click', function () {
+    delItem(KEY_STORE);
+    keyInput.value = '';
+    paintKey();
+    showKeyMsg('키를 삭제했어요.', true);
+  });
+
+  eyeBtn.addEventListener('click', function () {
+    var showing = keyInput.type === 'text';
+    keyInput.type = showing ? 'password' : 'text';
+    eyeBtn.textContent = showing ? '보기' : '숨기기';
+    eyeBtn.setAttribute('aria-label', showing ? '키 보기' : '키 숨기기');
+    eyeBtn.setAttribute('aria-pressed', showing ? 'false' : 'true');
+  });
+
+  function showError(text) {
+    errorEl.hidden = false;
+    errorEl.textContent = text;
+    hintEl.hidden = true;
+  }
+  function clearNotice() {
+    errorEl.hidden = true;
+    errorEl.textContent = '';
+    copyNote.textContent = '';
+  }
+
+  function setLoading(on) {
+    runBtn.disabled = on;
+    runBtn.textContent = on ? '생성 중...' : '생성하기';
+  }
+
+  function renderResult(text) {
+    lastText = text;
+    textEl.textContent = text;
+    resultEl.hidden = false;
+    copyNote.textContent = '';
+    errorEl.hidden = true;
+    hintEl.hidden = true;
+    try { resultEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+
+  /* ── 제미나이 직접 호출 (GitHub Pages에는 서버가 없어 브라우저에서 바로 부른다) ── */
+  var GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/';
+  var GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  var GEMINI_TIMEOUT_MS = 30000;
+  var SYSTEM_PROMPTS = {
+    comment: "너는 한국 경품 이벤트 응모 댓글·기대평을 대신 써 주는 도우미다. " +
+      "사용자가 준 이벤트 이름과 조건에 맞춰 서로 다른 느낌의 3가지 버전을 쓴다. " +
+      "각 버전은 60자 안팎의 자연스러운 한국어 한두 문장으로, 광고 티가 나지 않게 " +
+      "이벤트 내용을 구체적으로 언급한다. 이모지는 버전마다 0~1개만 쓴다. " +
+      "번호(1., 2., 3.)를 붙여 세 줄로 답하고, 인사말이나 설명은 덧붙이지 않는다.",
+    apply: "너는 네이버 블로그 'lalala_today'(닉네임 왕자님오신날) 주인을 대신해 " +
+      "블로그 체험단 신청 사연을 써 주는 도우미다. 문체는 짧은 줄바꿈과 구수한 말투" +
+      "('~여', '~더라구여', '~했읍쥬', '그나저나', '암튼')를 쓰는 솔직하고 소탈한 생활감이다. " +
+      "400~600자 분량으로, 지원 동기·블로그 성격·이번 캠페인에서 보여 줄 콘텐츠 계획" +
+      "(사진·영상·글자 수 조건 반영)을 담는다. 과한 광고체와 딱딱한 요약체는 쓰지 않는다. " +
+      "신청서에 그대로 붙여 넣을 수 있는 본문만 쓴다.",
+    free: "너는 나현우 님의 한국어 비서다. 요청에 맞춰 바로 쓸 수 있는 결과만, " +
+      "군더더기 설명 없이 한국어로 답한다. 목록이 필요하면 짧은 목록으로 정리한다."
+  };
+
+  function geminiText(payload) {
+    var cands = (payload && payload.candidates) || [];
+    for (var i = 0; i < cands.length; i += 1) {
+      var parts = (cands[i].content && cands[i].content.parts) || [];
+      var out = '';
+      for (var j = 0; j < parts.length; j += 1) {
+        if (parts[j] && typeof parts[j].text === 'string') { out += parts[j].text; }
+      }
+      if (out.trim()) { return out.trim(); }
+    }
+    return '';
+  }
+
+  function geminiError(status, payload) {
+    var detail = '';
+    try { detail = String((payload.error || {}).message || '').slice(0, 160); } catch (e) { detail = ''; }
+    var low = detail.toLowerCase();
+    if (low.indexOf('api key not valid') >= 0 || low.indexOf('api_key_invalid') >= 0) {
+      return 'API 키가 유효하지 않아요. AI 스튜디오에서 키를 다시 복사해 주세요.';
+    }
+    if (status === 403) {
+      return '이 키로는 제미나이를 부를 권한이 없어요. 키 제한 설정을 확인해 주세요.' + (detail ? ' (' + detail + ')' : '');
+    }
+    if (status === 429) {
+      return '요청이 잠시 몰렸어요(무료 한도). 30초쯤 뒤에 다시 시도해 주세요.';
+    }
+    if (status === 400 || status === 401) {
+      return 'API 키나 요청 형식이 맞지 않아요. 키를 다시 확인해 주세요.' + (detail ? ' (' + detail + ')' : '');
+    }
+    return '제미나이 서버가 잠시 불안정해요(' + status + '). 곧 다시 시도해 주세요.';
+  }
+
+  function callGemini(model, key, prompt, mode) {
+    var config = { temperature: 0.9, maxOutputTokens: 1400 };
+    if (model.indexOf('gemini-2.5') === 0) {
+      config.thinkingConfig = { thinkingBudget: 0 };
+    }
+    var body = {
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPTS[mode] || SYSTEM_PROMPTS.free }] },
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: config
+    };
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify(body)
+    };
+    var timer = null;
+    if (typeof AbortController === 'function') {
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, GEMINI_TIMEOUT_MS);
+    }
+    return fetch(GEMINI_ENDPOINT + model + ':generateContent', opts).then(function (resp) {
+      if (timer) { clearTimeout(timer); }
+      return resp.json().catch(function () { return null; }).then(function (data) {
+        return { status: resp.status, data: data || {} };
+      });
+    }, function (err) {
+      if (timer) { clearTimeout(timer); }
+      throw err;
+    });
+  }
+
+  runBtn.addEventListener('click', function () {
+    var key = String(getItem(KEY_STORE) || '').trim();
+    var prompt = promptEl.value.trim();
+    var mode = MODES[currentMode] ? currentMode : 'free';
+    clearNotice();
+    if (!key) {
+      showError('제미나이 API 키가 아직 없어요. 위 칸에 키를 붙여넣고 저장해 주세요.');
+      try { keyInput.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      return;
+    }
+    if (!prompt) {
+      showError('이벤트명이나 쓸 내용을 먼저 적어 주세요.');
+      promptEl.focus();
+      return;
+    }
+    if (prompt.length > 6000) { prompt = prompt.slice(0, 6000); }
+
+    setLoading(true);
+    var idx = 0;
+    function tryNext() {
+      if (idx >= GEMINI_MODELS.length) {
+        setLoading(false);
+        showError('문구를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+        return;
+      }
+      var model = GEMINI_MODELS[idx];
+      idx += 1;
+      callGemini(model, key, prompt, mode).then(function (r) {
+        if (r.status === 200) {
+          var text = geminiText(r.data);
+          if (text) { setLoading(false); renderResult(text); return; }
+          var block = (r.data.promptFeedback || {}).blockReason;
+          if (block) {
+            setLoading(false);
+            showError('제미나이가 이 요청은 다룰 수 없다고 했어요(사유: ' + block + '). 표현을 조금 바꿔 다시 시도해 주세요.');
+            return;
+          }
+          if (idx < GEMINI_MODELS.length) { tryNext(); return; }
+          setLoading(false);
+          showError('답이 비어 있어요. 내용을 조금 바꿔 다시 시도해 주세요.');
+          return;
+        }
+        if (r.status === 429 || r.status === 401 || r.status === 403) {
+          setLoading(false);
+          showError(geminiError(r.status, r.data));
+          return;
+        }
+        if (idx < GEMINI_MODELS.length) { tryNext(); return; }
+        setLoading(false);
+        showError(geminiError(r.status, r.data));
+      }, function (err) {
+        if (err && err.name === 'AbortError') {
+          setLoading(false);
+          showError('제미나이가 ' + Math.round(GEMINI_TIMEOUT_MS / 1000) + '초 안에 답하지 못했어요. 조금 뒤 다시 시도해 주세요.');
+          return;
+        }
+        if (idx < GEMINI_MODELS.length) { tryNext(); return; }
+        setLoading(false);
+        showError('제미나이에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+      });
+    }
+    tryNext();
+  });
+
+  $('#gemClear').addEventListener('click', function () {
+    promptEl.value = '';
+    resultEl.hidden = true;
+    lastText = '';
+    clearNotice();
+    hintEl.hidden = false;
+    promptEl.focus();
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    copyNote.textContent = ok ? '복사했어요.' : '복사가 막혔어요. 문구를 길게 눌러 직접 복사해 주세요.';
+  }
+
+  copyBtn.addEventListener('click', function () {
+    if (!lastText) { return; }
+    fallbackCopy(lastText);
+  });
+
+  $$('[data-gem]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var mode = btn.getAttribute('data-mode') || 'free';
+      var fill = String(btn.getAttribute('data-fill') || '').replace(/\\n/g, '\n');
+      setMode(mode);
+      promptEl.value = fill;
+      showTab('gemini');
+      clearNotice();
+      if (!String(getItem(KEY_STORE) || '').trim()) {
+        hintEl.hidden = false;
+        hintEl.textContent = '이벤트 이름과 조건을 채워 뒀어요. 문구를 만들려면 제미나이 API 키를 먼저 저장해 주세요.';
+      }
+      setTimeout(function () {
+        try {
+          promptEl.focus();
+          promptEl.setSelectionRange(promptEl.value.length, promptEl.value.length);
+        } catch (e) {}
+      }, 320);
+    });
+  });
+
+  /* ── '피클에게 맡기기' — 웹에서는 요청 문구를 복사해 준다 ── */
+  var toastEl = $('#iceToast');
+  var toastTimer = null;
+  function showToast(text) {
+    if (!toastEl) { return; }
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyPlain(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  $$('a.prompt').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var text = String(a.getAttribute('href') || '').replace(/^prompt:/, '');
+      copyPlain(text).then(function (ok) {
+        showToast(ok ? '요청 문구를 복사했어요. 피클 채팅에 붙여넣어 주세요.' : '복사가 막혔어요. 링크를 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+  });
+
+  /* ── 메모 (항목마다 ice_memo_<id> 키) ── */
+  var MEMO_PREFIX = 'ice_memo_';
+  var memoList = $('#memoList');
+  var memoEmpty = $('#memoEmpty');
+  var memoForm = $('#memoForm');
+  var memoInput = $('#memoInput');
+
+  function listMemos() {
+    var out = [];
+    allKeys().forEach(function (k) {
+      if (k.indexOf(MEMO_PREFIX) !== 0) { return; }
+      try {
+        var v = JSON.parse(getItem(k));
+        if (v && typeof v.text === 'string' && v.text) {
+          out.push({ id: k.slice(MEMO_PREFIX.length), text: v.text, ts: Number(v.ts) || 0 });
+        }
+      } catch (e) {}
+    });
+    out.sort(function (a, b) { return b.ts - a.ts; });
+    return out;
+  }
+
+  function fmt(ts) {
+    try {
+      return new Date(ts).toLocaleString('ko-KR', {
+        month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+    } catch (e) { return ''; }
+  }
+
+  function renderMemos() {
+    var memos = listMemos();
+    memoList.textContent = '';
+    memoEmpty.style.display = memos.length ? 'none' : 'block';
+    memos.forEach(function (m) {
+      var el = document.createElement('div');
+      el.className = 'memo';
+
+      var top = document.createElement('div');
+      top.className = 'memo-top';
+      var time = document.createElement('time');
+      time.textContent = fmt(m.ts);
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'memo-del';
+      del.textContent = '삭제';
+      del.setAttribute('aria-label', '메모 삭제');
+      del.addEventListener('click', function () {
+        delItem(MEMO_PREFIX + m.id);
+        renderMemos();
+      });
+      top.appendChild(time);
+      top.appendChild(del);
+
+      var p = document.createElement('p');
+      p.textContent = m.text;
+
+      el.appendChild(top);
+      el.appendChild(p);
+      memoList.appendChild(el);
+    });
+  }
+
+  memoForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = memoInput.value.trim();
+    if (!text) { memoInput.focus(); return; }
+    var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    setItem(MEMO_PREFIX + id, JSON.stringify({ text: text, ts: Date.now() }));
+    memoInput.value = '';
+    renderMemos();
+    memoInput.focus();
+  });
+
+  memoInput.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      e.preventDefault();
+      if (typeof memoForm.requestSubmit === 'function') { memoForm.requestSubmit(); }
+    }
+  });
+
+  renderMemos();
+})();
+</script>
+</body>
+</html>

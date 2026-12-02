@@ -120,6 +120,14 @@
   }
   .tab.active{background:#fff;color:var(--ink);box-shadow:0 4px 12px -3px rgba(15,41,66,.18)}
   .tab .t-ico{margin-right:5px}
+  @media (max-width:760px){
+    .tab{font-size:11.5px;padding:10px 2px;letter-spacing:-.03em;white-space:nowrap}
+    .tab .t-ico{margin-right:3px;font-size:11px}
+  }
+  @media (max-width:400px){
+    .tab{font-size:10.5px;padding:9px 1px}
+    .tab .t-ico{margin-right:2px;font-size:10px}
+  }
 
   .panel{display:none}
   .panel.active{display:block;animation:fade .26s ease both}
@@ -178,6 +186,40 @@
     color:#EAF7FF;font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid rgba(160,214,246,.3);
   }
   .board-hint{margin:10px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.5;font-weight:600}
+  .board-office{
+    position:absolute;transform:translate(-50%,-50%);
+    display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+    background:linear-gradient(135deg,rgba(56,189,248,.96),rgba(2,132,199,.96));
+    border:1px solid rgba(224,244,255,.9);color:#fff;font:inherit;font-size:10.5px;font-weight:800;
+    letter-spacing:-.01em;white-space:nowrap;cursor:pointer;
+    box-shadow:0 10px 24px -10px rgba(2,90,140,.95),0 0 0 4px rgba(56,189,248,.16);
+    transition:filter .18s,transform .18s;
+  }
+  .board-office:hover,.board-office:focus-visible{filter:brightness(1.07);transform:translate(-50%,-50%) scale(1.03)}
+  .board-office .bo-ico{font-size:11px;line-height:1}
+
+  /* ── 얼음왕자 오피스 탭 ── */
+  .ice-bar{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;
+    background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:12px 14px;
+    box-shadow:var(--shadow);
+  }
+  .ice-bar-txt{flex:1 1 190px;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .ice-bar-txt b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .ice-bar-txt span{font-size:11.5px;color:var(--muted);font-weight:600}
+  .ice-frame-wrap{
+    border-radius:22px;overflow:hidden;border:1px solid rgba(56,189,248,.24);background:#F7FBFF;
+    box-shadow:0 22px 48px -34px rgba(15,41,66,.65);
+  }
+  .ice-frame{
+    display:block;width:100%;min-height:85vh;height:85vh;border:0;border-radius:14px;
+    background:#F7FBFF;
+  }
+  @media (max-width:640px){
+    .ice-frame{min-height:78vh;height:78vh}
+    .board-office{font-size:9.5px;padding:5px 9px;gap:4px}
+    .board-office .bo-ico{font-size:10px}
+  }
 
   .office-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
   @media (min-width:900px){
@@ -405,6 +447,7 @@
     <div class="top-actions">
       <span class="pill" id="livePill"><span class="dot"></span><span id="liveText">미리보기</span></span>
       <button class="icon-btn" id="btnProfile" title="내 프로필" aria-label="내 프로필">👤</button>
+      <button class="icon-btn" id="btnIceOffice" title="얼음왕자 오피스" aria-label="얼음왕자 오피스 열기">❄️</button>
       <button class="icon-btn" id="btnSettings" title="실시간 DB 설정" aria-label="실시간 DB 설정">⚙</button>
     </div>
   </header>
@@ -424,6 +467,7 @@
     <button class="tab active" role="tab" aria-selected="true" data-panel="office"><span class="t-ico">🗺️</span>오피스 맵</button>
     <button class="tab" role="tab" aria-selected="false" data-panel="meeting"><span class="t-ico">💬</span>회의실</button>
     <button class="tab" role="tab" aria-selected="false" data-panel="workshop"><span class="t-ico">✅</span>작업실</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="iceoffice"><span class="t-ico">❄️</span>얼음왕자 오피스</button>
   </nav>
 
   <section class="panel active" id="panel-office" role="tabpanel" aria-label="오피스 맵">
@@ -438,6 +482,9 @@
         <img class="board-img" src="office-bg.jpg" alt="얼음 왕국 오피스 전경" decoding="async">
         <div class="board-veil"></div>
         <div class="board-tag">❄ ICE OFFICE · LIVE</div>
+        <button class="board-office" type="button" data-open="iceoffice" style="left:56.4%;top:47.6%" aria-label="얼음왕자 오피스 열기">
+          <span class="bo-ico" aria-hidden="true">❄️</span><span class="bo-txt">얼음왕자 오피스</span>
+        </button>
       </div>
     </div>
     <p class="board-hint">방 이름을 누르면 그 방으로 갈 수 있어요. 빈 자리는 친구 피클이 들어올 자리예요.</p>
@@ -494,6 +541,19 @@
       </form>
 
       <div id="todoList"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-iceoffice" role="tabpanel" aria-label="얼음왕자 오피스">
+    <div class="ice-bar">
+      <div class="ice-bar-txt">
+        <b>❄️ 얼음왕자 오피스</b>
+        <span>부업실 · 이벤트 · 제미나이 비서실을 한 화면에서</span>
+      </div>
+      <a class="btn primary small" href="./ice-office.html" target="_blank" rel="noopener">↗ 새 창에서 크게 열기</a>
+    </div>
+    <div class="ice-frame-wrap">
+      <iframe id="iceFrame" class="ice-frame" src="./ice-office.html" title="얼음왕자 오피스" loading="lazy"></iframe>
     </div>
   </section>
 
@@ -1576,6 +1636,66 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var iceTab = document.querySelector('.tab[data-panel="iceoffice"]');
+
+  function openIceTab() {
+    if (iceTab) { iceTab.click(); }
+    var panel = document.getElementById('panel-iceoffice');
+    if (panel && panel.scrollIntoView) {
+      try { panel.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open="iceoffice"]'), function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      openIceTab();
+    });
+  });
+
+  var topBtn = document.getElementById('btnIceOffice');
+  if (topBtn) { topBtn.addEventListener('click', openIceTab); }
+
+  /* iframe은 같은 출처라 내용 높이를 직접 읽어 화면에 꽉 차게 맞춘다 */
+  var frame = document.getElementById('iceFrame');
+  function fitIceHeight() {
+    if (!frame) { return; }
+    try {
+      var d = frame.contentDocument;
+      if (!d) { return; }
+      var h = Math.max(
+        d.documentElement ? d.documentElement.scrollHeight : 0,
+        d.body ? d.body.scrollHeight : 0,
+        Math.round(window.innerHeight * 0.85)
+      );
+      if (h > 200) { frame.style.height = h + 'px'; }
+    } catch (e) {}
+  }
+
+  if (frame) {
+    frame.addEventListener('load', function () {
+      fitIceHeight();
+      try {
+        var d = frame.contentDocument;
+        if (window.ResizeObserver && d && d.body) {
+          new ResizeObserver(fitIceHeight).observe(d.body);
+        }
+      } catch (e) {}
+    });
+    setTimeout(fitIceHeight, 1200);
+  }
+  window.addEventListener('resize', fitIceHeight);
+
+  if ((location.hash || '').toLowerCase() === '#iceoffice') {
+    setTimeout(openIceTab, 80);
+  }
 })();
 </script>
 </body>
