@@ -1008,7 +1008,7 @@
 
     box.innerHTML = list.map(function (m) {
       var st = statusOf(m.status);
-      var meta = roomName(m.room) + ' · ' + st.icon + ' ' + st.label;
+      var meta = roomName(m.room);
       var seen = m.online ? '지금 접속중' : timeAgo(m.lastSeen);
       return '' +
         '<div class="member' + (m.online ? ' online' : '') + '" data-mid="' + esc(m.id) + '">' +
