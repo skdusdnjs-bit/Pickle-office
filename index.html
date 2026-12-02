@@ -620,8 +620,12 @@
     room: 'po_room',
     status: 'po_status',
     db: 'po_db',
+    dbOff: 'po_db_off',
     local: 'po_local'
   };
+
+  /* 기본 실시간 DB — ?db= 나 저장된 주소가 없으면 여기로 바로 연결 */
+  var DEFAULT_DB_URL = 'https://prince-45158-default-rtdb.firebaseio.com';
 
   var ROOMS = [
     { id: 'command', name: '지휘실',    x: 56.4, y: 40.2 },
@@ -1384,6 +1388,7 @@
     if (!url) { $('#dbStatus').textContent = '주소를 먼저 넣어 주세요.'; $('#dbStatus').className = 'status-line err'; return; }
     state.db = url;
     lsSet(LS.db, url);
+    lsDel(LS.dbOff);
     state.mode = 'db';
     stopLoop();
     startLoop();
@@ -1397,6 +1402,7 @@
   function clearDb() {
     state.db = '';
     lsDel(LS.db);
+    lsSet(LS.dbOff, '1');
     stopLoop();
     var local = loadLocal();
     if (local) applyData(local);
@@ -1538,8 +1544,12 @@
     if (fromUrl) {
       state.db = fromUrl;
       lsSet(LS.db, fromUrl);
+      lsDel(LS.dbOff);
+    } else if (lsGet(LS.dbOff, '') === '1') {
+      /* 설정에서 '연결 해제'를 누른 기기는 미리보기 모드로 둔다 */
+      state.db = '';
     } else {
-      state.db = normalizeDb(lsGet(LS.db, ''));
+      state.db = normalizeDb(lsGet(LS.db, DEFAULT_DB_URL));
     }
 
     var local = loadLocal();
