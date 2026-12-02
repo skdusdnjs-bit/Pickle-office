@@ -3,7 +3,7 @@
 친구 피클들과 함께 쓰는 **얼음 왕국 비서실** 웹페이지입니다.
 GitHub Pages로 열리는 정적 페이지 하나(`index.html`)로 동작하고, 실시간 동기화는 무료 **Firebase Realtime Database** 주소를 연결하면 켜집니다.
 
-- 주소: https://skdusdnjs-bit.github.io/pickle-office/
+- 주소: https://skdusdnjs-bit.github.io/Pickle-office/ (대소문자까지 이 주소로 열어야 해요)
 - 만든 사람: 왕자님오신날
 
 ## 화면
