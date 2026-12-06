@@ -169,6 +169,53 @@
   .nav .pos{font-family:var(--mono); font-size:11.5px; color:var(--muted)}
   .empty{text-align:center; padding:34px 10px; color:var(--muted); font-size:14px; line-height:1.7}
   .empty .big{font-size:26px; display:block; margin-bottom:8px}
+  /* ---- 세트 모드 ---- */
+  .mode-bar{
+    display:flex; gap:5px; margin:15px 0 0; padding:4px;
+    background:var(--chip); border:1px solid var(--line-strong); border-radius:12px;
+  }
+  .mode{
+    flex:1; min-width:0; border:0; background:transparent; color:var(--muted);
+    font-family:var(--disp); font-size:14.5px; padding:9px 4px; border-radius:9px;
+    cursor:pointer; white-space:nowrap; transition:.15s; -webkit-tap-highlight-color:transparent;
+  }
+  .mode.on{background:var(--card); color:var(--accent-ink); box-shadow:var(--shadow)}
+  @media (prefers-color-scheme: dark){ .mode.on{color:var(--accent)} }
+  .mode:active{transform:scale(.985)}
+  .set-strip{
+    display:flex; align-items:center; gap:8px; margin:11px 0 0;
+    font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.03em;
+  }
+  .set-strip .slabel{flex:0 0 auto}
+  .set-strip .slabel b{color:var(--ink); font-weight:700}
+  .set-strip .snav{
+    flex:0 0 auto; width:26px; height:26px; padding:0; border-radius:50%;
+    border:1.2px solid var(--line-strong); background:transparent; color:var(--ink);
+    font-size:10px; font-family:inherit; cursor:pointer; line-height:1;
+  }
+  .set-strip .snav:disabled{opacity:.28}
+  .set-strip .sbar{flex:1; min-width:24px; height:5px; background:var(--line); border-radius:3px; overflow:hidden}
+  .set-strip .sbar i{display:block; height:100%; background:var(--accent); border-radius:3px; transition:width .3s ease}
+  .set-strip .snow{flex:0 0 auto; color:var(--ink); font-weight:700; white-space:nowrap}
+  .setbadge{
+    font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--rust);
+    border:1px solid currentColor; border-radius:4px; padding:2px 6px; white-space:nowrap;
+  }
+  .done-head{display:flex; flex-direction:column; align-items:center; text-align:center; padding:4px 0 2px}
+  .done-mark{
+    width:64px; height:64px; border-radius:50%; border:2.5px double var(--rust); color:var(--rust);
+    display:flex; align-items:center; justify-content:center; font-family:var(--disp);
+    font-size:15px; letter-spacing:.14em; transform:rotate(-9deg); margin:2px 0 12px; opacity:.92;
+  }
+  .done-title{font-family:var(--disp); font-weight:400; font-size:26px; margin:0 0 4px}
+  .done-sub{font-size:12.5px; color:var(--muted); margin:0 0 16px}
+  .done-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:7px}
+  .done-cell{border:1px solid var(--line); border-radius:10px; padding:10px 4px; text-align:center; background:var(--paper)}
+  .done-cell .n{display:block; font-family:var(--mono); font-size:21px; font-weight:700; line-height:1.15}
+  .done-cell .l{font-size:10.5px; color:var(--muted)}
+  .done-cell.k .n{color:var(--accent)}
+  .done-cell.a .n{color:var(--rust)}
+  .done-primary{width:100%; margin-top:14px; background:var(--accent); color:#04211E}
   #toast{
     position:fixed; left:50%; transform:translate(-50%, 12px); bottom:calc(22px + env(safe-area-inset-bottom));
     background:var(--ink); color:var(--paper); font-size:13px; padding:10px 16px; border-radius:999px;
@@ -202,6 +249,9 @@
       <span>외웠음 <b id="knownNum2">0</b></span>
     </div>
   </header>
+
+  <div class="mode-bar" id="modeRow" role="group" aria-label="문제 보기 방식"></div>
+  <div class="set-strip" id="setStrip"></div>
 
   <div class="filter-block">
     <div class="row-label">과목</div>
@@ -787,16 +837,28 @@ const Q = [
  tip:'벤젠은 0.01, 퍼지트랩'}
 ];
 
-/* ---------------- state ---------------- */
+/* ---------------- storage / state ---------------- */
 const LS = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 };
-const state = { type:'all', status:'all', shuffle:false, order:[], idx:0, revealed:false };
+
+const SET_SIZE = 20;
+const state = {
+  type:'all', status:'all', shuffle:false,
+  mode:'set', setNo:0,
+  pool:[], order:[], idx:0, done:false
+};
+
+const byId = {};
+Q.forEach(q => { byId[q.id] = q; });
 
 function statusOf(id){ return LS.get('wqe_status_'+id); }
+function pad2(n){ return String(n).padStart(2,'0'); }
+function scrollTop(){ try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } }
 
-function buildOrder(){
+/* 지금 필터·랜덤으로 만들 수 있는 문제 전체 */
+function filteredPool(){
   let arr = Q.filter(q => state.type==='all' || q.cat===state.type);
   if(state.status!=='all'){
     arr = arr.filter(q => {
@@ -813,9 +875,67 @@ function buildOrder(){
       [arr[i],arr[j]] = [arr[j],arr[i]];
     }
   }
-  state.order = arr;
-  if(state.idx >= arr.length) state.idx = Math.max(0, arr.length-1);
-  state.revealed = false;
+  return arr;
+}
+
+function setTotal(){ return Math.max(1, Math.ceil(state.pool.length / SET_SIZE)); }
+function applySet(){
+  if(state.mode === 'set'){
+    const s = state.setNo * SET_SIZE;
+    state.order = state.pool.slice(s, s + SET_SIZE);
+  } else {
+    state.order = state.pool.slice();
+  }
+}
+
+/* 필터·랜덤이 바뀌면 1세트부터 새로 */
+function resetPool(){
+  state.pool = filteredPool();
+  state.setNo = 0; state.idx = 0; state.done = false;
+  applySet();
+}
+/* 모드만 바꿀 때는 보던 세트를 그대로 둔다 */
+function switchMode(m){
+  state.mode = m;
+  state.idx = 0; state.done = false;
+  applySet();
+}
+function goSet(n){
+  state.setNo = n;
+  state.idx = 0; state.done = false;
+  applySet();
+}
+
+function saveRun(){
+  LS.set('wqe_mode', state.mode);
+  LS.set('wqe_run', JSON.stringify({
+    v:1, mode:state.mode, type:state.type, status:state.status, shuffle:state.shuffle,
+    setNo:state.setNo, idx:state.idx, done:state.done,
+    ids: state.pool.map(q => q.id)
+  }));
+}
+
+function restoreRun(){
+  if(LS.get('wqe_mode') === 'all') state.mode = 'all';
+  let run = null;
+  try{ run = JSON.parse(LS.get('wqe_run') || 'null'); }catch(e){ run = null; }
+  if(!run || !Array.isArray(run.ids) || !run.ids.length) return false;
+  const pool = [];
+  for(let i=0;i<run.ids.length;i++){
+    const q = byId[run.ids[i]];
+    if(!q) return false;          // 문항 구성이 바뀐 경우: 새로 시작
+    pool.push(q);
+  }
+  state.mode    = run.mode === 'all' ? 'all' : 'set';
+  state.type    = run.type || 'all';
+  state.status  = run.status || 'all';
+  state.shuffle = !!run.shuffle;
+  state.pool    = pool;
+  state.setNo   = Math.min(Math.max(0, run.setNo|0), setTotal()-1);
+  applySet();
+  state.idx     = Math.min(Math.max(0, run.idx|0), Math.max(0, state.order.length-1));
+  state.done    = !!run.done && state.mode === 'set';
+  return true;
 }
 
 function counts(){
@@ -827,8 +947,21 @@ function counts(){
 /* ---------------- filters ---------------- */
 const typeRow = document.getElementById('typeRow');
 const statusRow = document.getElementById('statusRow');
+const modeRow = document.getElementById('modeRow');
 const TYPES = [['all','전체'],['y','유기물질'],['n','일반항목'],['m','중금속'],['q','QC·채취'],['g','간섭물질'],['c','성분·기준']];
 const STATS = [['all','전체'],['new','미학습'],['again','다시 보기'],['known','외웠음']];
+
+function renderMode(){
+  modeRow.innerHTML = '';
+  [['set','🎯 20문제 세트'],['all','📚 전체 ' + Q.length]].forEach(([v,label])=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mode' + (state.mode===v ? ' on' : '');
+    b.textContent = label;
+    b.onclick = ()=>{ if(state.mode===v) return; switchMode(v); refresh(); };
+    modeRow.appendChild(b);
+  });
+}
 
 function renderFilters(){
   typeRow.innerHTML = '';
@@ -836,13 +969,13 @@ function renderFilters(){
     const b = document.createElement('button');
     b.className = 'chip' + (state.type===v ? ' on':'');
     b.textContent = label;
-    b.onclick = ()=>{ state.type=v; state.idx=0; buildOrder(); renderFilters(); render(); };
+    b.onclick = ()=>{ state.type=v; resetPool(); refresh(); };
     typeRow.appendChild(b);
   });
   const sh = document.createElement('button');
   sh.className = 'chip' + (state.shuffle ? ' on':'');
   sh.textContent = '🔀 랜덤';
-  sh.onclick = ()=>{ state.shuffle=!state.shuffle; state.idx=0; buildOrder(); renderFilters(); render(); };
+  sh.onclick = ()=>{ state.shuffle=!state.shuffle; resetPool(); refresh(); };
   typeRow.appendChild(sh);
 
   statusRow.innerHTML = '';
@@ -850,7 +983,7 @@ function renderFilters(){
     const b = document.createElement('button');
     b.className = 'chip' + (state.status===v ? ' on':'');
     b.textContent = label;
-    b.onclick = ()=>{ state.status=v; state.idx=0; buildOrder(); renderFilters(); render(); };
+    b.onclick = ()=>{ state.status=v; resetPool(); refresh(); };
     statusRow.appendChild(b);
   });
 }
@@ -877,6 +1010,50 @@ function renderHeader(){
   document.getElementById('totalNum').textContent = Q.length;
 }
 
+function renderSetStrip(){
+  const strip = document.getElementById('setStrip');
+  strip.innerHTML = '';
+  if(state.mode !== 'set' || !state.pool.length){ strip.style.display = 'none'; return; }
+  strip.style.display = 'flex';
+
+  const total = setTotal();
+  const s = state.setNo * SET_SIZE;
+  const e = Math.min(state.pool.length, s + SET_SIZE);
+
+  const prev = document.createElement('button');
+  prev.type = 'button'; prev.className = 'snav'; prev.textContent = '◀';
+  prev.setAttribute('aria-label','이전 세트');
+  prev.disabled = state.setNo <= 0;
+  prev.onclick = ()=>{ if(state.setNo>0){ goSet(state.setNo-1); refresh(); scrollTop(); } };
+
+  const label = document.createElement('span');
+  label.className = 'slabel';
+  label.innerHTML = 'SET <b>' + pad2(state.setNo+1) + '</b> / ' + pad2(total);
+
+  const bar = document.createElement('div');
+  bar.className = 'sbar';
+  const fill = document.createElement('i');
+  const n = state.order.length || 1;
+  fill.style.width = Math.round((state.done ? n : state.idx+1) / n * 100) + '%';
+  bar.appendChild(fill);
+
+  const range = document.createElement('span');
+  range.className = 'snow';
+  range.textContent = (s+1) + '–' + e + ' / ' + state.pool.length;
+
+  const next = document.createElement('button');
+  next.type = 'button'; next.className = 'snav'; next.textContent = '▶';
+  next.setAttribute('aria-label','다음 세트');
+  next.disabled = e >= state.pool.length;
+  next.onclick = ()=>{ if(e < state.pool.length){ goSet(state.setNo+1); refresh(); scrollTop(); } };
+
+  strip.appendChild(prev);
+  strip.appendChild(label);
+  strip.appendChild(bar);
+  strip.appendChild(range);
+  strip.appendChild(next);
+}
+
 function el(tag, cls, text){
   const n = document.createElement(tag);
   if(cls) n.className = cls;
@@ -884,37 +1061,133 @@ function el(tag, cls, text){
   return n;
 }
 
+function refresh(){
+  renderMode();
+  renderFilters();
+  render();
+}
+
 function render(){
   renderHeader();
+  renderSetStrip();
   deck.innerHTML = '';
 
-  if(!state.order.length){
-    const box = el('div','card');
-    const body = el('div','empty');
-    body.innerHTML = '<span class="big">🧪</span>' +
-      (state.status==='known' ? '외웠음으로 표시한 문제가 없어요.' :
-       state.status==='again' ? '다시 보기로 표시한 문제가 없어요.' :
-       state.status==='new' ? '이 과목은 다 훑었어요. 다시 보기로 복습해 보세요!' :
-       '이 과목에 문제가 없어요.');
-    box.appendChild(body);
-    const wrapBtn = el('div','card-body');
-    wrapBtn.style.paddingTop = '0';
-    const b = el('button','btn ghost','전체 문제 보기');
-    b.style.width = '100%';
-    b.onclick = ()=>{ state.type='all'; state.status='all'; state.idx=0; buildOrder(); renderFilters(); render(); };
-    wrapBtn.appendChild(b);
-    box.appendChild(wrapBtn);
-    deck.appendChild(box);
-    return;
+  if(state.mode === 'set' && state.done){ renderDone(); saveRun(); return; }
+  if(!state.order.length){ deck.appendChild(emptyCard()); saveRun(); return; }
+
+  renderCard();
+  saveRun();
+}
+
+function emptyCard(){
+  const box = el('div','card');
+  const body = el('div','empty');
+  body.innerHTML = '<span class="big">🧪</span>';
+  body.appendChild(document.createTextNode(
+    state.status==='known' ? '외웠음으로 표시한 문제가 없어요.' :
+    state.status==='again' ? '다시 보기로 표시한 문제가 없어요.' :
+    state.status==='new' ? '이 과목은 다 훑었어요. 다시 보기로 복습해 보세요!' :
+    '이 과목에 문제가 없어요.'
+  ));
+  box.appendChild(body);
+  const foot = el('div','card-body');
+  foot.style.paddingTop = '0';
+  const b = el('button','btn ghost','전체 문제 보기');
+  b.style.width = '100%';
+  b.onclick = ()=>{ state.type='all'; state.status='all'; resetPool(); refresh(); };
+  foot.appendChild(b);
+  box.appendChild(foot);
+  return box;
+}
+
+function advance(){
+  if(state.idx < state.order.length-1){
+    state.idx++;
+    render();
+    scrollTop();
+  } else if(state.mode === 'set'){
+    state.done = true;
+    render();
+    scrollTop();
+  } else {
+    toast('마지막 문제예요');
+  }
+}
+
+function renderDone(){
+  const n = state.order.length;
+  let known=0, again=0;
+  state.order.forEach(q=>{
+    const st = statusOf(q.id);
+    if(st==='known') known++; else if(st==='again') again++;
+  });
+  const fresh = n - known - again;
+  const total = setTotal();
+  const nextStart = (state.setNo + 1) * SET_SIZE;
+  const hasNext = nextStart < state.pool.length;
+
+  const card = el('div','card');
+  const top = el('div','card-top');
+  top.appendChild(el('span','no','SET ' + pad2(state.setNo+1) + ' / ' + pad2(total)));
+  top.appendChild(el('span','cat p','세트 완료'));
+  card.appendChild(top);
+
+  const body = el('div','card-body');
+
+  const head = el('div','done-head');
+  head.appendChild(el('div','done-mark','완료'));
+  head.appendChild(el('h2','done-title','세트 ' + (state.setNo+1) + ' 끝'));
+  head.appendChild(el('p','done-sub', n + '문제 중 ' + (known+again) + '문제에 표시했어요'));
+  body.appendChild(head);
+
+  const grid = el('div','done-grid');
+  [['외웠음',known,'k'],['다시 보기',again,'a'],['아직 미학습',fresh,'n']].forEach(([label,val,cls])=>{
+    const cell = el('div','done-cell ' + cls);
+    cell.appendChild(el('span','n', String(val)));
+    cell.appendChild(el('span','l', label));
+    grid.appendChild(cell);
+  });
+  body.appendChild(grid);
+
+  if(hasNext){
+    const nb = el('button','btn primary done-primary','다음 20문제 →');
+    nb.onclick = ()=>{ goSet(state.setNo+1); refresh(); scrollTop(); };
+    body.appendChild(nb);
+    body.appendChild(el('p','app-only','다음 세트 · ' + (nextStart+1) + '–' + Math.min(state.pool.length, nextStart+SET_SIZE) + '번'));
+  } else {
+    const nb = el('button','btn primary done-primary','처음 세트부터 다시');
+    nb.onclick = ()=>{ goSet(0); refresh(); scrollTop(); };
+    body.appendChild(nb);
+    body.appendChild(el('p','app-only','이 필터의 마지막 세트예요 · 전체 ' + state.pool.length + '문제'));
   }
 
+  const row = el('div','send-row');
+  const againBtn = el('button','btn ghost sm','🔁 다시 보기만 풀기');
+  againBtn.onclick = ()=>{ state.status='again'; resetPool(); refresh(); };
+  const allBtn = el('button','btn ghost sm','📚 전체 ' + Q.length);
+  allBtn.onclick = ()=>{ switchMode('all'); refresh(); };
+  row.appendChild(againBtn);
+  row.appendChild(allBtn);
+  body.appendChild(row);
+
+  const redo = el('button','btn ghost sm','이 세트 다시 풀기');
+  redo.style.marginTop = '8px';
+  redo.style.width = '100%';
+  redo.onclick = ()=>{ goSet(state.setNo); refresh(); scrollTop(); };
+  body.appendChild(redo);
+
+  card.appendChild(body);
+  deck.appendChild(card);
+}
+
+function renderCard(){
   const q = state.order[state.idx];
 
   const card = el('div','card');
   const top = el('div','card-top');
-  top.appendChild(el('span','no','Q ' + String(state.idx+1).padStart(2,'0') + ' / ' + String(state.order.length).padStart(2,'0')));
-  const cat = el('span','cat ' + q.cat, CATS[q.cat].name);
-  top.appendChild(cat);
+  top.appendChild(el('span','no','Q ' + pad2(state.idx+1) + ' / ' + pad2(state.order.length)));
+  if(state.mode === 'set') top.appendChild(el('span','setbadge','SET ' + (state.setNo+1)));
+  top.appendChild(el('span','cat ' + q.cat, CATS[q.cat].name));
   card.appendChild(top);
 
   const body = el('div','card-body');
@@ -985,7 +1258,6 @@ function render(){
 
   revealBtn.onclick = ()=>{
     saveAnswer();
-    state.revealed = true;
     revealBox.style.display = 'block';
     revealBtn.style.display = 'none';
     revealBox.scrollIntoView({behavior:'smooth', block:'nearest'});
@@ -996,7 +1268,7 @@ function render(){
     LS.set('wqe_status_'+q.id, st);
     renderHeader();
     toast(msg);
-    next();
+    advance();
   }
   knownBtn.onclick = ()=> mark('known','외웠음에 담았어요 ✅');
   againBtn.onclick = ()=> mark('again','다시 보기에 담았어요 🔁');
@@ -1016,25 +1288,13 @@ function render(){
 
   const nav = el('div','nav');
   const prevBtn = el('button','btn ghost sm','← 이전');
-  const pos = el('span','pos', String(state.idx+1) + ' / ' + String(state.order.length));
-  const nextBtn = el('button','btn ghost sm','다음 →');
-  prevBtn.onclick = ()=>{ if(state.idx>0){ state.idx--; buildOrder(); render(); window.scrollTo({top:0,behavior:'smooth'}); } else toast('첫 문제예요'); };
-  nextBtn.onclick = ()=>{ next(); };
+  const pos = el('span','pos', pad2(state.idx+1) + ' / ' + pad2(state.order.length));
+  const last = state.idx === state.order.length - 1;
+  const nextBtn = el('button','btn ghost sm', (last && state.mode==='set') ? '세트 마치기 ✓' : '다음 →');
+  prevBtn.onclick = ()=>{ if(state.idx>0){ state.idx--; render(); scrollTop(); } else toast('첫 문제예요'); };
+  nextBtn.onclick = ()=> advance();
   nav.appendChild(prevBtn); nav.appendChild(pos); nav.appendChild(nextBtn);
   deck.appendChild(nav);
-
-  function next(){
-    if(state.idx < state.order.length-1){
-      state.idx++;
-      const keep = state.order;
-      buildOrder();
-      state.order = keep;
-      render();
-      window.scrollTo({top:0,behavior:'smooth'});
-    } else {
-      toast('마지막 문제예요');
-    }
-  }
 }
 
 function fallbackCopy(txt, cb){
@@ -1047,9 +1307,12 @@ function fallbackCopy(txt, cb){
   document.body.removeChild(t);
 }
 
-buildOrder();
-renderFilters();
-render();
+/* ---------------- boot ---------------- */
+if(!restoreRun()){
+  state.pool = filteredPool();
+  applySet();
+}
+refresh();
 </script>
 </body>
 </html>
