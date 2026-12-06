@@ -60,6 +60,11 @@
     background:var(--card);border:1px solid var(--line);border-radius:18px;
     padding:16px 16px 14px;margin-top:16px;
   }
+  .setup-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .setup-summary .sum-text{font-size:13px;color:var(--ink-soft)}
+  .setup-summary .sum-text b{color:var(--ink)}
+  .setup-summary .chip{font-size:13px;padding:7px 11px;min-height:38px}
+  .setup.compact #setup-body{display:none}
   .section-label{font-size:12px;font-weight:700;color:var(--ink-soft);margin:2px 0 8px;letter-spacing:.02em}
   .section-label .hint{font-weight:500;color:#7b8a99;margin-left:4px}
   .section-label + .chips{margin-bottom:16px}
@@ -180,14 +185,20 @@
     </div>
   </div>
 
-  <section class="setup" aria-labelledby="scope-label">
-    <div class="section-label" id="scope-label">출제 범위 <span class="hint">여러 주제를 고를 수 있어요</span></div>
-    <div class="chips" id="cats" role="group" aria-label="출제 범위"></div>
+  <section class="setup" id="setup" aria-labelledby="scope-label">
+    <div id="setup-body">
+      <div class="section-label" id="scope-label">출제 범위 <span class="hint">여러 주제를 고를 수 있어요</span></div>
+      <div class="chips" id="cats" role="group" aria-label="출제 범위"></div>
 
-    <div class="section-label">뽑을 개수</div>
-    <div class="chips" id="counts" role="group" aria-label="뽑을 개수"></div>
+      <div class="section-label">뽑을 개수</div>
+      <div class="chips" id="counts" role="group" aria-label="뽑을 개수"></div>
 
-    <div class="pool-line" id="pool-line"></div>
+      <div class="pool-line" id="pool-line"></div>
+    </div>
+    <div class="setup-summary" id="setup-summary" hidden>
+      <span class="sum-text" id="sum-text"></span>
+      <button class="chip" type="button" data-act="expand">범위·개수 바꾸기</button>
+    </div>
     <button class="btn btn-primary" type="button" id="start">🎲 랜덤 출제 시작</button>
   </section>
 
@@ -1104,12 +1115,12 @@
     "id": "ccv-def",
     "cat": "검정곡선",
     "q": "검정곡선검증, CCV가 뭐예요?",
-    "a": "측정 장비와 시험방법의 검정곡선이 여전히 유효한지 확인하는 절차입니다.\n· 바탕시료 + 표준물질 1개 농도로 확인\n· 보통 시료 분석 전과 중간에 실시\n· 표준용액 이상, 장비 편차·편향을 확인",
+    "a": "측정 장비와 시험방법의 검정곡선이 여전히 유효한지 확인하는 절차입니다.\n· CCV: 바탕+표준 1개로 확인, 보통 90 ~ 110 %\n· CCS: 곡선 중간농도로 연속 검정, 5 % 이내\n· CVS: CRM 등 다른 표준으로 곡선 검증, 10 % 이내\n· 표준용액 이상, 장비 편차·편향을 확인",
     "keys": [
-      "검정곡선 유효성 확인",
-      "바탕 + 표준 1개",
-      "시료 분석 전·중간",
-      "편차·편향 확인"
+      "CCV=곡선 유효성 확인",
+      "CCS=중간농도 연속검정 5 %",
+      "CVS=다른 표준 10 %",
+      "시료 분석 전·중간"
     ],
     "tip": "CCV는 ‘곡선이 아직 살아 있나’를 중간중간 확인하는 것."
   },
@@ -1216,6 +1227,19 @@
       "직선성 증명"
     ],
     "tip": "직선성은 다섯 점으로 증명한다."
+  },
+  {
+    "id": "cal-procedure-seq",
+    "cat": "검정곡선",
+    "q": "초기 검정곡선 작성 절차를 순서대로 말해보세요.",
+    "a": "바탕과 표준물질로 곡선을 그린 뒤 단계별로 검증합니다.\n· 시험법 범위에서 표준물질·바탕으로 곡선 작성\n· 상관계수로 허용 여부 결정\n· CCS로 곡선 검증(5 % 이내)\n· CVS로 검증(10 % 이내, 곡선과 다른 표준)\n· LCS·바탕을 시료와 같이 전처리해 15 % 이내 확인",
+    "keys": [
+      "곡선 작성 → 상관계수 판정",
+      "CCS 5 % 이내",
+      "CVS 10 % 이내",
+      "LCS·바탕 15 % 이내"
+    ],
+    "tip": "곡선 → CCS → CVS → LCS 순서로 조여 간다."
   },
   {
     "id": "blank-purpose",
@@ -2248,7 +2272,7 @@
     "id": "relative-uncertainty",
     "cat": "불확도",
     "q": "상대불확도는 어떻게 구하나요?",
-    "a": "절대불확도를 측정값의 크기로 나눈 비율입니다.\n· 상대불확도 = 절대불확도 ÷ 측정값\n· 100을 곱하면 %\n· 크기가 다른 측정끼리 비교 가능",
+    "a": "절대불확도를 측정값의 크기로 나눈 비율입니다.\n· 상대불확도 = 절대불확도 ÷ 측정값\n· 100을 곱하면 % (예: 10.0±0.2 → 2 %)\n· 크기가 다른 측정끼리 비교 가능",
     "keys": [
       "절대불확도/측정값",
       "비율",
@@ -2256,19 +2280,6 @@
       "상대 비교 가능"
     ],
     "tip": "상대불확도는 ‘얼마나 흔들리나’를 비율로."
-  },
-  {
-    "id": "relative-uncertainty-percent",
-    "cat": "불확도",
-    "q": "상대불확도를 백분율로 나타내면 어떻게 되나요?",
-    "a": "절대불확도를 측정값으로 나눠 100을 곱합니다.\n· 예: 10.0 ± 0.2이면 0.2/10.0×100 = 2 %\n· 불확도 전파 계산의 기본 단위",
-    "keys": [
-      "절대불확도/측정값×100",
-      "10.0±0.2 → 2 %",
-      "전파 계산에 사용",
-      "비율 표현"
-    ],
-    "tip": "상대불확도 %는 전파 계산의 공통 언어."
   },
   {
     "id": "propagation-add",
@@ -3045,6 +3056,19 @@
     "tip": "오븐은 ‘180도’, 냉장고는 ‘4도 이하’ — 온도계를 믿고 기록한다."
   },
   {
+    "id": "cal-types",
+    "cat": "장비·시약",
+    "q": "분석기기 교정은 어떻게 구분하나요?",
+    "a": "초기교정과 수시교정으로 구분합니다.\n· 초기교정: 기기 안정화 후 분석 시작 전, 여러 표준농도로 실시\n· 수시교정: 분석 중 표준용액·표준가스로 검증\n· 수시교정이 허용기준을 넘으면 초기교정부터 재실시\n· 세부 절차는 시험법과 SOP를 따름",
+    "keys": [
+      "초기교정=분석 전",
+      "수시교정=분석 중 검증",
+      "허용기준 초과 시 초기교정 재실시",
+      "시험법·SOP 절차"
+    ],
+    "tip": "초기교정은 ‘출발선’, 수시교정은 ‘중간 점검’."
+  },
+  {
     "id": "rm-def",
     "cat": "표준물질",
     "q": "표준물질(RM)이 뭐예요?",
@@ -3591,19 +3615,6 @@
     "tip": "미생물은 ‘건조 160도, 멸균 121도’."
   },
   {
-    "id": "drying-methods",
-    "cat": "초자·용량기구",
-    "q": "유리기구 건조 방법에는 어떤 것이 있나요?",
-    "a": "자연건조, 열풍건조, 저비점 용매 건조, 가열 건조가 있습니다.\n· 열풍은 40 ~ 50 °C\n· 가열은 90 °C를 넘지 않게\n· 측용기류는 가열 건조 회피",
-    "keys": [
-      "자연건조",
-      "열풍 40 ~ 50 °C",
-      "용매 건조",
-      "가열 90 °C 이하"
-    ],
-    "tip": "건조는 ‘낮은 온도에서 천천히’ — 측용기는 특히."
-  },
-  {
     "id": "proficiency-purpose",
     "cat": "숙련도·통계",
     "q": "숙련도 시험은 왜 하나요?",
@@ -4140,6 +4151,10 @@
   };
 
   var el = {
+    setup: document.getElementById("setup"),
+    setupBody: document.getElementById("setup-body"),
+    setupSummary: document.getElementById("setup-summary"),
+    sumText: document.getElementById("sum-text"),
     cats: document.getElementById("cats"),
     counts: document.getElementById("counts"),
     poolLine: document.getElementById("pool-line"),
@@ -4257,6 +4272,7 @@
     if (!state.session) return;
     state.finished = true;
     state.revealed = false;
+    state.status = "";
     renderAll();
   }
 
@@ -4274,9 +4290,10 @@
     el.total.textContent = total;
     el.done.textContent = done;
     el.left.textContent = total - done;
-    var pct = total ? Math.round(done / total * 100) : 0;
-    el.allProg.textContent = pct + " %";
-    el.allBar.style.width = pct + "%";
+    var raw = total ? done / total * 100 : 0;
+    var pct = Math.round(raw);
+    el.allProg.textContent = (raw > 0 && raw < 1 ? raw.toFixed(1) : pct) + " %";
+    el.allBar.style.width = raw + "%";
 
     if (state.session) {
       el.sessionProgress.hidden = false;
@@ -4312,6 +4329,15 @@
     var n = state.count === "전체" ? p : Math.min(state.count, p);
     el.poolLine.innerHTML = "선택 범위 <b>" + p + "</b>문항 중 <b>" + n + "</b>문항을 랜덤으로 뽑습니다.";
     el.start.disabled = p === 0;
+
+    var compact = !!state.session;
+    el.setup.classList.toggle("compact", compact);
+    el.setupSummary.hidden = !compact;
+    el.start.textContent = compact ? "🎲 새로 뽑기" : "🎲 랜덤 출제 시작";
+    if (compact) {
+      var label = state.cats.length ? state.cats.join(" · ") : "전체";
+      el.sumText.innerHTML = "출제 범위 <b>" + esc(label) + "</b> · <b>" + n + "문항</b> 랜덤";
+    }
   }
 
   function renderCard() {
@@ -4440,6 +4466,15 @@
 
   el.start.addEventListener("click", startRandom);
 
+  el.setup.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    if (btn.getAttribute("data-act") === "expand") {
+      state.session = null; state.status = ""; renderAll();
+      if (el.setup.scrollIntoView) el.setup.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
   el.stage.addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-act]");
     if (!btn) return;
@@ -4455,10 +4490,9 @@
     else if (act === "finish") finishSession();
     else if (act === "retry") retryReview();
     else if (act === "new") startRandom();
-    else if (act === "scope") {
+    else if (act === "scope" || act === "expand") {
       state.session = null; state.status = ""; renderAll();
-      var setup = document.querySelector(".setup");
-      if (setup && setup.scrollIntoView) setup.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el.setup && el.setup.scrollIntoView) el.setup.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
 
