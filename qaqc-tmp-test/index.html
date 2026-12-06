@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa">
+<title>환경시험·검사 QA/QC 구술 대비 플래시카드</title>
+<style>
+  :root{
+    --bg:#f5f7fa;
+    --card:#ffffff;
+    --ink:#16202b;
+    --ink-soft:#4b5b6b;
+    --line:#dde4ec;
+    --accent:#1f6feb;
+    --accent-soft:#e8f1fe;
+    --good:#12855f;
+    --good-soft:#e6f6ef;
+    --warn:#a8590a;
+    --warn-soft:#fdf1e3;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.65;
+    padding:0 0 40px;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+  header{padding:22px 0 10px}
+  .eyebrow{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+  h1{font-size:22px;line-height:1.35;margin:6px 0 6px;font-weight:800;letter-spacing:-0.01em}
+  .sub{font-size:14px;color:var(--ink-soft);margin:0}
+
+  /* 진행 상황 */
+  .progress-box{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;margin:16px 0 6px;
+  }
+  .nums{display:flex;gap:8px;margin-bottom:12px}
+  .num{flex:1;text-align:center;background:var(--bg);border-radius:10px;padding:8px 4px}
+  .num b{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .num span{font-size:12px;color:var(--ink-soft)}
+  .num.done b{color:var(--good)}
+  .num.left b{color:var(--warn)}
+
+  .duo-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-soft);margin:0 0 5px}
+  .duo-row b{font-variant-numeric:tabular-nums;color:var(--ink)}
+  .bar{height:8px;background:#e7ecf3;border-radius:99px;overflow:hidden}
+  .bar + .duo-row{margin-top:12px}
+  .bar-fill{height:100%;width:0;background:var(--accent);border-radius:99px}
+  .bar-fill.good{background:var(--good)}
+
+  /* 필터 */
+  .section-label{font-size:12px;font-weight:700;color:var(--ink-soft);margin:18px 0 8px;letter-spacing:.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font:inherit;font-size:14px;font-weight:600;
+    background:var(--card);color:var(--ink-soft);
+    border:1px solid var(--line);border-radius:99px;
+    padding:8px 14px;cursor:pointer;min-height:40px;
+  }
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip .cnt{opacity:.65;font-weight:500;font-size:12px;margin-left:4px}
+  .chip.wide{width:100%;margin-top:10px;text-align:center;color:var(--ink);background:var(--accent-soft);border-color:#cfdffa}
+  .chip.wide[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* 카드 */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:20px 18px 16px;margin-top:18px;
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .badge{
+    font-size:12px;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);border-radius:8px;padding:5px 10px;white-space:nowrap;
+  }
+  .badge.memorized{color:var(--good);background:var(--good-soft)}
+  .counter{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+  .q{font-size:20px;line-height:1.5;font-weight:700;margin:0 0 4px;letter-spacing:-0.01em}
+
+  .btn{
+    font:inherit;font-weight:700;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);cursor:pointer;
+    padding:13px 16px;min-height:48px;
+  }
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;width:100%;font-size:16px;margin-top:16px}
+  .btn-good{background:var(--good);border-color:var(--good);color:#fff;flex:1;font-size:16px}
+  .btn-again{background:var(--warn-soft);border-color:#f0d3b1;color:var(--warn);flex:1;font-size:16px}
+
+  .answer{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .answer h3{font-size:12px;font-weight:800;color:var(--ink-soft);margin:0 0 6px;letter-spacing:.04em}
+  .answer p{margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--ink)}
+  .keys{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+  .keys li{
+    font-size:14px;font-weight:700;color:#1a3e6b;
+    background:#eef4fc;border:1px solid #d5e3f7;border-radius:8px;padding:5px 10px;
+  }
+  .tip{
+    background:var(--warn-soft);border:1px solid #f2dcc2;border-radius:12px;
+    padding:12px 14px;font-size:14px;color:#6d3f08;
+  }
+  .tip b{display:block;font-size:12px;letter-spacing:.04em;margin-bottom:4px;color:var(--warn)}
+
+  .actions{display:flex;gap:10px;margin-top:16px}
+  .nav{display:flex;gap:10px;margin-top:10px}
+  .nav .btn{flex:1;font-size:15px;color:var(--ink-soft);padding:11px 12px;min-height:44px}
+  .nav .btn:disabled{opacity:.4}
+
+  /* 세트 종료 화면 */
+  .finish{text-align:center;padding:28px 18px 22px}
+  .finish .mark{font-size:34px;line-height:1}
+  .finish h2{font-size:20px;margin:10px 0 6px;font-weight:800}
+  .finish p{margin:0 0 4px;font-size:15px;color:var(--ink-soft)}
+  .finish .big{font-size:15px;color:var(--ink);font-weight:700;margin:10px 0 18px}
+  .finish .btn{width:100%;margin-bottom:10px}
+  .finish .btn-good{flex:none}
+
+  .empty{text-align:center;color:var(--ink-soft);padding:40px 10px;font-size:15px}
+  .status{font-size:13px;color:var(--ink-soft);text-align:center;min-height:20px;margin-top:12px}
+
+  footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+  .reset{
+    font:inherit;font-size:14px;color:var(--ink-soft);background:none;border:0;
+    text-decoration:underline;cursor:pointer;padding:10px 2px;
+  }
+  .src{font-size:12px;color:#8a97a6;line-height:1.6;margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">구술시험 대비 · 55문항 · 20문항씩</div>
+    <h1>환경시험·검사 QA/QC 플래시카드</h1>
+    <p class="sub">질문을 보고 소리 내어 답한 뒤 정답을 확인하세요.</p>
+  </header>
+
+  <section class="progress-box" aria-label="진도">
+    <div class="nums">
+      <div class="num"><b id="n-total">0</b><span>전체</span></div>
+      <div class="num done"><b id="n-done">0</b><span>외운 것</span></div>
+      <div class="num left"><b id="n-left">0</b><span>남은 것</span></div>
+    </div>
+
+    <div class="duo-row"><span>이번 세트</span><b id="set-prog">0 / 20</b></div>
+    <div class="bar"><div class="bar-fill" id="set-bar"></div></div>
+
+    <div class="duo-row"><span>전체 진도</span><b id="all-prog">0 / 55</b></div>
+    <div class="bar"><div class="bar-fill good" id="all-bar"></div></div>
+  </section>
+
+  <div class="section-label">주제 고르기</div>
+  <div class="chips" id="cats" role="group" aria-label="주제 필터"></div>
+
+  <div class="section-label" id="sets-label">세트 (20문항씩)</div>
+  <div class="chips" id="sets" role="group" aria-label="세트 선택"></div>
+  <button class="chip wide" type="button" id="rand">🎲 랜덤으로 20문항 뽑기</button>
+
+  <main id="stage" aria-live="polite"></main>
+
+  <div class="status" id="status"></div>
+
+  <footer>
+    <button class="reset" id="reset" type="button">진도 초기화</button>
+    <p class="src">
+      문항과 수치는 『환경시험·검사 QA/QC 핸드북』(국립환경과학원, 2011) 본문에서 확인한 내용만 담았습니다.
+      외운 표시는 이 브라우저에만 저장되며, 세트를 바꾸거나 랜덤으로 뽑아도 문항별로 유지됩니다.
+    </p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CATS = ["검출한계", "정밀도·정확도", "검정곡선", "QC시료", "시료채취", "불확도", "장비·시약", "기타"];
+  var SET_SIZE = 2;
+  var STORE_KEY = "qaqc-exam-progress-v1";
+
+  var DATA = [
+    /* ── 검출한계 ───────────────────────────────────────────── */
+    {
+      id: "mdl-vs-loq",
+      cat: "검출한계",
+      q: "MDL과 LOQ의 차이는?",
+      a: "MDL은 방법검출한계로, 어떤 매질에서 시험법으로 측정했을 때 99 % 신뢰수준에서 0보다 분명히 큰 최소 농도입니다. 검출할 수 있으면 되고 반드시 정량할 수 있어야 하는 것은 아닙니다. 반면 LOQ는 정량한계로, 검정농도와 질량스펙트라를 완전히 확인할 수 있는 최소 수준이에요. 보통 같은 절차로 낮은 농도 시료를 7 ~ 10개 반복 측정해서 표준편차의 10배로 정합니다. 그래서 LOQ는 항상 MDL보다 높습니다.",
+      keys: ["MDL=99 % 신뢰수준에서 0보다 큰 최소 농도", "LOQ=정량 가능한 최소 수준", "LOQ=표준편차×10", "LOQ > MDL"],
+      tip: "검출은 3.143, 정량은 10배 — MDL은 찾기, LOQ는 세기."
+    },
+    {
+      id: "mdl-calc",
+      cat: "검출한계",
+      q: "방법검출한계는 어떻게 계산하나요?",
+      a: "EPA 방식으로는 측정항목의 예상 MDL 3 ~ 5배 농도로 매질첨가시료 7개를 만들어 분석합니다. 그 7개 결과의 표준편차에 자유도 6에 해당하는 t값 3.143을 곱하면 MDL이 됩니다. 이 3.143은 98 % 신뢰도, 한쪽으로 99 % 신뢰도일 때의 값이고, 99 % 신뢰도에서는 3.707을 씁니다. 만약 첨가 농도가 계산된 MDL의 5배 이상이면 더 낮은 농도로 다시 첨가해서 반복합니다.",
+      keys: ["매질첨가시료 7개", "MDL = 3.143 × s", "3.143=98 % 신뢰도·자유도 6", "99 % 신뢰도는 3.707"],
+      tip: "7개, 3.143 — 일곱 번 재서 3.143배."
+    },
+    {
+      id: "loq-calc",
+      cat: "검출한계",
+      q: "정량한계(LOQ)는 어떻게 구하나요?",
+      a: "MDL과 동일한 수행 절차로 구합니다. MDL 근처의 낮은 농도 시료를 7 ~ 10개 반복 측정한 다음, 그 표준편차의 10배를 LOQ로 정의합니다. 비슷한 개념으로 최소정량한계(MQL), 최소수준, 최소정량수준(MLQ)이라는 말도 함께 씁니다. EPA는 최소정량수준을 측정 가능한 검정 농도와 측정 신호를 완전히 확인할 수 있는 최소 수준이라고 정의하고 있어요.",
+      keys: ["낮은 농도 7 ~ 10개 반복", "표준편차 × 10", "MQL·MLQ와 같은 의미", "신호를 완전히 확인할 수 있는 최소 수준"],
+      tip: "MDL이 3.143이면 LOQ는 딱 10 — 열 배면 숫자로 말할 수 있다."
+    },
+    {
+      id: "idl-vs-mdl",
+      cat: "검출한계",
+      q: "기기검출한계(IDL)와 방법검출한계(MDL)의 차이는?",
+      a: "IDL은 기기에 시료를 직접 주입해서 얻는 검출한계입니다. 신호 대 잡음비 2 ~ 5배 농도나 바탕시료 반복 측정 표준편차의 3배, 또는 제조사가 제시한 값을 씁니다. MDL은 여기에 전처리와 분석 과정이 모두 포함된 값이에요. 그래서 같은 항목이라도 전처리를 거치면 MDL이 IDL보다 커지고, 시험법과 분석자에 따라 달라집니다.",
+      keys: ["IDL=기기에 직접 주입", "S/N 2 ~ 5배 또는 3s", "MDL=전처리 포함 전 과정", "MDL은 분석자·시험법에 따라 변함"],
+      tip: "기기만 보면 IDL, 과정까지 보면 MDL."
+    },
+    {
+      id: "lod-methods",
+      cat: "검출한계",
+      q: "검출한계를 구하는 방법 세 가지를 말해보세요.",
+      a: "첫째는 시각적 평가로, 검출한계 근처로 생각되는 농도의 시료를 반복 분석해서 확실히 검출되는 농도를 검출한계로 정합니다. 둘째는 신호 대 잡음비에 근거하는 방법으로, S/N비가 2 ~ 3배가 되는 농도를 검출한계로 봅니다. ICP나 AAS, 크로마토그래프에 주로 적용합니다. 셋째는 반응의 표준편차를 검정곡선 기울기로 나눈 값에 3.3을 곱하는 방법으로, DL = 3.3 σ/S 입니다.",
+      keys: ["시각적 평가", "S/N비 2 ~ 3배", "DL = 3.3 σ/S", "σ=반응의 표준편차, S=검정곡선 기울기"],
+      tip: "눈으로, 잡음으로, 기울기로 — 셋 다 3 근처의 숫자가 나온다."
+    },
+    {
+      id: "mdl-renew",
+      cat: "검출한계",
+      q: "방법검출한계는 언제 다시 산정해야 하나요?",
+      a: "분석자 교체, 분석장비 교체, 시험방법 변경처럼 실험실에 중요한 변경이 생기면 관련 항목의 검출한계를 모두 다시 시험해서 계산하고 문서화해야 합니다. 중요한 변화가 없었더라도 6개월 또는 1년마다 정기적으로 실시해서 관리합니다. MDL은 SOP와 시험결과 성적서에 명시해야 하고요. 이렇게 관리해야 시험법이 제시한 정량한계 이하의 값을 다룰 수 있는 능력을 유지할 수 있습니다.",
+      keys: ["분석자·장비·시험방법 변경 시", "변경 없어도 6개월 또는 1년", "SOP·성적서에 명시", "문서화"],
+      tip: "사람·기계·방법이 바뀌면 즉시, 아니면 반년에서 1년."
+    },
+
+    /* ── 정밀도·정확도 ──────────────────────────────────────── */
+    {
+      id: "acc-vs-prec",
+      cat: "정밀도·정확도",
+      q: "정확도와 정밀도의 차이는?",
+      a: "정확도는 시험 결과가 참값에 얼마나 가까운가를 나타내는 척도이고, 우연오차와 계통오차를 모두 포함합니다. 정밀도는 반복해서 측정한 결과들이 서로 얼마나 가까운가, 즉 재현성을 뜻합니다. 참값에 가까우면 정확하다고 하고, 반복값이 모여 있으면 정밀하다고 합니다. 정확도는 회수율로, 정밀도는 상대표준편차나 변동계수로 표현하는 것이 일반적입니다.",
+      keys: ["정확도=참값과의 거리", "정밀도=반복값끼리의 거리", "정확도는 회수율", "정밀도는 RSD·CV"],
+      tip: "정확도는 과녁의 중심, 정밀도는 화살의 뭉침."
+    },
+    {
+      id: "acc-eval",
+      cat: "정밀도·정확도",
+      q: "정확도는 어떻게 평가하나요?",
+      a: "정제수나 시료 매질로부터 회수율 %R을 측정해서 평가합니다. %R은 측정값을 참값으로 나눈 값에 100을 곱한 것이고, 첨가시료라면 첨가시료 농도에서 비첨가 농도를 뺀 값을 첨가한 알고 있는 농도로 나눠 100을 곱합니다. 평가는 검정 범위 전역에서 하는데, 범위를 3등분해 낮은 농도, 중간 농도, 높은 농도에서 각 3회씩, 전체 9회 이상 반복 측정합니다.",
+      keys: ["회수율 %R", "(첨가시료-비첨가)/첨가량×100", "3개 농도 × 3회 = 9회 이상", "검정범위 전역에서"],
+      tip: "세 농도를 세 번씩, 아홉 번이 정확도의 기본값."
+    },
+    {
+      id: "prec-eval",
+      cat: "정밀도·정확도",
+      q: "정밀도는 무엇으로 확인하고 표현하나요?",
+      a: "이중시료나 반복시료 분석으로 확인합니다. 이때 시료는 방법검출한계 이상의 농도가 들어 있거나 매질첨가로 준비해야 합니다. 표현은 일반적으로 상대표준편차(RSD)나 변동계수(CV)로 합니다. 정밀도 평가도 농도 범위 안에서 3개 농도에 대해 각 3회씩, 총 9회 이상 측정합니다.",
+      keys: ["이중·반복시료", "MDL 이상 농도 또는 매질첨가", "RSD, CV", "3개 농도 × 3회"],
+      tip: "정밀도는 흩어진 폭 — 표준편차를 평균으로 나눈 RSD."
+    },
+    {
+      id: "prec-levels",
+      cat: "정밀도·정확도",
+      q: "반복성, 중간정밀도, 재현성의 차이는?",
+      a: "반복성은 단시간 사이에 동일 조건에서 측정할 때의 정밀도입니다. 중간정밀도는 실험실내 정밀도라고도 하는데, 같은 실험실 안에서 실험일이나 분석자, 기구, 기기 중 하나 이상이 바뀐 상태의 정밀도입니다. 재현성은 실험실간 정밀도로, 하나의 균일한 시료를 서로 다른 실험실에서 측정한 경우의 정밀도를 말합니다. 실험실 안에서는 주로 반복성이나 실험실내 정밀도를 평가하고, 실험실간 정밀도는 국립환경과학원 숙련도 시험 같은 방법으로 평가합니다.",
+      keys: ["반복성=같은 조건·짧은 시간", "중간정밀도=실험실내, 조건 일부 변경", "재현성=실험실간", "숙련도 시험으로 평가"],
+      tip: "한 자리(반복) → 한 실험실(중간) → 여러 실험실(재현)."
+    },
+    {
+      id: "bias",
+      cat: "정밀도·정확도",
+      q: "편향(bias)이란 무엇인가요?",
+      a: "시험방법에서 생기는 계통오차 때문에 평균의 오차가 0이 되지 않는 상태를 말합니다. 온도 효과나 추출의 비효율, 오염, 검정 오차 같은 것이 원인입니다. 즉 우연히 흩어져서 생기는 것이 아니라 한쪽으로 치우쳐 생기는 오차입니다. 그래서 편향은 반복 측정으로 줄어들지 않고, 표준물질이나 매질첨가시료로 그 정도를 확인해야 합니다.",
+      keys: ["계통오차로 인한 치우침", "평균 오차 ≠ 0", "온도·추출 효율·오염·검정오차", "표준물질·매질첨가로 확인"],
+      tip: "편향은 화살이 한쪽으로 쏠린 것 — 아무리 쏴도 중심에 안 온다."
+    },
+    {
+      id: "rpd",
+      cat: "정밀도·정확도",
+      q: "RPD는 어떻게 계산하고 언제 쓰나요?",
+      a: "RPD는 상대백분차이로, 두 측정값의 차를 두 값의 평균으로 나누고 100을 곱합니다. 현장 이중시료를 분석해서 정밀도를 평가할 때 씁니다. RPD가 0이면 가장 이상적인 상태이고, 값이 커질수록 정밀도가 낮다고 봅니다. 예를 들어 두 값이 1과 99라면 RPD는 약 190 %가 됩니다.",
+      keys: ["(A-B)/((A+B)/2)×100", "현장 이중시료의 정밀도", "0에 가까울수록 좋음", "1과 99면 약 190 %"],
+      tip: "RPD는 두 값의 상대적 거리 — 0이면 붙어 있다."
+    },
+    {
+      id: "error-types",
+      cat: "정밀도·정확도",
+      q: "계통오차와 우연오차의 차이는?",
+      a: "계통오차는 재현 가능하고 어떤 수단으로 보정할 수 있는 오차라서 측정값에 편차를 만듭니다. 개인오차, 기기오차, 방법오차는 모두 계통오차에 속합니다. 우연오차는 재현이 불가능하고 원인을 알 수 없어 보정할 수 없는 오차로, 측정값에 분산을 만듭니다. 그래서 계통오차는 표준물질로 찾아 교정하고, 우연오차는 반복 측정으로 줄입니다.",
+      keys: ["계통=보정 가능·편차", "우연=보정 불가·분산", "개인·기기·방법오차는 계통", "반복 측정으로 우연오차 감소"],
+      tip: "계통은 고칠 수 있고, 우연은 줄일 수만 있다."
+    },
+
+    /* ── 검정곡선 ───────────────────────────────────────────── */
+    {
+      id: "initial-cal",
+      cat: "검정곡선",
+      q: "초기검정은 어떻게 하나요?",
+      a: "분석대상 표준물질을 최소 5개 농도로 준비해서 수행합니다. 가장 낮은 농도는 최소정량한계여야 하고, 가장 높은 농도는 정량범위의 최고 농도나 그와 비슷한 농도여야 합니다. 농도 범위는 실제 시료에 존재하는 농도를 포함해야 하고, 농도 간 차이는 10배수를 넘지 않게 잡습니다. 예를 들어 1 ~ 1000 범위라면 1, 10, 100, 1000을 씁니다.",
+      keys: ["최소 5개 농도", "최저 농도 = LOQ", "최고 농도 = 정량범위 상한", "농도 간 차이 10배 이하"],
+      tip: "다섯 점, 아래는 LOQ, 위는 범위 끝, 간격은 열 배까지."
+    },
+    {
+      id: "cal-r",
+      cat: "검정곡선",
+      q: "검정곡선의 상관계수 기준은 얼마인가요?",
+      a: "선형회귀를 쓰는 경우 상관계수는 0.995 이상이어야 합니다. 검정곡선을 작성한 뒤 각 검정점을 다시 계산해서 그 값이 ±20 % 안에 들어야 하고, 한 점이라도 벗어나면 정량 전에 원인을 확인하고 보정해야 합니다. 실무에서는 0.999 이상을 요구하고, 0.9998 이상이면 바람직하다고 봅니다. 감응인자나 검정인자를 쓰는 경우에는 각 분석물질의 상대표준편차가 20 % 이하여야 합니다.",
+      keys: ["0.995 이상", "각 검정점 재계산 ±20 %", "0.999 이상, 0.9998 바람직", "감응인자 RSD 20 % 이하"],
+      tip: "0.995는 문턱, 0.9998은 목표."
+    },
+    {
+      id: "cal-renew",
+      cat: "검정곡선",
+      q: "검정곡선은 언제 다시 작성해야 하나요?",
+      a: "원칙적으로 시료를 분석할 때마다 새로 작성합니다. 시험방법에 별도 요구사항이 있으면 그것을 따르고요. 부득이하게 한 시료군의 분석이 하루를 넘기더라도 2일을 넘지 않아야 하고, 3일 이상 넘기면 검정곡선을 새로 작성해야 합니다. 검정곡선검증에서 기준값을 초과한 경우에도 다시 작성하고, 이상이 없으면 검증 이후 시료부터 다시 분석합니다.",
+      keys: ["시료 분석 시마다", "시료군 2일 초과 금지", "3일 이상이면 재작성", "검증 기준 초과 시 재작성"],
+      tip: "하루는 봐주고 이틀은 아슬아슬, 사흘은 새로."
+    },
+    {
+      id: "continuing-cal",
+      cat: "검정곡선",
+      q: "수시검정은 언제, 어떤 기준으로 하나요?",
+      a: "수시검정은 검정표준용액을 분석해서 기기 성능이 초기검정에서 크게 변하지 않았는지 주기적으로 확인하는 것입니다. GC는 시료 10개마다, GC/MS는 시료 20개마다 또는 12시간마다, 필요하면 더 자주 합니다. 허용기준은 검정표준용액의 알고 있는 값이나 기대값에 대해 ±20 %, 즉 80 ~ 120 % 회수율입니다. 만족하지 못하면 표준용액을 다시 분석하거나 초기검정을 다시 합니다.",
+      keys: ["GC 10개, GC/MS 20개 또는 12시간", "±20 %(80 ~ 120 %)", "불만족 시 재분석 또는 초기검정", "기기 성능 변화 확인"],
+      tip: "GC는 열에 하나, GC/MS는 스무에 하나."
+    },
+    {
+      id: "ccv-ccs-cvs",
+      cat: "검정곡선",
+      q: "CCV, CCS, CVS는 각각 무엇인가요?",
+      a: "CCV는 검정곡선검증으로, 바탕시료와 표준물질 최소 2개 시료로 시료 분석 전에 검정곡선을 확인하는 것입니다. 관리기준은 보통 90 ~ 110 %이고, 시료 10 ~ 20개 단위나 시료군별로, 분석이 길면 8시간 간격으로 실시합니다. CCS는 연속검정표준물질로, 분석 중간농도 표준물질로 검정곡선의 정확성을 확인하며 편차가 5 % 이내여야 합니다. CVS는 교정검증표준물질로, CRM이나 다른 검정곡선으로 검증한 표준물질을 쓰고 회수율이 100 %에서 ±10 % 이내여야 합니다.",
+      keys: ["CCV=90 ~ 110 %, 10 ~ 20개 단위·8시간", "CCS=중간농도, 5 % 이내", "CVS=CRM 사용, ±10 %", "셋 다 검정곡선의 신뢰 확인"],
+      tip: "CCV는 문지기(10 %), CCS는 중간 점검(5 %), CVS는 외부 증인(10 %)."
+    },
+    {
+      id: "cal-procedure",
+      cat: "검정곡선",
+      q: "초기 검정곡선 작성 절차를 순서대로 말해보세요.",
+      a: "먼저 시험법의 최적 범위 안에서 교정용 표준물질과 바탕시료로 검정곡선을 그립니다. 계산된 상관계수로 곡선의 허용 여부를 결정하고, CCS로 검증해서 5 % 이내인지 봅니다. 다음으로 교정용 표준물질과 다른 CVS로 검증해 참값의 10 % 이내여야 초기교정이 허용됩니다. 전처리가 포함된 분석법이라면 바탕시료와 LCS를 시료와 같은 방법으로 전처리해 실제값의 15 % 이내인지 확인합니다.",
+      keys: ["표준물질+바탕으로 곡선 작성", "상관계수로 허용 판정", "CCS 5 % 이내", "CVS 10 % 이내", "바탕·LCS 15 % 이내"],
+      tip: "그리고 → 상관계수 → CCS 5 → CVS 10 → LCS 15."
+    },
+    {
+      id: "linearity-range",
+      cat: "검정곡선",
+      q: "직선성과 범위란 무엇인가요?",
+      a: "직선성은 일정 범위 안에서 분석대상물질의 양이나 농도에 대해 직선적인 측정값을 얻을 수 있는 능력입니다. 범위는 시험방법이 적절한 정밀도와 정확도, 직선성을 충분히 보여줄 수 있는 하한값과 상한값 사이의 영역입니다. 두 가지를 입증하려면 표준원액을 농도별로 희석해 최소 5개 농도에서 직선성을 증명해야 합니다. 검정곡선은 정도관리 시료와 실제 시료에 있는 농도 범위를 모두 포함해야 합니다.",
+      keys: ["직선성=직선적 측정값을 얻는 능력", "범위=하한과 상한 사이", "최소 5개 농도로 입증", "실제 시료 농도 범위 포함"],
+      tip: "직선성은 모양, 범위는 폭."
+    },
+
+    /* ── QC시료 ─────────────────────────────────────────────── */
+    {
+      id: "method-blank",
+      cat: "QC시료",
+      q: "방법바탕시료란 무엇이고 어떤 기준이 있나요?",
+      a: "측정하려는 물질이 전혀 들어 있지 않다고 증명된 시료에, 실제 시료와 같은 용량과 같은 비율의 시약을 넣고 동일한 전처리와 시험 절차로 준비한 바탕시료입니다. 시약과 수행 절차, 오염을 확인하는 데 씁니다. 방법바탕시료는 방법검출한계보다 반드시 낮은 농도여야 합니다. 수질시료에서는 시약바탕시료나 실험실바탕시료를 방법바탕시료로 씁니다.",
+      keys: ["분석물질이 없는 것이 증명된 시료", "시료와 동일한 시약·전처리", "시약·절차·오염 확인", "MDL보다 낮아야 함"],
+      tip: "방법바탕은 아무것도 없는 시료를 진짜처럼 돌린 것."
+    },
+    {
+      id: "field-blank",
+      cat: "QC시료",
+      q: "현장바탕시료는 어떻게 만들고 무엇을 보나요?",
+      a: "분석물질이 들어 있지 않은 깨끗한 물을 깨끗한 시료용기에 채워 현장으로 가져갑니다. 현장에서 시료와 똑같이 취급하고, 보존제가 필요하면 똑같이 넣어서 운송하고 분석합니다. 이렇게 해서 채취, 운송, 분석 전 과정에서 생기는 문제를 찾습니다. 분석결과는 분석물질이 없는 것으로 나와야 하고, 모든 현장 시료보다 5배 정도 낮은 값이어야 하며, 시료 한 세트당 1개면 충분합니다.",
+      keys: ["분석물질 없는 깨끗한 물", "현장에서 시료와 동일 취급", "채취·운송·분석 오염 확인", "시료 세트당 1개, 시료의 1/5 수준"],
+      tip: "현장바탕은 빈 손으로 다녀온 용기 — 시료보다 5배 낮아야."
+    },
+    {
+      id: "trip-equip-blank",
+      cat: "QC시료",
+      q: "운반바탕시료와 기구·세척바탕시료의 차이는?",
+      a: "운반바탕시료는 용기바탕시료라고도 하고, 운송 중에 용기에서 오염되는지를 확인합니다. 측정성분이 없는 용매를 용기에 가득 채워 밀봉한 뒤 현장에 가지고 갔다가 시료와 같이 분석하며, 보통 매일 1개씩 준비합니다. 기구바탕시료와 세척바탕시료는 채취 기구의 청결을 확인하는 것으로 목적이 같아 기구·세척바탕시료라고 함께 부르고, 시료군별로 1개를 준비합니다.",
+      keys: ["운반=용기·운송 중 오염, 매일 1개", "기구·세척=채취기구 청결, 시료군별 1개", "측정성분 없는 용매 사용", "3일 일정이면 운반바탕 3개"],
+      tip: "운반은 하루에 하나, 기구는 한 묶음에 하나."
+    },
+    {
+      id: "matrix-spike",
+      cat: "QC시료",
+      q: "매질첨가시료는 왜 만드나요?",
+      a: "알고 있는 농도의 분석항목을 시료에 첨가한 것으로, 첨가는 전처리나 시험 전에 해야 합니다. 이 시료로 주어진 시료 매질이 측정항목 시험에 간섭을 일으키는지, 전처리와 시험방법에 문제가 없는지를 확인합니다. 첨가용 저장용액은 기기검출한계의 10배에서 100배 농도로 만들고, 원 시료 농도의 약 3 ~ 5배가 되도록 넣습니다. 첨가물질의 회수율은 정확도와 정밀도 계산에 쓰입니다.",
+      keys: ["전처리 전에 알고 있는 농도 첨가", "매질 간섭·전처리 문제 확인", "IDL의 10 ~ 100배", "원 시료 농도의 3 ~ 5배"],
+      tip: "매질첨가는 일부러 넣어 보고 얼마나 돌아오나 재는 것."
+    },
+    {
+      id: "dup-vs-split",
+      cat: "QC시료",
+      q: "이중시료와 분할시료의 차이는?",
+      a: "이중시료는 한 개의 시료를 둘 이상으로 나누어 동일한 조건에서 측정하고 그 차이로 분석의 오차를 평가합니다. 현장이중시료와 눈가림현장이중시료로 나뉘고, 정도관리용 이중시료도 있습니다. 분할시료는 하나의 시료를 둘 이상의 용기에 나누어 서로 다른 분석자나 분석실에 보내는 것으로, 분석자간·실험실간 정밀도나 시험방법의 재현성을 평가합니다. 나누기 전에 충분히 혼합해야 하고, 현장에서 나누면 현장분할시료, 분석실에서 나누면 실험실분할시료라고 합니다.",
+      keys: ["이중=한 시료를 나눠 같은 조건 측정", "분할=다른 분석자·실험실에 나눠 줌", "분할은 재현성 평가", "나누기 전 충분히 혼합"],
+      tip: "이중은 내가 두 번, 분할은 남에게 한 번."
+    },
+    {
+      id: "blind-dup",
+      cat: "QC시료",
+      q: "눈가림 이중시료(blind duplicate)란?",
+      a: "같은 시각에 같은 장소에서 채취한 이중시료이지만, 별도의 시료로 관리·분석되어 분석자가 이중시료임을 인식하지 못하는 시료입니다. 그래서 분석자가 특별히 신경 쓰지 않은 상태의 정밀도를 평가할 수 있습니다. 같은 취지로, 현장에서 시료 분할과 내용에 대한 설명 없이 주어진 시료를 눈가림현장분할시료라고 합니다. 정도관리 쪽에서는 농도를 모르는 눈가림 정도관리점검시료를 반년에 한 번씩 분석합니다.",
+      keys: ["분석자가 이중시료임을 모름", "분석자의 실제 정밀도 평가", "눈가림현장분할시료도 같은 원리", "눈가림 정도관리점검시료는 반년에 1회"],
+      tip: "눈가림은 모르게 시키는 것 — 그래야 진짜 실력이 나온다."
+    },
+    {
+      id: "lcs",
+      cat: "QC시료",
+      q: "실험실관리시료(LCS)란 무엇인가요?",
+      a: "검정곡선을 비롯한 모든 정도관리에 사용한 표준물질의 정확도를 평가하기 위한 시료입니다. 중요한 점은 반드시 검정곡선이나 정도관리에 쓴 표준물질과 다른 제조사 또는 기관의 표준물질을 써서 교차 확인해야 한다는 것입니다. 방법검출한계의 3 ~ 10배나 검정 표준용액의 중간 농도로 만들어 일상 시료와 함께 수행합니다. 전처리가 있는 분석에서는 시료와 같은 방법으로 전처리하고, 결과는 실제값의 ±15 % 이내여야 합니다.",
+      keys: ["표준물질 정확도 평가", "다른 제조사 표준물질로 교차 확인", "MDL 3 ~ 10배", "전처리 후 ±15 %"],
+      tip: "LCS는 남의 자로 내 자를 검사 — 그래서 다른 제조사."
+    },
+    {
+      id: "batch-qc",
+      cat: "QC시료",
+      q: "시료군(batch)과 정도관리 시료 수량 기준은?",
+      a: "동일한 절차로 시험할 비슷한 시료들의 그룹을 시료군이라고 하고, 일반적으로 20개 미만을 한 시료군으로 봅니다. 정도관리 절차를 수행할 때 한 그룹의 시료 수가 20개를 넘으면 가능하면 20개 이하로 조절해야 합니다. 실제 운영 예를 보면 바탕시료, 참고시료, 이중시료, 매질첨가시료를 20개마다 1개 이상 넣고, PCBs나 유기염소계처럼 민감한 항목은 10개마다 1개 이상 넣습니다. 운반바탕시료는 매일 1개, 기구·세척바탕시료는 시료군별 1개, 전처리바탕시료는 전처리한 날 1회 준비합니다.",
+      keys: ["시료군=20개 이하", "20개마다 1개 이상 QC 시료", "PCBs 등은 10개마다 1개", "운반바탕 매일 1개"],
+      tip: "스무 개에 하나, 민감한 항목은 열 개에 하나."
+    },
+    {
+      id: "qcs-surrogate",
+      cat: "QC시료",
+      q: "정도관리시료(QCS)와 대체표준물질(surrogate)의 역할은?",
+      a: "정도관리시료는 전처리 과정과 사용한 초자, 분석기기의 이상 유무, 측정 오염물질의 오염이나 손실을 평가하기 위해 준비하는 시료입니다. 방법검출한계의 10배나 검정 표준용액의 중간 농도로 만들어 일상 시료와 같이 수행하고, 정밀도와 정확도 자료로 관리차트를 작성합니다. 대체표준물질은 분석 대상과 화학적 조성이나 추출, 크로마토그래피가 유사하지만 환경에서 통상 검출되지 않는 물질로, 모든 바탕시료와 표준물질, 시료에 주입해 전처리부터 분석까지 전체 효율을 모니터합니다. 대체표준물질의 회수율이 수용한계를 벗어나면 적절히 수정한 뒤 재분석해야 합니다.",
+      keys: ["QCS=전처리·초자·기기 이상, 오염/손실 평가", "QCS는 MDL 10배 또는 중간농도", "surrogate=전 과정 효율 모니터", "회수율 이탈 시 재분석"],
+      tip: "QCS는 과정을 감시하고, surrogate는 길을 따라가 본다."
+    },
+
+    /* ── 시료채취 ───────────────────────────────────────────── */
+    {
+      id: "representative",
+      cat: "시료채취",
+      q: "시료의 대표성이 왜 중요한가요?",
+      a: "시료의 대표성은 EPA 데이터 품질 지표 5대 요소 중 하나로, 시료채취 과정에서 가장 중요한 요소입니다. 대표성이 없는 시료를 채취해서 분석하면 관심 있는 부분의 데이터를 얻을 수 없고, 연구 목적과 반대되는 결과에 도달할 수도 있습니다. 그래서 채취지점과 시각을 정할 때 그 시료가 어떤 지역과 형태, 양, 시간을 대표하는지를 먼저 따져야 합니다.",
+      keys: ["EPA 데이터 품질 지표 5대 요소", "채취에서 가장 중요한 요소", "대표성 없으면 결론이 뒤집힘", "지역·형태·양·시간의 대표성"],
+      tip: "대표성은 그 한 컵이 그 강을 말할 수 있나의 문제."
+    },
+    {
+      id: "sampling-design",
+      cat: "시료채취",
+      q: "대표성 있는 채취지점 선정 방법 세 가지는?",
+      a: "유의적 샘플링은 전문 지식과 경험을 바탕으로 주관적으로 지점을 고르는 방법으로, 선행 연구가 있거나 특정 지점의 오염 여부를 확인할 때 씁니다. 임의적 샘플링은 시료군 전체에서 임의로 고르는 방법이고, 계통 표본 샘플링은 시료군을 일정한 격자로 구획해 격자 교차점이나 중심에서 채취하는 방법입니다. 이 밖에 층별 임의 샘플링, 혼합 채취, 조사용 샘플링, 횡단면 샘플링이 있고, 목적에 따라 조합해서 씁니다.",
+      keys: ["유의적(judgmental)", "임의적(random)", "계통 표본(systematic)", "층별 임의·혼합·횡단면"],
+      tip: "경험으로(유의), 무작위로(임의), 격자로(계통)."
+    },
+    {
+      id: "container",
+      cat: "시료채취",
+      q: "시료 용기는 어떻게 고르나요?",
+      a: "용기는 시료와 반응하지 않고 부서지거나 새지 않아야 하며, 분석 목적에 맞는 양을 담을 수 있어야 합니다. 플라스틱 용기는 무기시료에 가장 좋고, 유리와 테플론 용기는 유기물질 분석에 많이 씁니다. 유기시료 중 추출이 필요한 경우에는 나선형 뚜껑과 테플론으로 안을 감싼 실리콘 격막이 있는 붕규산염 유리 바이알을 씁니다. 예를 들어 VOCs는 40 mL 유리 바이알에 테플론 격막을 쓰고, 금속은 250 mL 플라스틱 용기를 씁니다.",
+      keys: ["무기=플라스틱", "유기=유리·테플론", "VOCs=40 mL 유리+테플론 격막", "시료와 반응하지 않고 새지 않게"],
+      tip: "무기는 플라스틱, 유기는 유리 — VOCs는 작은 유리병."
+    },
+    {
+      id: "preservation",
+      cat: "시료채취",
+      q: "시료 보존의 기본 원칙을 말해보세요.",
+      a: "먼저 4 ℃ 냉장 보관이 기본이고, 항목에 따라 산이나 염기를 넣어 pH를 맞춥니다. 보존제는 시약등급 이상을 쓰고, 피펫으로 각 시료 용기에 따로 넣은 뒤 잘 섞어 pH를 확인합니다. 첨가한 것과 같은 양의 보존제를 모든 바탕시료에도 넣어야 합니다. 산성 보존제는 산성 연기나 독성 가스가 생기지 않도록 환기가 잘 되는 곳에서 다루고, 산과 용매는 각각 전용 보관함에 분리해 보관합니다.",
+      keys: ["4 ℃ 냉장", "보존제는 시약등급 이상, 피펫으로 각 용기에", "바탕시료에도 같은 양", "산·용매는 전용 보관함에 분리"],
+      tip: "차게, 똑같이, 따로 — 4 ℃·동일 첨가·분리 보관."
+    },
+    {
+      id: "metal-preserve",
+      cat: "시료채취",
+      q: "금속 시료의 보존 방법과 보존기간은?",
+      a: "용존 금속은 현장에서 여과한 뒤 질산으로 pH 2 이하가 되게 보존하고 6개월까지 보관할 수 있습니다. 부유 금속도 현장 여과 후 질산으로 pH 2 이하, 6개월이고, 총금속은 여과하지 않고 질산으로 pH 2 이하, 6개월입니다. 6가크로뮴은 다릅니다. 다른 금속 시료와 구분해서 채취하고 산성 보존제를 넣지 않으며, 4 ℃로 24시간 안에 분석해야 합니다.",
+      keys: ["질산으로 pH < 2", "용존·부유·총금속 모두 6개월", "용존·부유는 현장 여과", "6가크로뮴은 산 첨가 금지, 4 ℃ 24시간"],
+      tip: "금속은 산으로 6개월, 6가크로뮴만 예외로 하루."
+    },
+    {
+      id: "holding-time",
+      cat: "시료채취",
+      q: "보존기간(holding time) 예를 들어보세요.",
+      a: "pH와 용존산소, 잔류염소, 아황산염은 즉시 측정해야 합니다. BOD는 4 ℃에서 48시간, COD는 황산으로 pH 2 이하에서 28일입니다. 질산염과 아질산염은 4 ℃에서 48시간이고, 암모니아성 질소와 총질소는 황산으로 pH 2 이하에서 28일입니다. 시안화물은 NaOH로 pH 12 이상에서 14일, 6가크로뮴은 4 ℃에서 24시간입니다.",
+      keys: ["pH·DO·잔류염소=즉시", "BOD 48시간, COD 28일", "질산염 48시간, 총질소 28일", "시안화물 pH>12로 14일"],
+      tip: "급한 건 즉시, BOD와 질산염은 이틀, COD와 질소는 28일."
+    },
+    {
+      id: "voc-handling",
+      cat: "시료채취",
+      q: "VOCs 시료는 어떻게 취급하나요?",
+      a: "VOCs 시료는 각각 플라스틱 백에 포장하고, VOCs만이라고 적힌 별도의 냉각기에서 보관해야 합니다. 용기는 40 mL 유리 바이알에 테플론으로 감싼 격막을 쓰고, 0.008 % Na2S2O3로 잔류염소를 제거한 뒤 4 ℃에서 14일 안에 분석합니다. 방향족 화합물은 여기에 염산으로 pH 2 이하가 되게 합니다. 시료는 가능한 한 빨리 실험실로 옮겨야 합니다.",
+      keys: ["플라스틱 백에 개별 포장", "VOCs만 별도 냉각기", "40 mL 유리+테플론 격막", "0.008 % Na2S2O3, 4 ℃, 14일"],
+      tip: "VOCs는 이웃과 섞이면 안 된다 — 따로 싸고 따로 차갑게."
+    },
+    {
+      id: "river-depth",
+      cat: "시료채취",
+      q: "하천 단면에서 채수 위치는 어떻게 정하나요?",
+      a: "수심이 가장 깊은 수면 지점과, 그 지점을 중심으로 수면 폭을 좌우 2등분한 각 지점에서 채수합니다. 수심이 2 m 미만이면 수심의 1/3에서, 2 m 이상이면 수심의 1/3과 2/3에서 각각 채수합니다. 각 위치의 분석 결과를 종합해 그 지점의 수질로 하거나, 섞어서 하나의 시료로 만들 수도 있습니다. 일반적으로는 3 ~ 5곳에서 채취하는 것이 대표성 있는 혼합시료를 만드는 데 적당하고, 좁거나 얕은 곳은 그보다 적어도 됩니다.",
+      keys: ["수심 최심점 + 좌우 2등분 지점", "2 m 미만은 1/3", "2 m 이상은 1/3과 2/3", "3 ~ 5곳이 적당"],
+      tip: "얕으면 1/3 한 번, 깊으면 1/3과 2/3 두 번."
+    },
+
+    /* ── 불확도 ─────────────────────────────────────────────── */
+    {
+      id: "abs-rel-unc",
+      cat: "불확도",
+      q: "절대불확도와 상대불확도의 차이는?",
+      a: "절대불확도는 측정에 따르는 불확도의 한계를 측정값과 같은 단위로 표현한 것입니다. 예를 들어 눈금을 읽을 때 추정되는 불확도가 ±0.04라면 읽기와 관련된 절대불확도가 ±0.04가 됩니다. 상대불확도는 이 절대불확도를 측정 크기로 나눈 비율입니다. 백분율로 나타내면 절대불확도를 측정 크기로 나눈 뒤 100을 곱합니다. 그래서 같은 절대불확도라도 측정값이 크면 상대불확도는 작아집니다.",
+      keys: ["절대=측정값과 같은 단위", "상대=절대불확도/측정 크기", "백분율은 ×100", "값이 크면 상대불확도는 작아짐"],
+      tip: "절대는 ±몇, 상대는 몇 %."
+    },
+    {
+      id: "unc-add",
+      cat: "불확도",
+      q: "덧셈과 뺄셈에서 불확도는 어떻게 전파되나요?",
+      a: "각 측정값의 절대불확도를 제곱해서 더한 뒤 제곱근을 취합니다. 예를 들어 y = x1 + x2 - x3라면 y의 분산은 각 절대불확도의 제곱의 합이 되고, y의 절대불확도는 그 합의 제곱근입니다. 단순히 불확도를 더하지 않는다는 점이 중요합니다. 제곱합으로 계산하기 때문에 결과의 불확도는 각각의 불확도보다 커지지만, 단순 합보다는 작아집니다.",
+      keys: ["절대불확도를 제곱해서 합", "제곱근을 취함", "단순 합이 아님", "e_y = √(e1²+e2²+e3²)"],
+      tip: "더하기는 제곱해서 더하고 뿌리 — 서로 다른 방향의 흔들림."
+    },
+    {
+      id: "unc-mul",
+      cat: "불확도",
+      q: "곱셈과 나눗셈에서는 불확도가 어떻게 전파되나요?",
+      a: "이때는 절대불확도가 아니라 상대불확도를 씁니다. 각 측정값의 상대불확도를 제곱해서 더한 뒤 제곱근을 취하고, 그 값에 계산 결과 y를 곱해서 절대불확도를 구합니다. 즉 y의 상대불확도는 각 인자의 상대불확도를 제곱합한 것의 제곱근입니다. 지수식에서도 지수 자체에는 불확도가 없다고 보고 x의 상대불확도에 지수를 곱하는 방식으로 처리합니다.",
+      keys: ["상대불확도를 제곱합", "제곱근 × y = 절대불확도", "지수는 지수배", "e_y = y×√(Σ(ei/xi)²)"],
+      tip: "곱하고 나누면 비율로 모은다."
+    },
+    {
+      id: "sig-fig",
+      cat: "불확도",
+      q: "유효숫자란 무엇이고, 0.0025는 몇 자리인가요?",
+      a: "유효숫자는 측정 결과를 나타내는 숫자 중에서 위치만을 나타내는 0을 제외한, 의미 있는 숫자입니다. 0.0025에서 소수점 앞의 0.00은 자리만 나타내는 0이므로 유효숫자에 들어가지 않습니다. 따라서 유효숫자는 2와 5로 두 자리입니다. 계산할 때는 곱하거나 나눌 경우 계산에 쓰인 숫자 중 가장 적은 유효숫자 자릿수에 맞춰 결과를 적습니다.",
+      keys: ["위치만 나타내는 0은 제외", "0.0025는 2자리", "0이 아닌 숫자 사이의 0은 유효", "가장 적은 자릿수에 맞춤"],
+      tip: "앞의 0은 자리, 사이의 0은 숫자."
+    },
+    {
+      id: "ph-unc",
+      cat: "불확도",
+      q: "pH 5.21 ± 0.03일 때 수소이온 농도와 불확도는?",
+      a: "pH는 -log[H+]이므로 수소이온 농도는 10의 -5.21승, 즉 6.17 × 10⁻⁶ M입니다. 이렇게 대수식을 되돌릴 때는 역대수 규칙을 써서 상대불확도가 2.3026에 pH의 절대불확도를 곱한 값이 됩니다. 2.3026 × 0.03 = 0.0691이므로, 절대불확도는 0.0691 × 6.17 × 10⁻⁶ = 4.26 × 10⁻⁷ M입니다. 따라서 [H+] = 6.17 × 10⁻⁶ ± 4.26 × 10⁻⁷ M로 보고합니다.",
+      keys: ["[H+] = 10^(-pH)", "역대수: 상대불확도 = 2.3026 × e_x", "6.17 × 10⁻⁶ M", "±4.26 × 10⁻⁷ M"],
+      tip: "pH 불확도는 2.3배로 부풀려 역수를 취한다."
+    },
+    {
+      id: "cal-not-result",
+      cat: "불확도",
+      q: "검정곡선만으로 측정결과를 보고할 수 있나요?",
+      a: "아니요. 검정곡선은 지시값과 그에 해당하는 측정값 사이의 관계를 나타내는 표현일 뿐입니다. 일대일 관계를 나타내지만 측정불확도에 관한 정보는 포함하지 않으므로, 검정곡선 자체가 측정결과를 나타내는 것은 아닙니다. 그래서 검정곡선으로 농도를 계산했다고 해서 그것을 곧바로 최종 결과로 보고해서는 안 되고, 불확도와 정도관리 결과를 함께 제시해야 합니다.",
+      keys: ["검정곡선=지시값과 측정값의 관계", "측정불확도 정보 없음", "검정곡선 ≠ 측정결과", "불확도·QC 결과와 함께 보고"],
+      tip: "곡선은 자, 결과는 자로 잰 값 — 자에 오차 표시는 없다."
+    },
+
+    /* ── 장비·시약 ──────────────────────────────────────────── */
+    {
+      id: "cal-types",
+      cat: "장비·시약",
+      q: "분석기기 교정은 어떻게 구분하나요?",
+      a: "초기교정과 수시교정으로 구분합니다. 초기교정은 분석기기가 안정화된 뒤 분석을 시작하기 전에 하고, 그 검증은 분석 과정 중에 수시교정용 표준용액이나 표준가스로 합니다. 수시교정에서 초기교정에 대한 검증이 허용기준을 초과하면 초기교정을 다시 실시해서 분석합니다. 조건이 없으면 바탕시료와 3개 이상의 농도로 검정곡선을 작성합니다.",
+      keys: ["초기교정=분석 전", "수시교정=분석 중 검증", "기준 초과 시 초기교정 재실시", "바탕+3개 이상 농도"],
+      tip: "시작 전에 초기, 도중에 수시 — 넘으면 처음부터."
+    },
+    {
+      id: "balance",
+      cat: "장비·시약",
+      q: "분석용 저울의 관리 기준을 말해보세요.",
+      a: "분석용 저울은 최소한 0.0001 g까지 측정할 수 있어야 하고, 실내온도 20 ± 2 ℃, 상대습도 45 ~ 60 %를 유지해야 합니다. 진동과 직사광선, 자기를 띠는 기계를 피하고 견고한 받침대에 수평을 맞춰 설치합니다. 사용 전에는 1시간 이상 안정화하고 영점 조정을 한 뒤 분동으로 계량이 정확한지 확인합니다. 정기교정은 국가교정기관에서 1년 주기로 받고, 교정에 쓰는 분동은 2년 주기로 교정받은 것을 씁니다.",
+      keys: ["0.0001 g까지 측정", "20 ± 2 ℃, 습도 45 ~ 60 %", "사용 전 1시간 안정화·영점 조정", "정기교정 1년, 분동 2년"],
+      tip: "저울은 1년, 분동은 2년, 사용 전엔 한 시간."
+    },
+    {
+      id: "balance-cal",
+      cat: "장비·시약",
+      q: "저울의 수시교정과 상시교정은 어떻게 하나요?",
+      a: "수시교정은 당일 최초에 측정 대상 물질과 질량이 비슷한 분동으로 질량을 측정하고 기록해서, 교정성적서에 나온 분동의 최대허용오차 범위 안에 있는지 확인하는 것입니다. 범위를 벗어나면 상시교정과 같은 방법으로 교정합니다. 상시교정은 보유한 저울의 분해능과 최대용량에 맞는 분동 계열을 골라 자체적으로 점검 주기를 정해 기록하는 내부 점검입니다. 상시교정에서도 최대허용오차를 벗어나면 외부기관을 통해 점검하거나 교정을 받아야 합니다.",
+      keys: ["수시=당일 최초, 유사 질량 분동", "최대허용오차 확인", "상시=자체 점검 주기·분동 계열", "벗어나면 외부 점검·교정"],
+      tip: "매일은 수시, 주기는 상시, 밖으로 나가는 건 정기."
+    },
+    {
+      id: "rm-crm",
+      cat: "장비·시약",
+      q: "표준물질(RM)과 인증표준물질(CRM)의 차이는?",
+      a: "표준물질은 기기 교정이나 측정방법 평가에 쓰이는 것으로, 하나 이상의 특성값을 나타내며 균일하고 규정된 순수 또는 혼합 물질입니다. 인증표준물질은 여기에 인증서가 따라붙는 표준물질입니다. 하나 이상의 특성값이 그 단위의 정확한 현시에 대한 소급성을 확립하는 절차에 따라 인증되고, 각 인증값에는 표기된 신뢰수준에서의 불확도가 붙습니다. 상업적으로 판매되는 표준용액은 KS A ISO Guide 34를 만족하는 기관이 생산합니다.",
+      keys: ["RM=특성값을 나타내는 균일·규정 물질", "CRM=인증서 수반", "CRM은 소급성 확립·불확도 첨부", "ISO Guide 34 생산기관"],
+      tip: "CRM은 출생증명서가 있는 표준물질 — 소급성과 불확도가 붙는다."
+    },
+    {
+      id: "std-solution",
+      cat: "장비·시약",
+      q: "표준용액은 어떻게 관리하나요?",
+      a: "구매한 표준물질이든 실험실에서 제조한 것이든 관리일지를 만들어 기록해야 합니다. 이름과 농도, 화학등급이나 순도, 일련번호, 공급처나 제조사, 받은 날짜, 개봉한 날짜, 유효기간, 저장방법을 적고 작성자와 감독관이 서명합니다. 모든 표준물질은 유효기간이 기록되어 있어야 하고, 기간이 지난 용액은 즉시 폐기합니다. 항목별 보존기간도 정해져 있어서, 예를 들어 불소이온 저장용액은 1개월, 중금속 저장용액은 표시기간 또는 1개월입니다.",
+      keys: ["관리일지 작성·서명", "이름·농도·일련번호·유효기간 기록", "유효기간 지나면 즉시 폐기", "불소 1개월, 중금속 표시기간·1개월"],
+      tip: "표준용액은 유통기한이 있는 시약 — 지나면 버린다."
+    },
+    {
+      id: "reagent-store",
+      cat: "장비·시약",
+      q: "시약 보관과 관리의 기본 원칙은?",
+      a: "모든 화학물질은 따로 분리해서 보관합니다. 산은 산 전용 보관함에, 용매는 용매 전용 보관함에 넣습니다. 화학물질과 시약의 유효날짜, 조제날짜, 조제된 시약의 유효날짜를 확인하고, 오래된 시약은 폐기해서 문제가 커지는 것을 막습니다. 바탕시료 오염의 가장 큰 원인이 용매와 희석물질, 다른 실험실에서 쓰는 정제수이므로, 정제수도 정기적으로 점검해야 합니다.",
+      keys: ["산은 산 전용, 용매는 용매 전용", "유효날짜 확인·오래된 시약 폐기", "정제수가 바탕오염의 큰 원인", "정제수 정기 점검"],
+      tip: "산과 용매는 이웃사촌이지만 같이 두면 안 된다."
+    },
+
+    /* ── 기타 ───────────────────────────────────────────────── */
+    {
+      id: "qa-qc",
+      cat: "기타",
+      q: "정도보증(QA)과 정도관리(QC)의 차이는?",
+      a: "정도보증은 시험·검사 결과가 정도목표를 만족하고 있음을 보증하기 위한 제반 활동입니다. 측정과정에서 오차를 관리하는 정도관리와, 얻어진 결과의 정확도를 평가하는 정도평가를 모두 포함합니다. 정도관리는 시험·검사 결과의 정확도 목표를 달성하기 위한 구체적인 기술과 관리로, 검정과 교정, 교육, 감사, 검증, 유지·보수, 문서 관리를 포함합니다. 정리하면 QA가 목표를 보증하는 큰 틀이고, QC는 그 안에서 재현성을 유지하는 실무 기법입니다.",
+      keys: ["QA=정도목표 만족을 보증하는 제반 활동", "QA⊃QC+정도평가", "QC=정확도 목표 달성을 위한 기술·관리", "QC=재현성 유지 기법"],
+      tip: "QA는 약속, QC는 그 약속을 지키는 기술."
+    },
+    {
+      id: "control-chart",
+      cat: "기타",
+      q: "관리도(control chart)는 어떻게 만드나요?",
+      a: "동일한 시험방법으로 측정항목을 반복 측정한 결과를 시간에 따라 표현하고, 통계적으로 계산한 평균선과 한계선을 함께 그린 것입니다. 결과가 유효해질 때까지 각 시험방법에 대해 최소 20 ~ 30회 이상 반복해서 관리기준 수립에 씁니다. 정도관리 확인 시료의 평균회수율 m과 표준편차 s로 상한관리기준은 m+3s, 하한관리기준은 m-3s, 상한경고기준은 m+2s, 하한경고기준은 m-2s로 잡습니다. 최근 결과가 쌓이면 과거 자료와 합쳐 평균과 표준편차를 다시 계산해 관리기준을 갱신합니다.",
+      keys: ["반복 결과를 시간축에 표시", "최소 20 ~ 30회로 기준 수립", "UCL/LCL = m±3s", "UWL/LWL = m±2s"],
+      tip: "경고는 2시그마, 관리이탈은 3시그마."
+    },
+    {
+      id: "out-of-control",
+      cat: "기타",
+      q: "정도관리 기준을 벗어나면 어떻게 조치하나요?",
+      a: "경고기준 밖의 값은 분석시스템이 관리기준을 벗어나고 있다는 뜻이고, 관리기준 밖의 데이터가 나오면 분석을 중지하고 즉시 시정조치를 해야 합니다. 원인은 보통 오염된 시약이나 유리제품, 정제수, 부적절하게 조제되거나 유효기간이 지난 표준용액, 부적절한 부피측정 기구, 잘못된 기기 응답에서 찾습니다. 검정곡선검증에서 기준을 초과하면 검정곡선을 다시 작성하고, 이상이 없으면 검증 이후 시료부터 다시 분석합니다. 원인을 점검해도 허용값에 들지 않으면 새 표준물질과 교정을 준비해 전체 분석과정을 다시 시작합니다.",
+      keys: ["분석 중지·즉시 시정조치", "시약·초자·정제수·표준용액·기기 점검", "CCV 초과 시 곡선 재작성 후 재분석", "해결 안 되면 전 과정 재시작"],
+      tip: "멈추고, 원인 찾고, 다시 재고 — 순서를 바꾸지 않는다."
+    },
+    {
+      id: "proficiency",
+      cat: "기타",
+      q: "숙련도 시험은 어떻게 활용하나요?",
+      a: "숙련도 시험은 실험실간 정밀도, 즉 재현성을 평가하는 수단입니다. 실험실 안에서는 반복성이나 실험실내 정밀도를 평가하고, 실험실간 정밀도는 국립환경과학원의 숙련도 시험이나 실험실 상호간 시험으로 평가합니다. 정도보증계획에서는 숙련도 시험을 분기당 한 번 실시하는 것을 예로 들고 있습니다. 또한 농도를 모르는 눈가림 정도관리점검시료를 반년에 한 번씩 분석해서 분석시스템과 분석자의 능력을 확인합니다.",
+      keys: ["실험실간 정밀도(재현성) 평가", "국립환경과학원 숙련도 시험", "분기당 1회", "눈가림 점검시료는 반년에 1회"],
+      tip: "숙련도는 남의 실험실과 겨루는 시험 — 분기에 한 번."
+    },
+    {
+      id: "chain-of-custody",
+      cat: "기타",
+      q: "인수인계기록(chain-of-custody)이란?",
+      a: "시료의 채취, 운송, 보관, 시험·검사, 폐기 등의 정보와 내역을 기록하는 것입니다. 상세한 기록과 문서화를 통해 시료가 어떤 절차를 거쳤는지와 책임 소재를 분명히 할 수 있습니다. 시료 보관용 꼬리표와 누가 시료를 취급했는지에 대한 서명 문서, 보관 테이프로 봉인한 용기 등이 여기에 포함됩니다. 운반 중 시료 취급과 소유에 대한 추적이 가능해야 시료의 물리적 특성이 모든 단계에서 확인됩니다.",
+      keys: ["채취·운송·보관·시험·폐기 기록", "추적성과 책임 소재 명확화", "꼬리표·서명 문서·봉인", "운반 중 취급·소유 추적"],
+      tip: "시료의 여권 — 누가 언제 다뤘는지 다 적혀 있다."
+    },
+    {
+      id: "sop",
+      cat: "기타",
+      q: "표준작업절차서(SOP)에 꼭 들어가야 할 내용은?",
+      a: "분석 담당자가 아니어도 분석할 수 있을 만큼 자세한 시험방법 문서여야 합니다. 시험방법 개요와 적용 매질, 검출한계, 간섭물질, 시험·검사장비의 조작 절차, 시약과 표준물질의 제조방법과 유효기한, 시료 관리와 전처리, 정도관리 방법, 시험방법 절차, 결과 분석과 계산, QC 결과 평가, 벗어난 값에 대한 시정조치 절차, 실험실 환경과 폐기물 관리, 참고자료, 표와 그림, 유효성 검증 자료가 들어가야 합니다. 문서에는 유효일자와 개정번호, 승인자 서명이 있어야 하고 모든 직원이 쉽게 이용할 수 있어야 합니다.",
+      keys: ["개요·검출한계·간섭물질", "장비·시약·표준물질·시료관리", "QC 방법·결과 계산·outlier 시정조치", "유효일자·개정번호·승인자 서명"],
+      tip: "SOP는 나 없는 날에도 돌아가는 설명서."
+    }
+  ];
+
+  var state = {
+    cat: "전체",
+    sets: [],        // [{label, items:[...], start, end}]
+    setIndex: 0,
+    idx: 0,
+    revealed: false,
+    finished: false,
+    randomMode: false,
+    randSeed: 0,
+    memorized: {}
+  };
+
+  var el = {
+    cats: document.getElementById("cats"),
+    sets: document.getElementById("sets"),
+    setsLabel: document.getElementById("sets-label"),
+    rand: document.getElementById("rand"),
+    stage: document.getElementById("stage"),
+    status: document.getElementById("status"),
+    total: document.getElementById("n-total"),
+    done: document.getElementById("n-done"),
+    left: document.getElementById("n-left"),
+    setProg: document.getElementById("set-prog"),
+    setBar: document.getElementById("set-bar"),
+    allProg: document.getElementById("all-prog"),
+    allBar: document.getElementById("all-bar"),
+    reset: document.getElementById("reset")
+  };
+
+  /* ── 저장 ── */
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") state.memorized = parsed;
+    } catch (e) { /* 저장소를 못 쓰면 이번 세션만 동작 */ }
+  }
+  function save() {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state.memorized));
+    } catch (e) { /* 무시 */ }
+  }
+
+  function countDone() {
+    var n = 0;
+    for (var i = 0; i < DATA.length; i++) if (state.memorized[DATA[i].id]) n++;
+    return n;
+  }
+  function countCat(cat) {
+    if (cat === "전체") return DATA.length;
+    return DATA.filter(function (d) { return d.cat === cat; }).length;
+  }
+  function countDoneIn(items) {
+    var n = 0;
+    for (var i = 0; i < items.length; i++) if (state.memorized[items[i].id]) n++;
+    return n;
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ── 세트 구성 ── */
+  function buildSets() {
+    var base = state.cat === "전체"
+      ? DATA.slice()
+      : DATA.filter(function (d) { return d.cat === state.cat; });
+
+    if (state.randomMode) {
+      var pick = shuffle(base).slice(0, Math.min(SET_SIZE, base.length));
+      state.sets = [{ label: "랜덤 세트", items: pick, start: 1, end: pick.length }];
+    } else {
+      var sets = [];
+      for (var i = 0; i < base.length; i += SET_SIZE) {
+        var chunk = base.slice(i, i + SET_SIZE);
+        sets.push({
+          label: (sets.length + 1) + "세트",
+          items: chunk,
+          start: i + 1,
+          end: i + chunk.length
+        });
+      }
+      state.sets = sets;
+    }
+
+    if (state.setIndex > state.sets.length - 1) state.setIndex = Math.max(0, state.sets.length - 1);
+    state.idx = 0;
+    state.revealed = false;
+    state.finished = false;
+  }
+
+  function currentSet() {
+    return state.sets[state.setIndex] || { label: "-", items: [], start: 0, end: 0 };
+  }
+
+  /* ── UI ── */
+  function renderFilters() {
+    var all = ["전체"].concat(CATS);
+    var html = "";
+    for (var i = 0; i < all.length; i++) {
+      var c = all[i];
+      html += '<button class="chip" type="button" data-cat="' + c + '" aria-pressed="'
+        + (state.cat === c ? "true" : "false") + '">' + c
+        + '<span class="cnt">' + countCat(c) + "</span></button>";
+    }
+    el.cats.innerHTML = html;
+  }
+
+  function renderSets() {
+    var html = "";
+    for (var i = 0; i < state.sets.length; i++) {
+      var s = state.sets[i];
+      var done = countDoneIn(s.items);
+      html += '<button class="chip" type="button" data-set="' + i + '" aria-pressed="'
+        + (state.setIndex === i ? "true" : "false") + '">' + s.label
+        + (s.items.length <= SET_SIZE ? '<span class="cnt">' + done + "/" + s.items.length + "</span>"
+                                       : "") + "</button>";
+    }
+    if (state.randomMode) {
+      html += '<button class="chip" type="button" data-set="reroll">🔄 다시 뽑기</button>';
+    }
+    el.sets.innerHTML = html;
+    el.setsLabel.textContent = state.randomMode
+      ? "랜덤 세트 · 20문항"
+      : "세트 선택 · 20문항씩 (총 " + state.sets.length + "세트)";
+    el.rand.setAttribute("aria-pressed", state.randomMode ? "true" : "false");
+    el.rand.textContent = state.randomMode ? "🎲 다른 20문항 뽑기" : "🎲 랜덤으로 20문항 뽑기";
+  }
+
+  function renderProgress() {
+    var total = DATA.length;
+    var done = countDone();
+    el.total.textContent = total;
+    el.done.textContent = done;
+    el.left.textContent = total - done;
+
+    var set = currentSet();
+    var sd = countDoneIn(set.items);
+    el.setProg.textContent = sd + " / " + set.items.length + (set.items.length ? "" : " (0 / 0)");
+    el.setBar.style.width = set.items.length ? Math.round((sd / set.items.length) * 100) + "%" : "0%";
+
+    el.allProg.textContent = done + " / " + total;
+    el.allBar.style.width = total ? Math.round((done / total) * 100) + "%" : "0%";
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderCard() {
+    var set = currentSet();
+    var list = set.items;
+
+    if (!list.length) {
+      el.stage.innerHTML = '<div class="empty">해당 주제의 카드가 없습니다.</div>';
+      return;
+    }
+
+    if (state.finished) { renderFinish(); return; }
+
+    var item = list[state.idx];
+    var isDone = !!state.memorized[item.id];
+    var h = "";
+
+    h += '<article class="card">';
+    h += '<div class="card-top">';
+    h += '<span class="badge' + (isDone ? " memorized" : "") + '">'
+      + (isDone ? "✓ 외움 · " : "") + esc(item.cat) + "</span>";
+    h += '<span class="counter">' + (state.idx + 1) + " / " + list.length + "</span>";
+    h += "</div>";
+    h += '<h2 class="q">' + esc(item.q) + "</h2>";
+
+    if (!state.revealed) {
+      h += '<button class="btn btn-primary" type="button" id="reveal">정답 · 핵심 확인</button>';
+    } else {
+      h += '<div class="answer">';
+      h += "<h3>모범 답안</h3><p>" + esc(item.a) + "</p>";
+      h += '<h3>핵심 키워드</h3><ul class="keys">';
+      for (var k = 0; k < item.keys.length; k++) h += "<li>" + esc(item.keys[k]) + "</li>";
+      h += "</ul>";
+      h += '<div class="tip"><b>암기 팁</b>' + esc(item.tip) + "</div>";
+      h += "</div>";
+      h += '<div class="actions">';
+      h += '<button class="btn btn-again" type="button" id="again">다시 보기</button>';
+      h += '<button class="btn btn-good" type="button" id="know">외웠음</button>';
+      h += "</div>";
+    }
+
+    h += '<div class="nav">';
+    h += '<button class="btn" type="button" id="prev"' + (state.idx === 0 ? " disabled" : "") + ">← 이전</button>";
+    h += '<button class="btn" type="button" id="next"' + (state.idx >= list.length - 1 ? " disabled" : "") + ">다음 →</button>";
+    h += "</div>";
+    h += "</article>";
+
+    el.stage.innerHTML = h;
+  }
+
+  function renderFinish() {
+    var set = currentSet();
+    var doneInSet = countDoneIn(set.items);
+    var hasNext = state.setIndex < state.sets.length - 1;
+    var h = "";
+
+    h += '<article class="card finish">';
+    h += '<div class="mark">✅</div>';
+    h += "<h2>이 세트 끝</h2>";
+    h += "<p>" + esc(set.label) + " · " + set.items.length + "문항을 모두 확인했습니다.</p>";
+    h += '<p class="big">이번 세트 ' + doneInSet + " / " + set.items.length
+       + " · 전체 " + countDone() + " / " + DATA.length + "</p>";
+
+    if (hasNext) {
+      h += '<button class="btn btn-good" type="button" id="nextSet">'
+        + esc(state.sets[state.setIndex + 1].label) + "(으)로 →</button>";
+    } else if (!state.randomMode) {
+      h += '<button class="btn btn-primary" type="button" id="toFirst">1세트부터 다시 보기</button>';
+    } else {
+      h += '<button class="btn btn-primary" type="button" id="rerollFinish">🎲 다른 20문항 뽑기</button>';
+    }
+
+    h += '<button class="btn" type="button" id="againSet">이 세트 다시 보기</button>';
+    h += "</article>";
+
+    el.stage.innerHTML = h;
+  }
+
+  function setStatus(msg) { el.status.textContent = msg || ""; }
+
+  function refreshAll() {
+    renderFilters();
+    renderSets();
+    renderCard();
+    renderProgress();
+  }
+
+  function advance() {
+    var list = currentSet().items;
+    if (state.idx < list.length - 1) {
+      state.idx++;
+      state.revealed = false;
+      setStatus("");
+      renderCard();
+      renderProgress();
+      renderSets();
+      window.scrollTo(0, 0);
+    } else {
+      state.finished = true;
+      state.revealed = false;
+      setStatus("");
+      renderFinish();
+      renderProgress();
+      renderSets();
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function selectSet(i) {
+    state.setIndex = i;
+    state.idx = 0;
+    state.revealed = false;
+    state.finished = false;
+    setStatus("");
+    refreshAll();
+    window.scrollTo(0, 0);
+  }
+
+  /* ── 이벤트 ── */
+  el.cats.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-cat]") : null;
+    if (!btn) return;
+    state.cat = btn.getAttribute("data-cat");
+    state.setIndex = 0;
+    buildSets();
+    setStatus("");
+    refreshAll();
+  });
+
+  el.sets.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-set]") : null;
+    if (!btn) return;
+    var v = btn.getAttribute("data-set");
+    if (v === "reroll") {
+      state.randomMode = true;
+      state.setIndex = 0;
+      buildSets();
+      setStatus("새로 20문항을 뽑았습니다.");
+      refreshAll();
+      window.scrollTo(0, 0);
+      return;
+    }
+    selectSet(parseInt(v, 10));
+  });
+
+  el.rand.addEventListener("click", function () {
+    state.randomMode = !state.randomMode;
+    state.setIndex = 0;
+    buildSets();
+    setStatus(state.randomMode ? "랜덤 20문항을 뽑았습니다." : "세트 순서로 돌아왔습니다.");
+    refreshAll();
+    window.scrollTo(0, 0);
+  });
+
+  el.stage.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+    var item = currentSet().items[state.idx];
+
+    if (t.id === "reveal") {
+      state.revealed = true;
+      renderCard();
+    } else if (t.id === "know" && item) {
+      state.memorized[item.id] = 1;
+      save();
+      advance();
+    } else if (t.id === "again" && item) {
+      delete state.memorized[item.id];
+      save();
+      advance();
+    } else if (t.id === "prev") {
+      if (state.idx > 0) { state.idx--; state.revealed = false; setStatus(""); renderCard(); renderProgress(); }
+    } else if (t.id === "next") {
+      if (state.idx < currentSet().items.length - 1) { state.idx++; state.revealed = false; setStatus(""); renderCard(); renderProgress(); }
+    } else if (t.id === "nextSet") {
+      selectSet(state.setIndex + 1);
+    } else if (t.id === "againSet") {
+      selectSet(state.setIndex);
+    } else if (t.id === "toFirst") {
+      selectSet(0);
+    } else if (t.id === "rerollFinish") {
+      state.setIndex = 0;
+      buildSets();
+      refreshAll();
+      window.scrollTo(0, 0);
+    }
+  });
+
+  el.reset.addEventListener("click", function () {
+    if (!window.confirm("외운 카드 표시를 모두 지울까요? 되돌릴 수 없습니다.")) return;
+    state.memorized = {};
+    save();
+    refreshAll();
+    setStatus("진도를 초기화했습니다.");
+  });
+
+  /* ── 시작 ── */
+  load();
+  buildSets();
+  refreshAll();
+})();
+</script>
+</body>
+</html>
