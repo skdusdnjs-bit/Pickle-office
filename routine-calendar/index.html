@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b3b2e">
+<title>루틴달력 (2026·2027)</title>
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --paper:#f4f7f4;
+  --paper-2:#eaeFE9;
+  --card:#ffffff;
+  --card-2:#f8fbf8;
+  --ink:#0c1a13;
+  --ink-2:#3f5449;
+  --muted:#7c8f85;
+  --line:#e2eae4;
+  --line-2:#cddbd1;
+  --tint:#eef6f0;
+  --tint-weak:#f7faf7;
+  --grid:#eaf0eb;
+  --grid-strong:#d7e2da;
+  --accent:#16a34a;
+  --accent-strong:#0e7a36;
+  --mint:#10b981;
+  --accent-soft:rgba(22,163,74,.10);
+  --on-accent:#ffffff;
+  --forest:#0b3b2e;
+  --forest-2:#12523d;
+  --cream:#eff7f1;
+  --c-mood:#10b981;
+  --c-sleep:#6366f1;
+  --danger:#c0392b;
+  --shadow:0 1px 2px rgba(11,59,46,.05), 0 10px 24px -16px rgba(11,59,46,.35);
+  --name-w:104px;
+  --cw:21px;
+}
+@media (min-width:760px){
+  :root{ --name-w:150px; --cw:24px; }
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#08110d;
+    --paper-2:#0c1611;
+    --card:#101b15;
+    --card-2:#0d1712;
+    --ink:#e7f1ea;
+    --ink-2:#a9bdb0;
+    --muted:#7b9084;
+    --line:#1d2c25;
+    --line-2:#2b3f34;
+    --tint:#15231c;
+    --tint-weak:#0e1a14;
+    --grid:#182720;
+    --grid-strong:#24382d;
+    --accent:#2fbf7d;
+    --accent-strong:#5fe0a5;
+    --mint:#6ee7b7;
+    --accent-soft:rgba(47,191,125,.16);
+    --on-accent:#04170f;
+    --forest:#08241b;
+    --forest-2:#0d3a2b;
+    --cream:#e8f5ec;
+    --c-mood:#34d399;
+    --c-sleep:#a5b4fc;
+    --danger:#f07167;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 26px -18px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:clip}
+body{
+  background:
+    radial-gradient(900px 420px at 88% -8%, var(--accent-soft), transparent 62%),
+    var(--paper);
+  color:var(--ink);
+  font-family:Pretendard,"Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;
+  font-size:14px;line-height:1.45;
+  -webkit-text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+  padding-bottom:calc(18px + env(safe-area-inset-bottom));
+}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1080px;min-width:0;margin:0 auto;padding:12px 12px 0;display:flex;flex-direction:column;gap:11px}
+@media (min-width:900px){ .wrap{padding:22px 20px 0;gap:14px} }
+
+/* ---------- cover ---------- */
+.cover{
+  position:relative;overflow:hidden;border-radius:20px;
+  padding:18px 16px 17px;
+  background:
+    radial-gradient(120% 150% at 102% -20%, rgba(16,185,129,.42), transparent 58%),
+    linear-gradient(158deg,#0b3b2e 0%,#10503b 56%,#0b3428 100%);
+  color:var(--cream);
+  box-shadow:0 12px 30px -20px rgba(8,36,27,.9);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.cover:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 1px,transparent 1px 9px);
+  opacity:.5;
+}
+.cover-txt{position:relative;z-index:1;min-width:0}
+.kicker{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,247,241,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover h1{font-size:27px;line-height:1.1;letter-spacing:-.03em;font-weight:800;margin:5px 0 5px;color:#f6fdf8}
+.cover .sub{font-size:11.5px;color:rgba(239,247,241,.72)}
+.cover-stat{position:relative;z-index:1;text-align:right;flex:0 0 auto;padding-left:12px;border-left:1px solid rgba(239,247,241,.18)}
+.cs-num{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:38px;line-height:.92;font-weight:700;letter-spacing:-.02em;color:#a9f3cd}
+.cs-num span{font-size:17px;margin-left:1px;opacity:.85}
+.cs-lab{font-size:9.5px;color:rgba(239,247,241,.66);margin-top:4px;letter-spacing:.01em}
+@media (max-width:380px){
+  .cover{padding:16px 14px}
+  .kicker{font-size:9px;letter-spacing:.1em}
+  .cover h1{font-size:24px;margin:4px 0 4px}
+  .cover .sub{font-size:10.5px}
+  .cs-num{font-size:32px}
+  .cs-lab{font-size:9px}
+}
+@media (min-width:520px){ .cover{padding:22px 22px 20px} .cover h1{font-size:32px} .cs-num{font-size:44px} }
+
+/* ---------- card ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:13px 13px 14px;box-shadow:var(--shadow);min-width:0;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;min-width:0}
+.card-head h2{font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:center;gap:7px;min-width:0}
+.card-head h2:before{content:"";width:3px;height:12px;border-radius:2px;background:var(--accent);flex:0 0 auto}
+.hint{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+
+/* ---------- controls ---------- */
+.ctrl{display:flex;flex-direction:column;gap:9px}
+.ctrl-top{display:flex;align-items:center;gap:8px;min-width:0}
+.seg{display:inline-flex;background:var(--tint);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;flex:0 0 auto}
+.seg button{border:0;background:transparent;color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 12px;border-radius:8px;cursor:pointer;letter-spacing:-.01em}
+.seg button.on{background:var(--card);color:var(--accent-strong);box-shadow:0 1px 3px rgba(11,59,46,.13)}
+.today-btn{
+  margin-left:auto;flex:0 0 auto;border:1px solid var(--line-2);background:var(--card);color:var(--accent-strong);
+  font-size:11.5px;font-weight:700;padding:7px 11px;border-radius:10px;cursor:pointer;
+}
+.today-btn:active{transform:scale(.97)}
+.months{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;min-width:0;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.months::-webkit-scrollbar{display:none}
+.mbtn{
+  position:relative;flex:0 0 auto;min-width:42px;height:32px;padding:0 9px;border-radius:9px;
+  border:1px solid var(--line);background:var(--card-2);color:var(--ink-2);
+  font-size:11.5px;font-weight:700;cursor:pointer;letter-spacing:-.02em;
+}
+.mbtn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 6px 14px -10px var(--accent)}
+.mbtn .dot{position:absolute;left:50%;bottom:4px;width:3.5px;height:3.5px;border-radius:50%;background:currentColor;transform:translateX(-50%);opacity:.5}
+
+/* ---------- dashboard ---------- */
+.dash{display:grid;gap:11px;grid-template-columns:1fr;min-width:0}
+@media (min-width:820px){
+  .dash{grid-template-columns:1.5fr 1fr;gap:14px}
+  #yearCard{grid-column:1/-1}
+}
+.chart{width:100%;min-width:0}
+.chart svg{display:block;overflow:visible}
+#dailyChart,#yearChart,#moodChart{min-height:40px}
+.donut-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+.donut{position:relative;flex:0 0 auto;width:132px;height:132px}
+.donut svg{display:block}
+.dn-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.dn-center b{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:34px;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.dn-center b i{font-style:normal;font-size:16px;color:var(--accent-strong);margin-left:1px}
+.dn-center span{font-size:9.5px;color:var(--muted);margin-top:3px}
+.dstats{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.dstats li{display:flex;align-items:baseline;gap:6px;font-size:11px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:6px}
+.dstats li:last-child{border-bottom:0;padding-bottom:0}
+.dstats .k{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
+.dstats .k:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--line-2);flex:0 0 auto}
+.dstats li.ok .k:before{background:var(--accent)}
+.dstats li.left .k:before{background:var(--grid-strong)}
+.dstats b{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+.dstats .u{font-size:9.5px;color:var(--muted)}
+
+/* svg parts */
+.sv-grid{stroke:var(--grid);stroke-width:1}
+.sv-axis{stroke:var(--grid-strong);stroke-width:1}
+.sv-lbl{fill:var(--muted);font-size:8.5px;font-family:"Barlow Condensed",Pretendard,sans-serif}
+.sv-lbl-on{fill:var(--accent-strong);font-weight:700}
+.sv-bar{fill:var(--accent)}
+.sv-bar-today{fill:var(--accent-strong)}
+.sv-bar-dim{fill:var(--accent);opacity:.34}
+.sv-bar-zero{fill:var(--grid-strong)}
+.sv-avg{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3;opacity:.5}
+.sv-ring-bg{fill:none;stroke:var(--tint);stroke-width:13}
+.sv-ring{fill:none;stroke:url(#rcgrad);stroke-width:13;stroke-linecap:round}
+.sv-mood-line{fill:none;stroke:var(--c-mood);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-sleep-line{fill:none;stroke:var(--c-sleep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-mood-dot{fill:var(--card);stroke:var(--c-mood);stroke-width:1.6}
+.sv-sleep-dot{fill:var(--card);stroke:var(--c-sleep);stroke-width:1.6}
+.sv-today{stroke:var(--accent);stroke-width:1;stroke-dasharray:2 3;opacity:.55}
+.chart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:112px;color:var(--muted);font-size:11.5px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.chart-empty span{font-size:10.5px;color:var(--muted);opacity:.8}
+
+/* ---------- grid ---------- */
+.grid-card{min-width:0;padding-bottom:12px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:10px;color:var(--muted);background:var(--tint);border:1px solid var(--line);border-radius:7px;padding:2px 6px;white-space:nowrap}
+.chip b{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:12px;color:var(--ink);font-weight:700;margin-left:2px}
+.chip i{font-style:normal;font-size:9.5px;opacity:.75}
+.chip.acc{background:var(--accent-soft);border-color:transparent;color:var(--accent-strong)}
+.chip.acc b{color:var(--accent-strong)}
+.grid-scroll{
+  overflow:auto;max-height:min(72vh,620px);border:1px solid var(--line);border-radius:12px;
+  background:var(--card);min-width:0;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;overscroll-behavior-y:contain;touch-action:pan-x pan-y;
+}
+
+/* ---------- grid jump bar ---------- */
+.jump{display:flex;align-items:center;gap:5px;margin:0 0 8px;min-width:0}
+.jnav{
+  flex:0 0 auto;width:31px;height:30px;padding:0;border:1px solid var(--line-2);background:var(--card-2);
+  color:var(--accent-strong);border-radius:9px;font-size:17px;font-weight:700;line-height:1;cursor:pointer;
+  display:grid;place-items:center;
+}
+.jnav:active{transform:scale(.94)}
+.jnav:disabled{opacity:.3;color:var(--muted);border-color:var(--line);transform:none;cursor:default}
+.jchips{display:flex;gap:4px;flex:1;min-width:0}
+.jchip{
+  flex:1 1 0;min-width:0;height:30px;padding:0 3px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card-2);color:var(--ink-2);font-size:10.5px;font-weight:700;cursor:pointer;
+  letter-spacing:-.03em;white-space:nowrap;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+}
+.jchip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
+.jchip.today{border-color:var(--line-2)}
+.jchip.today i{display:block;width:4px;height:4px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.jchip.today.on i{background:var(--accent-strong)}
+table.grid{border-collapse:separate;border-spacing:0;width:max-content;font-size:11px}
+@media (min-width:760px){ table.grid{width:100%} }
+table.grid th,table.grid td{padding:0;margin:0}
+th.corner{
+  position:sticky;left:0;top:0;z-index:6;background:var(--card);
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  width:var(--name-w);min-width:var(--name-w);max-width:var(--name-w);
+  text-align:left;padding:6px 8px;font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;
+}
+.corner-t{display:flex;align-items:center;gap:4px}
+.corner-t:before{content:"";width:3px;height:9px;border-radius:2px;background:var(--accent)}
+tr.wk-row th.wk{
+  position:sticky;top:0;z-index:4;height:21px;
+  background:var(--tint);border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.1em;
+  color:var(--accent-strong);text-align:left;padding-left:5px;
+}
+tr.wk-row th.wk:last-child{border-right:0}
+tr.dow-row th{
+  position:sticky;top:21px;z-index:4;background:var(--card);
+  border-bottom:1px solid var(--line);width:var(--cw);min-width:var(--cw);
+  height:32px;font-weight:600;text-align:center;color:var(--muted);
+}
+tr.dow-row th b{display:block;font-size:11px;color:var(--ink);font-weight:700;line-height:1.1}
+tr.dow-row th i{display:block;font-style:normal;font-size:8px;color:var(--muted);line-height:1.1;margin-top:1px}
+tr.dow-row th.we{background:var(--tint-weak)}
+tr.dow-row th.we b{color:var(--accent-strong)}
+tr.dow-row th.todaycol{background:var(--accent-soft);box-shadow:inset 0 2px 0 var(--accent)}
+tr.dow-row th.todaycol b{color:var(--accent-strong)}
+th.pad,td.pad{background:var(--paper-2);width:var(--cw);min-width:var(--cw);border-bottom:1px solid var(--line)}
+th.pad{border-bottom:1px solid var(--line)}
+tr.r-row th.rname{
+  position:sticky;left:0;z-index:3;background:var(--card);
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  width:var(--name-w);min-width:var(--name-w);max-width:var(--name-w);
+  height:31px;overflow:hidden;text-align:left;padding:2px 2px 2px 7px;font-weight:600;
+}
+.rn-in{display:flex;align-items:center;gap:5px;min-width:0}
+.rn-ico{font-size:11.5px;flex:0 0 auto;line-height:1}
+.rn-txt{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10px;line-height:1.16;color:var(--ink);font-weight:600;word-break:keep-all}
+.rn-pen{flex:0 0 auto;font-size:9px;color:var(--muted);opacity:.45}
+tr.r-row th.rname{cursor:pointer}
+tr.r-row th.rname:hover{background:var(--tint-weak)}
+tr.r-row th.rname:hover .rn-pen{opacity:1;color:var(--accent-strong)}
+td.cell{border-bottom:1px solid var(--line);border-right:1px solid var(--line);width:var(--cw);min-width:var(--cw);height:30px;padding:2px 1px;background:var(--card);text-align:center}
+td.cell:last-child{border-right:0}
+td.cell.we{background:var(--tint-weak)}
+td.cell.todaycol{background:var(--accent-soft)}
+button.tick{
+  position:relative;display:block;width:100%;height:26px;padding:0;border:0;background:transparent;
+  cursor:pointer;border-radius:7px;
+}
+button.tick:before{
+  content:"";position:absolute;inset:2px;border-radius:6px;background:var(--card);
+  border:1.4px solid var(--line-2);transition:background .12s,border-color .12s;
+}
+button.tick:hover:before{border-color:var(--accent)}
+button.tick.on:before{background:var(--accent);border-color:var(--accent)}
+button.tick.on:after{
+  content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  font-size:10px;font-weight:800;color:var(--on-accent);line-height:1;
+}
+button.tick:disabled:before{border-style:dashed;border-color:var(--line);background:transparent}
+button.tick:disabled{cursor:default}
+button.tick:focus-visible:before{outline:2px solid var(--accent-strong);outline-offset:1px}
+button.tick.pop:before{animation:pop .22s ease}
+@keyframes pop{0%{transform:scale(.72)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){ button.tick.pop:before{animation:none} }
+.add-btn{
+  width:100%;margin-top:9px;border:1px dashed var(--line-2);background:transparent;color:var(--accent-strong);
+  font-size:11.5px;font-weight:700;padding:9px;border-radius:11px;cursor:pointer;
+}
+.add-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.scroll-note{display:block;font-size:9.5px;color:var(--muted);margin-top:7px;text-align:right}
+@media (min-width:620px){ .scroll-note{display:none} }
+.empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.7}
+
+/* ---------- analysis ---------- */
+.analysis-wrap{display:grid;gap:11px;grid-template-columns:1fr;min-width:0}
+@media (min-width:860px){ .analysis-wrap{grid-template-columns:1.45fr 1fr;gap:14px} }
+.alist{display:flex;flex-direction:column;min-width:0}
+.arow{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:6px 0;border-bottom:1px solid var(--line);align-items:center;min-width:0}
+.arow:last-child{border-bottom:0;padding-bottom:0}
+.aname{font-size:11.5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:4px;min-width:0}
+.aname .ico{font-size:11px;flex:0 0 auto}
+.anums{display:flex;gap:7px;font-size:9.5px;color:var(--muted);justify-self:end;white-space:nowrap}
+.anums b{color:var(--ink-2);font-weight:700;font-size:10.5px;margin-left:1px}
+.apct{grid-column:1/-1;display:flex;align-items:center;gap:7px}
+.abar{flex:1;height:5px;background:var(--tint);border-radius:3px;overflow:hidden;min-width:0}
+.abar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--accent));border-radius:3px}
+.apct span{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:11px;font-weight:700;color:var(--accent-strong);min-width:26px;text-align:right}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;min-width:0}
+.rk{display:flex;align-items:center;gap:7px;padding:5.5px 0;border-bottom:1px solid var(--line);min-width:0}
+.rk:last-child{border-bottom:0;padding-bottom:0}
+.rk .no{flex:0 0 auto;width:17px;height:17px;border-radius:5px;background:var(--tint);color:var(--ink-2);display:grid;place-items:center;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:10px;font-weight:700}
+.rk.p1 .no{background:linear-gradient(150deg,#f0c04a,#c99312);color:#231a02}
+.rk.p2 .no{background:linear-gradient(150deg,#cbd6e2,#9aa9ba);color:#1d242c}
+.rk.p3 .no{background:linear-gradient(150deg,#d8a77c,#b5764a);color:#2b1607}
+.rk .nm{flex:1;min-width:0;font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.rk .val{flex:0 0 auto;text-align:right;line-height:1.15}
+.rk .val b{display:block;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:12.5px;font-weight:700;color:var(--accent-strong)}
+.rk .val i{font-style:normal;font-size:9px;color:var(--muted)}
+.empty-sm{color:var(--muted);font-size:11px;padding:10px 0}
+
+/* ---------- mood ---------- */
+.daystrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+@media (min-width:760px){
+  .daystrip{grid-template-columns:repeat(auto-fill,minmax(40px,50px));justify-content:start}
+}
+.dchip{
+  display:flex;flex-direction:column;align-items:center;gap:0;padding:2px 0 3px;
+  border:1px solid var(--line);background:var(--tint-weak);border-radius:8px;cursor:pointer;min-width:0;
+}
+.dchip .n{font-size:8.5px;color:var(--muted);font-weight:700;line-height:1.15}
+.dchip .m{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:12.5px;font-weight:700;color:var(--c-mood);line-height:1.1}
+.dchip .m.none{color:var(--line-2)}
+.dchip .s{font-size:8px;color:var(--ink-2);line-height:1.15;opacity:.75}
+.dchip.sel{background:var(--accent);border-color:var(--accent)}
+.dchip.sel .n{color:rgba(255,255,255,.8)}
+.dchip.sel .m{color:#fff}
+.dchip.sel .s{color:rgba(255,255,255,.85);opacity:1}
+.dchip.sel .m.none{color:rgba(255,255,255,.6)}
+@media (prefers-color-scheme: dark){ .dchip.sel .n,.dchip.sel .s{color:rgba(4,23,15,.7)} .dchip.sel .m{color:#04170f} .dchip.sel .m.none{color:rgba(4,23,15,.45)} }
+.editor{margin-top:9px;border:1px solid var(--line);border-radius:12px;padding:9px 10px 10px;background:var(--tint-weak);min-width:0}
+.ed-top{display:flex;align-items:baseline;gap:6px;margin-bottom:7px}
+.ed-top b{font-size:12px;font-weight:800;letter-spacing:-.01em}
+.ed-top span{font-size:10px;color:var(--muted)}
+.ed-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px;min-width:0}
+.ed-lab{font-size:10px;color:var(--muted);flex:0 0 auto;width:26px;font-weight:600}
+.mood-btns{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;flex:1;min-width:0}
+.mb{height:27px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink-2);font-size:10px;font-weight:700;cursor:pointer;min-width:0}
+.mb.on{background:var(--c-mood);border-color:var(--c-mood);color:#04231a}
+.stepper{display:inline-flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:2px;flex:0 0 auto}
+.stepper button{width:27px;height:25px;border:0;background:transparent;border-radius:7px;color:var(--ink-2);font-size:14px;font-weight:700;cursor:pointer;line-height:1;padding:0}
+.stepper button:hover{background:var(--tint)}
+.stepper .val{min-width:50px;text-align:center;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stepper .val.none{color:var(--muted)}
+.ed-acts{display:flex;gap:6px;margin-left:auto}
+.ed-btn{border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-size:10px;font-weight:700;padding:5px 8px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.ed-btn:hover{border-color:var(--accent);color:var(--accent-strong)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:10px;color:var(--muted)}
+.lg{display:inline-flex;align-items:center;gap:4px}
+.lg i{width:9px;height:3px;border-radius:2px;display:inline-block}
+.lg.mood i{background:var(--c-mood)}
+.lg.sleep i{background:var(--c-sleep)}
+.lg b{color:var(--ink-2);font-weight:700}
+
+/* ---------- footer ---------- */
+.foot{text-align:center;padding:6px 0 4px}
+.foot a{font-size:10.5px;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line-2);padding-bottom:1px}
+.foot .meta{display:block;font-size:9.5px;color:var(--muted);opacity:.65;margin-top:7px}
+
+/* ---------- sheet ---------- */
+.sheet-back{position:fixed;inset:0;background:rgba(5,22,16,.45);opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:55}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0 auto;max-width:560px;
+  background:var(--card);border-radius:20px 20px 0 0;border-top:1px solid var(--line);
+  padding:8px 15px calc(16px + env(safe-area-inset-bottom));
+  transform:translateY(105%);transition:transform .24s cubic-bezier(.22,.9,.3,1);
+  box-shadow:0 -14px 40px rgba(4,20,14,.24);max-height:90vh;overflow:auto;
+}
+body.sheet-open{overflow:hidden}
+body.sheet-open .sheet{transform:translateY(0)}
+body.sheet-open .sheet-back{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion: reduce){
+  .sheet{transition:none}
+  .sheet-back{transition:none}
+}
+.sh-grip{width:38px;height:4px;border-radius:3px;background:var(--line-2);margin:2px auto 10px}
+.sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sh-head h3{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.sh-x{width:26px;height:26px;border:0;background:var(--tint);color:var(--ink-2);border-radius:8px;font-size:11px;cursor:pointer}
+.fld{display:block;margin-bottom:11px}
+.fl{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-bottom:5px;letter-spacing:.02em}
+.fi{
+  width:100%;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);
+  border-radius:10px;padding:10px 11px;font-size:14px;font-family:inherit;
+}
+.fi:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.icos{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px}
+.ico-b{height:34px;border:1px solid var(--line);background:var(--card-2);border-radius:9px;font-size:16px;cursor:pointer;padding:0}
+.ico-b.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.dows{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow-b{height:33px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-2);border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;padding:0}
+.dow-b.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.sh-prev{font-size:10.5px;color:var(--muted);margin:-2px 0 10px}
+.sh-err{font-size:10.5px;color:var(--danger);margin:-4px 0 9px}
+.sh-actions{display:flex;gap:7px}
+.btn{flex:1;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:700;padding:11px;border-radius:11px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:var(--card-2)}
+.sh-delwrap{margin-top:8px}
+.btn.del{width:100%;color:var(--danger);border-color:var(--line);background:transparent;font-size:11.5px}
+.del-q{font-size:11.5px;color:var(--ink-2);margin:4px 0 8px}
+.del-btns{display:flex;gap:7px}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff;flex:1}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+
+  <header class="cover">
+    <div class="cover-txt">
+      <p class="kicker">2026 · 2027 habit tracker</p>
+      <h1>루틴달력</h1>
+      <p class="sub">12개월의 습관을 한눈에 기록하세요</p>
+    </div>
+    <div class="cover-stat" id="coverYear"></div>
+  </header>
+
+  <section class="card ctrl">
+    <div class="ctrl-top">
+      <div class="seg" id="yearToggle" role="tablist" aria-label="연도"></div>
+      <button class="today-btn" id="todayBtn">오늘로</button>
+    </div>
+    <div class="months" id="months" aria-label="월 선택"></div>
+  </section>
+
+  <section class="dash">
+    <article class="card">
+      <div class="card-head"><h2>일별 달성률</h2><span class="hint" id="dailyHint"></span></div>
+      <div class="chart" id="dailyChart"></div>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>월 달성률</h2><span class="hint" id="monthHint"></span></div>
+      <div class="donut-wrap">
+        <div class="donut" id="donut"></div>
+        <ul class="dstats" id="donutStats"></ul>
+      </div>
+    </article>
+    <article class="card" id="yearCard">
+      <div class="card-head"><h2>월별 달성률</h2><span class="hint" id="yearHint"></span></div>
+      <div class="chart" id="yearChart"></div>
+    </article>
+  </section>
+
+  <section class="card grid-card">
+    <div class="card-head">
+      <h2>루틴 체크</h2>
+      <div class="chips" id="gridChips"></div>
+    </div>
+    <div class="jump" id="jumpBar">
+      <button class="jnav" id="gridPrev" aria-label="이전 주 보기">‹</button>
+      <div class="jchips" id="jumpChips"></div>
+      <button class="jnav" id="gridNext" aria-label="다음 주 보기">›</button>
+    </div>
+    <div class="grid-scroll" id="gridScroll">
+      <table class="grid" id="grid"></table>
+    </div>
+    <button class="add-btn" id="addRoutine">＋ 루틴 추가</button>
+    <span class="scroll-note">← 날짜는 옆으로 밀거나 위 ‹ › 버튼으로 넘기세요</span>
+  </section>
+
+  <div class="analysis-wrap">
+    <section class="card">
+      <div class="card-head"><h2>루틴 분석</h2><span class="hint" id="anaHint"></span></div>
+      <div class="alist" id="alist"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>주요 루틴 TOP 10</h2></div>
+      <ol class="rank" id="rank"></ol>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2>기분 · 수면 기록</h2><span class="hint" id="moodHint"></span></div>
+    <div class="daystrip" id="daystrip"></div>
+    <div class="editor" id="editor"></div>
+    <div class="chart" id="moodChart" style="margin-top:9px"></div>
+    <div class="legend" id="moodLegend"></div>
+  </section>
+
+  <footer class="foot">
+    <a href="prompt:루틴달력 앱에 이렇게 반영해줘: ">앱 수정 요청하기</a>
+    <span class="meta">루틴달력 · 2026 &amp; 2027 · 자동 저장</span>
+  </footer>
+</main>
+
+<div class="sheet-back" id="sheetBack"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="루틴 편집"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var LS = window.localStorage, SS = window.sessionStorage;
+  var K_ROUTINES = 'rc_routines';
+  var WK = ['월','화','수','목','금','토','일'];
+  var EMOJI = ['⏰','😷','🧪','🏃','🚫','💧','📖','📝','💊','🌙','🧘','🚭','☀️','🍎','💤','🧴','🪥','🥗','📵','🛏️'];
+
+  var DEFAULTS = [
+    {id:'r1', icon:'⏰', name:'아침 기상',   days:[1,1,1,1,1,1,1]},
+    {id:'r2', icon:'😷', name:'양압기 착용', days:[1,1,1,1,1,1,1]},
+    {id:'r3', icon:'🧪', name:'수질·업무 공부', days:[1,1,1,1,1,0,0]},
+    {id:'r4', icon:'🏃', name:'운동·만보',   days:[1,1,1,1,1,1,1]},
+    {id:'r5', icon:'🚫', name:'금주',        days:[1,1,1,1,1,1,1]},
+    {id:'r6', icon:'💧', name:'물·식단',     days:[1,1,1,1,1,1,1]},
+    {id:'r7', icon:'📖', name:'독서',        days:[1,1,1,1,1,1,1]},
+    {id:'r8', icon:'📝', name:'부업·블로그', days:[1,1,1,1,1,1,1]},
+    {id:'r9', icon:'💊', name:'영양제',      days:[1,1,1,1,1,1,1]},
+    {id:'r10',icon:'🌙', name:'일찍 자기',   days:[1,1,1,1,1,1,1]}
+  ];
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function daysInMonth(y,m){ return new Date(y, m, 0).getDate(); }
+  function dowMon(y,m,d){ return (new Date(y, m-1, d).getDay() + 6) % 7; }
+  function ymKey(y,m){ return y + '-' + (m < 10 ? '0' : '') + m; }
+  function ckKey(y,m,id,d){ return 'rc_check_' + ymKey(y,m) + '_' + id + '_' + d; }
+  function moodKey(y,m,d){ return 'rc_mood_' + ymKey(y,m) + '_' + d; }
+  function sleepKey(y,m,d){ return 'rc_sleep_' + ymKey(y,m) + '_' + d; }
+  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+
+  var NOW = new Date();
+  var TODAY = { y: NOW.getFullYear(), m: NOW.getMonth() + 1, d: NOW.getDate() };
+
+  /* ---------- cache ---------- */
+  var cache = { check: new Set(), mood: new Map(), sleep: new Map() };
+  function loadCache(){
+    cache.check.clear(); cache.mood.clear(); cache.sleep.clear();
+    try{
+      for (var i = 0; i < LS.length; i++){
+        var k = LS.key(i);
+        if (!k) continue;
+        if (k.indexOf('rc_check_') === 0) cache.check.add(k);
+        else if (k.indexOf('rc_mood_') === 0) cache.mood.set(k, LS.getItem(k));
+        else if (k.indexOf('rc_sleep_') === 0) cache.sleep.set(k, LS.getItem(k));
+      }
+    }catch(e){}
+  }
+
+  /* ---------- routines ---------- */
+  function normalizeR(r){
+    if (!r || typeof r !== 'object' || !r.id) return null;
+    var days = (Array.isArray(r.days) && r.days.length === 7)
+      ? r.days.map(function(v){ return v ? 1 : 0; })
+      : [1,1,1,1,1,1,1];
+    return {
+      id: String(r.id),
+      icon: (typeof r.icon === 'string' && r.icon) ? r.icon : '•',
+      name: String(r.name || '루틴').slice(0, 24),
+      days: days
+    };
+  }
+  function loadRoutines(){
+    try{
+      var raw = LS.getItem(K_ROUTINES);
+      if (raw != null){
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr.map(normalizeR).filter(Boolean);
+      }
+    }catch(e){}
+    return DEFAULTS.map(function(r){ return normalizeR(r); });
+  }
+  function persistRoutines(){
+    try{ LS.setItem(K_ROUTINES, JSON.stringify(state.routines)); }catch(e){}
+  }
+
+  /* ---------- state ---------- */
+  var state = {
+    year: 2026,
+    month: 12,
+    day: TODAY.d,
+    routines: loadRoutines(),
+    sheet: null
+  };
+  (function initView(){
+    var y = 2026, m = 12;
+    if (TODAY.y === 2026 || TODAY.y === 2027){ y = TODAY.y; m = TODAY.m; }
+    try{
+      var sv = SS.getItem('rc_view');
+      if (sv && /^\d{4}-\d{1,2}$/.test(sv)){
+        var p = sv.split('-'), a = +p[0], b = +p[1];
+        if ((a === 2026 || a === 2027) && b >= 1 && b <= 12){ y = a; m = b; }
+      }
+    }catch(e){}
+    state.year = y; state.month = m;
+    if (state.day > daysInMonth(y,m)) state.day = daysInMonth(y,m);
+  })();
+
+  /* ---------- stats ---------- */
+  function isTarget(r,y,m,d){ return !!r.days[dowMon(y,m,d)]; }
+  function routineStats(r,y,m){
+    var n = daysInMonth(y,m), target = 0, done = 0;
+    for (var d = 1; d <= n; d++){
+      if (!isTarget(r,y,m,d)) continue;
+      target++;
+      if (cache.check.has(ckKey(y,m,r.id,d))) done++;
+    }
+    return { target: target, done: done, left: target - done, pct: target ? (done / target) * 100 : 0 };
+  }
+  function monthStats(list,y,m){
+    var target = 0, done = 0;
+    for (var i = 0; i < list.length; i++){
+      var s = routineStats(list[i], y, m);
+      target += s.target; done += s.done;
+    }
+    return { target: target, done: done, left: target - done, pct: target ? (done / target) * 100 : 0 };
+  }
+  function yearStats(y){
+    var target = 0, done = 0;
+    for (var m = 1; m <= 12; m++){
+      var s = monthStats(state.routines, y, m);
+      target += s.target; done += s.done;
+    }
+    return { target: target, done: done, pct: target ? (done / target) * 100 : 0 };
+  }
+  function dayStats(y,m){
+    var n = daysInMonth(y,m);
+    var t = new Array(n + 1), dn = new Array(n + 1);
+    for (var i = 0; i <= n; i++){ t[i] = 0; dn[i] = 0; }
+    for (var ri = 0; ri < state.routines.length; ri++){
+      var r = state.routines[ri];
+      for (var d = 1; d <= n; d++){
+        if (!isTarget(r,y,m,d)) continue;
+        t[d]++;
+        if (cache.check.has(ckKey(y,m,r.id,d))) dn[d]++;
+      }
+    }
+    var out = [];
+    for (var d2 = 1; d2 <= n; d2++) out[d2] = { target: t[d2], done: dn[d2], pct: t[d2] ? (dn[d2] / t[d2]) * 100 : 0 };
+    return out;
+  }
+  function weekBlocks(y,m){
+    var n = daysInMonth(y,m);
+    var first = dowMon(y,m,1);
+    var weeks = [], cur = { cells: [] };
+    for (var i = 0; i < first; i++) cur.cells.push({ day: 0, dow: i });
+    for (var d = 1; d <= n; d++){
+      var dw = dowMon(y,m,d);
+      if (cur.cells.length === 7){ weeks.push(cur); cur = { cells: [] }; }
+      cur.cells.push({ day: d, dow: dw });
+    }
+    while (cur.cells.length < 7) cur.cells.push({ day: 0, dow: cur.cells.length });
+    weeks.push(cur);
+    return weeks;
+  }
+
+  /* ---------- numbers ---------- */
+  function pctText(p){ return (p >= 99.95 ? 100 : Math.round(p)) + '%'; }
+  function hoursText(v){
+    if (v == null) return '–';
+    return (Math.round(v * 10) / 10) + 'h';
+  }
+  function hoursLong(v){
+    if (v == null) return '—';
+    return (Math.round(v * 10) / 10) + '시간';
+  }
+
+  /* ---------- render: cover ---------- */
+  function renderCover(){
+    var s = yearStats(state.year);
+    var num = (s.pct > 0 && s.pct < 10) ? (Math.round(s.pct * 10) / 10) : Math.round(s.pct);
+    $('coverYear').innerHTML =
+      '<div class="cs-num">' + num + '<span>%</span></div>' +
+      '<div class="cs-lab">' + state.year + ' 연간 달성률</div>';
+  }
+
+  /* ---------- render: controls ---------- */
+  function renderControls(){
+    var seg = $('yearToggle'), html = '';
+    [2026, 2027].forEach(function(y){
+      var on = state.year === y;
+      html += '<button data-y="' + y + '" class="' + (on ? 'on' : '') + '" role="tab" aria-selected="' + on + '">' + y + '</button>';
+    });
+    seg.innerHTML = html;
+
+    var mh = '';
+    for (var m = 1; m <= 12; m++){
+      var st = monthStats(state.routines, state.year, m);
+      var on2 = state.month === m;
+      mh += '<button class="mbtn ' + (on2 ? 'on' : '') + '" data-m="' + m + '" aria-pressed="' + on2 + '">' + m + '월' +
+            (st.done > 0 ? '<i class="dot"></i>' : '') + '</button>';
+    }
+    $('months').innerHTML = mh;
+  }
+
+  function centerActiveMonth(){
+    var box = $('months');
+    var b = box.querySelector('.mbtn.on');
+    if (!b) return;
+    box.scrollLeft = b.offsetLeft - box.clientWidth / 2 + b.offsetWidth / 2;
+  }
+
+  function labelDays(n, xOf, minGap){
+    var cands = [1];
+    for (var d = 5; d <= n; d += 5) cands.push(d);
+    if (cands[cands.length - 1] !== n) cands.push(n);
+    var kept = [];
+    for (var i = 0; i < cands.length; i++){
+      var dd = cands[i];
+      if (kept.length && xOf(dd) - xOf(kept[kept.length - 1]) < minGap) kept.pop();
+      kept.push(dd);
+    }
+    return kept;
+  }
+
+  /* ---------- render: daily chart ---------- */
+  function renderDaily(){
+    var host = $('dailyChart');
+    var w = Math.max(250, Math.round(host.clientWidth || 320));
+    var h = 158, padL = 24, padR = 5, padT = 10, padB = 19;
+    var pw = w - padL - padR, ph = h - padT - padB;
+    var y = state.year, m = state.month, n = daysInMonth(y,m);
+    var per = dayStats(y,m);
+
+    var sum = 0, best = 0, bestDay = 0, has = 0;
+    for (var d = 1; d <= n; d++){
+      if (!per[d].target) continue;
+      var p = per[d].pct;
+      sum += p; has++;
+      if (p > best){ best = p; bestDay = d; }
+    }
+    var avg = has ? sum / has : 0;
+
+    $('dailyHint').textContent = '평균 ' + Math.round(avg) + '%' + (bestDay ? ' · 최고 ' + Math.round(best) + '% (' + bestDay + '일)' : '');
+
+    var slot = pw / n, bw = Math.max(3, Math.min(16, slot * 0.64));
+    var sv = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="일별 달성률">';
+
+    [0,25,50,75,100].forEach(function(v){
+      var gy = padT + ph * (1 - v / 100);
+      sv += '<line class="sv-grid" x1="' + padL + '" x2="' + (w - padR) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"/>';
+      sv += '<text class="sv-lbl" x="' + (padL - 4) + '" y="' + (gy + 2.8).toFixed(1) + '" text-anchor="end">' + v + '</text>';
+    });
+
+    var ay = padT + ph * (1 - avg / 100);
+    if (avg > 0.5) sv += '<line class="sv-avg" x1="' + padL + '" x2="' + (w - padR) + '" y1="' + ay.toFixed(1) + '" y2="' + ay.toFixed(1) + '"/>';
+
+    var isCurMonth = (y === TODAY.y && m === TODAY.m);
+    for (var d2 = 1; d2 <= n; d2++){
+      var pv = per[d2].target ? per[d2].pct : 0;
+      var bh = ph * pv / 100;
+      var x = padL + slot * (d2 - 1) + (slot - bw) / 2;
+      var by = padT + ph - bh;
+      var today = isCurMonth && d2 === TODAY.d;
+      if (pv <= 0){
+        sv += '<rect class="sv-bar-zero" x="' + x.toFixed(1) + '" y="' + (padT + ph - 2) + '" width="' + bw.toFixed(1) + '" height="2" rx="1"/>';
+      } else {
+        sv += '<rect class="' + (today ? 'sv-bar-today' : 'sv-bar') + '" x="' + x.toFixed(1) + '" y="' + by.toFixed(1) +
+              '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="' + Math.min(3, bw / 3).toFixed(1) + '"' +
+              (today ? '' : ' opacity="0.86"') + '><title>' + d2 + '일 · ' + Math.round(pv) + '%</title></rect>';
+      }
+      if (today) sv += '<circle cx="' + (x + bw / 2).toFixed(1) + '" cy="' + (padT + ph + 5) + '" r="1.7" class="sv-bar-today"/>';
+    }
+    var xOfDay = function(dd){ return padL + slot * (dd - 1) + slot / 2; };
+    labelDays(n, xOfDay, 13).forEach(function(dd){
+      var on = isCurMonth && dd === TODAY.d;
+      sv += '<text class="sv-lbl' + (on ? ' sv-lbl-on' : '') + '" x="' + xOfDay(dd).toFixed(1) + '" y="' + (h - 5) + '" text-anchor="middle">' + dd + '</text>';
+    });
+    sv += '<line class="sv-axis" x1="' + padL + '" x2="' + (w - padR) + '" y1="' + (padT + ph) + '" y2="' + (padT + ph) + '"/>';
+    sv += '</svg>';
+    host.innerHTML = sv;
+  }
+
+  /* ---------- render: donut ---------- */
+  function renderDonut(){
+    var st = monthStats(state.routines, state.year, state.month);
+    var size = 132, cx = 66, cy = 66, r = 51, C = 2 * Math.PI * r;
+    var frac = Math.max(0, Math.min(1, st.pct / 100));
+    var dash = C * frac;
+
+    var sv = '<svg viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '" role="img" aria-label="월 달성률 ' + Math.round(st.pct) + '%">';
+    sv += '<defs><linearGradient id="rcgrad" x1="0" y1="1" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#0e7a36"/></linearGradient></defs>';
+    sv += '<circle class="sv-ring-bg" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>';
+    if (frac > 0.001){
+      sv += '<circle class="sv-ring" cx="' + cx + '" cy="' + cy + '" r="' + r + '" stroke-dasharray="' + dash.toFixed(1) + ' ' + C.toFixed(1) +
+            '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>';
+    }
+    sv += '</svg>';
+    $('donut').innerHTML = sv +
+      '<div class="dn-center"><b>' + Math.round(st.pct) + '<i>%</i></b><span>달성률</span></div>';
+
+    $('donutStats').innerHTML =
+      '<li><span class="k">목표</span><b>' + st.target + '</b><span class="u">일</span></li>' +
+      '<li class="ok"><span class="k">완료</span><b>' + st.done + '</b><span class="u">일</span></li>' +
+      '<li class="left"><span class="k">남음</span><b>' + st.left + '</b><span class="u">일</span></li>';
+    $('monthHint').textContent = state.year + '.' + state.month + ' · ' + daysInMonth(state.year, state.month) + '일';
+  }
+
+  /* ---------- render: year chart ---------- */
+  function renderYear(){
+    var host = $('yearChart');
+    var w = Math.max(250, Math.round(host.clientWidth || 320));
+    var h = 92, padL = 14, padR = 5, padT = 15, padB = 17;
+    var pw = w - padL - padR, ph = h - padT - padB;
+    var slot = pw / 12, bw = Math.min(30, slot * 0.62);
+    var vals = [];
+    for (var m = 1; m <= 12; m++) vals.push(monthStats(state.routines, state.year, m).pct);
+
+    var sv = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="월별 달성률">';
+    [0,50,100].forEach(function(v){
+      var gy = padT + ph * (1 - v / 100);
+      sv += '<line class="sv-grid" x1="' + padL + '" x2="' + (w - padR) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"/>';
+    });
+    for (var i = 0; i < 12; i++){
+      var p = vals[i], m2 = i + 1;
+      var bh = ph * p / 100;
+      var x = padL + slot * i + (slot - bw) / 2;
+      var yb = padT + ph - bh;
+      var on = state.month === m2;
+      var cls = p <= 0 ? 'sv-bar-zero' : (on ? 'sv-bar-today' : 'sv-bar-dim');
+      sv += '<g class="ybar" data-mm="' + m2 + '" style="cursor:pointer">';
+      if (p > 0){
+        sv += '<rect class="' + cls + '" x="' + x.toFixed(1) + '" y="' + yb.toFixed(1) + '" width="' + bw.toFixed(1) +
+              '" height="' + Math.max(2, bh).toFixed(1) + '" rx="2"/>';
+      } else {
+        sv += '<rect class="sv-bar-zero" x="' + x.toFixed(1) + '" y="' + (padT + ph - 2) + '" width="' + bw.toFixed(1) + '" height="2" rx="1"/>';
+      }
+      sv += '<rect x="' + (padL + slot * i).toFixed(1) + '" y="' + padT + '" width="' + slot.toFixed(1) + '" height="' + ph + '" fill="transparent"/>';
+      sv += '<text class="sv-lbl' + (on ? ' sv-lbl-on' : '') + '" x="' + (x + bw / 2).toFixed(1) + '" y="' + (h - 5) + '" text-anchor="middle">' + m2 + '</text>';
+      if (on && p > 0){
+        sv += '<text class="sv-lbl sv-lbl-on" x="' + (x + bw / 2).toFixed(1) + '" y="' + (yb - 4).toFixed(1) + '" text-anchor="middle">' + Math.round(p) + '</text>';
+      }
+      sv += '</g>';
+    }
+    sv += '<line class="sv-axis" x1="' + padL + '" x2="' + (w - padR) + '" y1="' + (padT + ph) + '" y2="' + (padT + ph) + '"/>';
+    sv += '</svg>';
+    host.innerHTML = sv;
+
+    var ys = yearStats(state.year);
+    $('yearHint').textContent = state.year + ' 전체 ' + Math.round(ys.pct) + '% · ' + ys.done + '/' + ys.target;
+  }
+
+  /* ---------- render: grid ---------- */
+  function renderGrid(){
+    var box = $('gridScroll');
+    var keepL = box.scrollLeft, keepT = box.scrollTop;
+    var table = $('grid');
+    var y = state.year, m = state.month, n = daysInMonth(y, m);
+    var isCurMonth = (y === TODAY.y && m === TODAY.m);
+
+    if (!state.routines.length){
+      table.innerHTML = '<tbody><tr><td class="empty">아직 루틴이 없어요.<br>아래 <b>＋ 루틴 추가</b>로 첫 루틴을 만들어 보세요.</td></tr></tbody>';
+      box.scrollLeft = keepL; box.scrollTop = keepT;
+      return;
+    }
+
+    var weeks = weekBlocks(y, m);
+    var html = '<thead><tr class="wk-row"><th class="corner" rowspan="2"><span class="corner-t">루틴 · ' + m + '월</span></th>';
+    for (var wi = 0; wi < weeks.length; wi++){
+      html += '<th class="wk" colspan="' + weeks[wi].cells.length + '">WEEK ' + (wi + 1) + '</th>';
+    }
+    html += '</tr><tr class="dow-row">';
+    for (var w2 = 0; w2 < weeks.length; w2++){
+      for (var ci = 0; ci < weeks[w2].cells.length; ci++){
+        var c = weeks[w2].cells[ci];
+        if (!c.day){ html += '<th class="pad"></th>'; continue; }
+        var isWe = c.dow >= 5;
+        var isToday = isCurMonth && c.day === TODAY.d;
+        html += '<th class="' + (isWe ? 'we ' : '') + (isToday ? 'todaycol' : '') + '" data-day="' + c.day + '">' +
+                '<b>' + c.day + '</b><i>' + WK[c.dow] + '</i></th>';
+      }
+    }
+    html += '</tr></thead><tbody>';
+
+    for (var ri = 0; ri < state.routines.length; ri++){
+      var r = state.routines[ri];
+      html += '<tr class="r-row" data-r="' + r.id + '">';
+      html += '<th class="rname" scope="row" data-edit="' + r.id + '" title="' + esc(r.name) + ' · 탭해서 편집"><span class="rn-in">' +
+              '<span class="rn-ico">' + esc(r.icon) + '</span>' +
+              '<span class="rn-txt">' + esc(r.name) + '</span>' +
+              '<span class="rn-pen">✎</span>' +
+              '</span></th>';
+      for (var w3 = 0; w3 < weeks.length; w3++){
+        for (var cj = 0; cj < weeks[w3].cells.length; cj++){
+          var cc = weeks[w3].cells[cj];
+          if (!cc.day){ html += '<td class="pad"></td>'; continue; }
+          var target = isTarget(r, y, m, cc.day);
+          var done = target && cache.check.has(ckKey(y, m, r.id, cc.day));
+          var tdCls = 'cell' + (cc.dow >= 5 ? ' we' : '') + ((isCurMonth && cc.day === TODAY.d) ? ' todaycol' : '');
+          html += '<td class="' + tdCls + '" data-r="' + r.id + '" data-d="' + cc.day + '">' +
+                  '<button class="tick' + (done ? ' on' : '') + '" ' + (target ? '' : 'disabled ') +
+                  'aria-pressed="' + !!done + '" aria-label="' + esc(r.name) + ' ' + cc.day + '일 ' + (done ? '완료' : '미완료') + '"></button></td>';
+        }
+      }
+      html += '</tr>';
+    }
+    html += '</tbody>';
+    table.innerHTML = html;
+    box.scrollLeft = keepL; box.scrollTop = keepT;
+  }
+
+  /* ---------- grid jump / horizontal navigation ---------- */
+  function nameWpx(){
+    var th = document.querySelector('#grid th.rname') || document.querySelector('#grid th.corner');
+    var w = th ? th.getBoundingClientRect().width : 0;
+    return w > 10 ? w : 104;
+  }
+  function gridMaxLeft(){
+    var box = $('gridScroll');
+    return box ? Math.max(0, box.scrollWidth - box.clientWidth) : 0;
+  }
+  function gridColW(){
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw'));
+    return (isFinite(v) && v > 4) ? v : 21;
+  }
+  function scrollBoxTo(box, left, smooth){
+    var target = Math.max(0, Math.min(gridMaxLeft(), Math.round(left)));
+    if (smooth && box.scrollTo){ box.scrollTo({ left: target, behavior: 'smooth' }); }
+    else { box.scrollLeft = target; }
+  }
+  function scrollGridToDay(d, smooth){
+    var box = $('gridScroll');
+    if (!box) return;
+    var th = box.querySelector('th[data-day="' + d + '"]');
+    if (!th) return;
+    var r = th.getBoundingClientRect(), c = box.getBoundingClientRect();
+    scrollBoxTo(box, box.scrollLeft + (r.left - c.left) - nameWpx() - 1, smooth);
+  }
+  function scrollGridByCols(n, smooth){
+    var box = $('gridScroll');
+    if (!box) return;
+    scrollBoxTo(box, box.scrollLeft + n * gridColW(), smooth);
+  }
+  function visibleGridDays(){
+    var box = $('gridScroll'), out = [];
+    if (!box) return out;
+    var c = box.getBoundingClientRect();
+    var left = c.left + nameWpx();
+    var ths = box.querySelectorAll('th[data-day]');
+    for (var i = 0; i < ths.length; i++){
+      var r = ths[i].getBoundingClientRect();
+      if (r.right > left + 1 && r.left < c.right - 1) out.push(+ths[i].getAttribute('data-day'));
+    }
+    return out;
+  }
+  function renderJump(){
+    var host = $('jumpChips');
+    if (!host) return;
+    var n = daysInMonth(state.year, state.month);
+    var groups = [[1, 10], [11, 20], [21, n]];
+    var html = '';
+    for (var i = 0; i < groups.length; i++){
+      var f = groups[i][0], t = groups[i][1];
+      if (f > n) continue;
+      if (t > n) t = n;
+      html += '<button class="jchip" data-from="' + f + '" data-to="' + t + '" aria-label="' + f + '일부터 ' + t + '일까지 보기">' + f + '–' + t + '일</button>';
+    }
+    html += '<button class="jchip today" id="jumpToday" aria-label="오늘로 이동"><i></i>오늘</button>';
+    host.innerHTML = html;
+    updateJump();
+  }
+  function updateJump(){
+    var box = $('gridScroll'), chips = $('jumpChips');
+    if (!box || !chips) return;
+    var vis = visibleGridDays();
+    var btns = chips.querySelectorAll('.jchip[data-from]');
+    var best = -1, bestCnt = 0;
+    for (var i = 0; i < btns.length; i++){
+      var f = +btns[i].getAttribute('data-from'), t = +btns[i].getAttribute('data-to'), cnt = 0;
+      for (var k = 0; k < vis.length; k++){ if (vis[k] >= f && vis[k] <= t) cnt++; }
+      if (cnt > bestCnt){ bestCnt = cnt; best = i; }
+    }
+    for (var j = 0; j < btns.length; j++){ btns[j].classList.toggle('on', j === best); }
+    var tb = $('jumpToday');
+    var isCur = (state.year === TODAY.y && state.month === TODAY.m);
+    if (tb) tb.classList.toggle('on', isCur && vis.indexOf(TODAY.d) >= 0);
+    var prev = $('gridPrev'), next = $('gridNext');
+    var maxL = gridMaxLeft();
+    if (prev) prev.disabled = box.scrollLeft <= 1;
+    if (next) next.disabled = box.scrollLeft >= maxL - 1;
+  }
+
+  /* ---------- horizontal swipe guard ---------- */
+  function guardHScroll(el){
+    if (!el || el.getAttribute('data-hguard')) return;
+    el.setAttribute('data-hguard', '1');
+    var sx = 0, sy = 0, axis = null;
+    el.addEventListener('touchstart', function(e){
+      var t0 = e.touches && e.touches[0];
+      if (!t0 || e.touches.length !== 1){ axis = null; return; }
+      sx = t0.clientX; sy = t0.clientY; axis = null;
+      e.stopPropagation();
+    }, { passive: true });
+    el.addEventListener('touchmove', function(e){
+      var t0 = e.touches && e.touches[0];
+      if (!t0 || e.touches.length !== 1) return;
+      var dx = t0.clientX - sx, dy = t0.clientY - sy;
+      if (axis === null){
+        if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+        axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      // 가로로 넘기는 동안에만 바깥(앱 서랍·뒤로가기 제스처)로 이벤트가 새지 않게 막는다.
+      if (axis === 'x') e.stopPropagation();
+    }, { passive: false });
+    el.addEventListener('touchend', function(){ axis = null; }, { passive: true });
+    el.addEventListener('touchcancel', function(){ axis = null; }, { passive: true });
+  }
+
+  /* ---------- render: stats list / chips / rank ---------- */
+  function renderStats(){
+    var y = state.year, m = state.month, n = daysInMonth(y, m);
+    var st = monthStats(state.routines, y, m);
+
+    var chips = '<span class="chip">완료 <b>' + st.done + '</b><i>/' + st.target + '</i></span>';
+    if (y === TODAY.y && m === TODAY.m){
+      var per = dayStats(y, m)[TODAY.d];
+      chips += '<span class="chip acc">오늘 <b>' + per.done + '</b><i>/' + per.target + '</i></span>';
+    }
+    $('gridChips').innerHTML = chips;
+
+    if (!state.routines.length){
+      $('alist').innerHTML = '<div class="empty-sm">루틴을 추가하면 분석이 시작돼요.</div>';
+      $('rank').innerHTML = '<li class="empty-sm">아직 기록이 없어요.</li>';
+      $('anaHint').textContent = '';
+      return;
+    }
+
+    var rows = state.routines.map(function(r){
+      var s = routineStats(r, y, m);
+      return { icon: r.icon, name: r.name, target: s.target, done: s.done, left: s.left, pct: s.pct };
+    });
+
+    $('alist').innerHTML = rows.map(function(o){
+      return '<div class="arow">' +
+        '<div class="aname"><span class="ico">' + esc(o.icon) + '</span>' + esc(o.name) + '</div>' +
+        '<div class="anums"><span>목표<b>' + o.target + '</b></span><span>완료<b>' + o.done + '</b></span><span>남음<b>' + o.left + '</b></span></div>' +
+        '<div class="apct"><div class="abar"><i style="width:' + o.pct.toFixed(1) + '%"></i></div><span>' + Math.round(o.pct) + '%</span></div>' +
+        '</div>';
+    }).join('');
+
+    var top = rows.filter(function(o){ return o.target > 0; })
+      .sort(function(a, b){ return (b.pct - a.pct) || (b.done - a.done); })
+      .slice(0, 10);
+    $('rank').innerHTML = top.length ? top.map(function(o, i){
+      return '<li class="rk p' + (i + 1) + '">' +
+        '<span class="no">' + (i + 1) + '</span>' +
+        '<span class="nm">' + esc(o.icon) + ' ' + esc(o.name) + '</span>' +
+        '<span class="val"><b>' + Math.round(o.pct) + '%</b><i>' + o.done + '/' + o.target + '일</i></span>' +
+        '</li>';
+    }).join('') : '<li class="empty-sm">아직 기록이 없어요.</li>';
+
+    $('anaHint').textContent = '달성 ' + st.done + ' / 목표 ' + st.target + '일';
+  }
+
+  /* ---------- render: mood ---------- */
+  function getNum(map, key){
+    var raw = map.get(key);
+    if (raw == null || raw === '') return null;
+    var v = parseFloat(raw);
+    return isFinite(v) ? v : null;
+  }
+  function setNum(map, key, v){
+    var s = String(v);
+    try{ LS.setItem(key, s); }catch(e){}
+    map.set(key, s);
+  }
+  function delNum(map, key){
+    try{ LS.removeItem(key); }catch(e){}
+    map.delete(key);
+  }
+  function getMood(y,m,d){ return getNum(cache.mood, moodKey(y,m,d)); }
+  function getSleep(y,m,d){ return getNum(cache.sleep, sleepKey(y,m,d)); }
+
+  function renderMood(){
+    var y = state.year, m = state.month, n = daysInMonth(y, m);
+    if (state.day > n) state.day = n;
+    if (state.day < 1) state.day = 1;
+
+    var chips = '';
+    for (var d = 1; d <= n; d++){
+      var mo = getMood(y, m, d), sl = getSleep(y, m, d);
+      chips += '<button class="dchip' + (state.day === d ? ' sel' : '') + '" data-day="' + d + '" aria-pressed="' + (state.day === d) + '">' +
+        '<span class="n">' + d + '</span>' +
+        '<span class="m' + (mo == null ? ' none' : '') + '">' + (mo == null ? '·' : mo) + '</span>' +
+        '<span class="s">' + (sl == null ? '–' : hoursText(sl)) + '</span>' +
+        '</button>';
+    }
+    $('daystrip').innerHTML = chips;
+
+    var mo2 = getMood(y, m, state.day), sl2 = getSleep(y, m, state.day);
+    var moodBtns = '';
+    for (var v = 1; v <= 10; v++){
+      moodBtns += '<button class="mb' + (mo2 === v ? ' on' : '') + '" data-mood="' + v + '" aria-pressed="' + (mo2 === v) + '" aria-label="기분 ' + v + '">' + v + '</button>';
+    }
+    $('editor').innerHTML =
+      '<div class="ed-top"><b>' + m + '월 ' + state.day + '일</b><span>' + WK[dowMon(y, m, state.day)] + '요일' +
+      (mo2 != null ? ' · 기분 ' + mo2 + '/10' : '') + (sl2 != null ? ' · 수면 ' + hoursLong(sl2) : '') + '</span></div>' +
+      '<div class="ed-row"><span class="ed-lab">기분</span><div class="mood-btns">' + moodBtns + '</div></div>' +
+      '<div class="ed-row"><span class="ed-lab">수면</span>' +
+        '<div class="stepper">' +
+          '<button data-sleep="-1" aria-label="30분 줄이기">−</button>' +
+          '<span class="val' + (sl2 == null ? ' none' : '') + '">' + hoursLong(sl2) + '</span>' +
+          '<button data-sleep="1" aria-label="30분 늘리기">＋</button>' +
+        '</div>' +
+        '<div class="ed-acts"><button class="ed-btn" data-next="1">다음 날 →</button>' +
+        '<button class="ed-btn" data-clear="1">지우기</button></div>' +
+      '</div>';
+
+    renderMoodChart();
+
+    var recorded = 0, ms = 0, ss = 0;
+    for (var d3 = 1; d3 <= n; d3++){
+      var a = getMood(y, m, d3), b = getSleep(y, m, d3);
+      if (a != null || b != null) recorded++;
+      if (a != null) ms += a;
+      if (b != null) ss += b;
+    }
+    var mc = 0, sc = 0;
+    for (var d4 = 1; d4 <= n; d4++){
+      if (getMood(y, m, d4) != null) mc++;
+      if (getSleep(y, m, d4) != null) sc++;
+    }
+    $('moodHint').textContent = recorded ? recorded + '일 기록' : '기록 없음';
+    $('moodLegend').innerHTML =
+      '<span class="lg mood"><i></i>기분 <b>' + (mc ? (ms / mc).toFixed(1) : '–') + '</b></span>' +
+      '<span class="lg sleep"><i></i>수면 <b>' + (sc ? (ss / sc).toFixed(1) : '–') + 'h</b></span>' +
+      '<span style="margin-left:auto">1–10 · 4–12시간</span>';
+  }
+
+  function renderMoodChart(){
+    var host = $('moodChart');
+    var y = state.year, m = state.month, n = daysInMonth(y, m);
+    var rec = 0;
+    for (var d = 1; d <= n; d++){ if (getMood(y,m,d) != null || getSleep(y,m,d) != null) rec++; }
+    if (!rec){
+      host.innerHTML = '<div class="chart-empty">기분·수면 기록이 없어요<span>위에서 날짜를 골라 남겨 보세요</span></div>';
+      return;
+    }
+
+    var w = Math.max(250, Math.round(host.clientWidth || 320));
+    var h = 152, padL = 20, padR = 24, padT = 12, padB = 19;
+    var pw = w - padL - padR, ph = h - padT - padB;
+    var xOf = function(d){ return padL + pw * ((d - 0.5) / n); };
+    var yMood = function(v){ return padT + ph * (1 - (v - 1) / 9); };
+    var ySleep = function(v){ return padT + ph * (1 - (v - 4) / 8); };
+
+    var sv = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="기분과 수면 그래프">';
+
+    [1, 5, 10].forEach(function(v){
+      var gy = yMood(v);
+      sv += '<line class="sv-grid" x1="' + padL + '" x2="' + (w - padR) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"/>';
+      sv += '<text class="sv-lbl" x="' + (padL - 4) + '" y="' + (gy + 2.8).toFixed(1) + '" text-anchor="end">' + v + '</text>';
+    });
+    [4, 8, 12].forEach(function(v){
+      var gy = ySleep(v);
+      sv += '<text class="sv-lbl" x="' + (w - padR + 4) + '" y="' + (gy + 2.8).toFixed(1) + '" text-anchor="start">' + v + '</text>';
+    });
+
+    var isCurMonth = (y === TODAY.y && m === TODAY.m);
+    if (isCurMonth){
+      var tx = xOf(TODAY.d).toFixed(1);
+      sv += '<line class="sv-today" x1="' + tx + '" x2="' + tx + '" y1="' + padT + '" y2="' + (padT + ph) + '"/>';
+    }
+
+    function segs(getter){
+      var out = [], cur = [];
+      for (var d2 = 1; d2 <= n; d2++){
+        var v = getter(d2);
+        if (v == null){ if (cur.length){ out.push(cur); cur = []; } }
+        else cur.push([d2, v]);
+      }
+      if (cur.length) out.push(cur);
+      return out;
+    }
+
+    var moodSegs = segs(function(dd){ return getMood(y, m, dd); });
+    var sleepSegs = segs(function(dd){ return getSleep(y, m, dd); });
+
+    function draw(segList, yFn, lineCls, dotCls){
+      var s = '', dots = '';
+      segList.forEach(function(seg){
+        if (seg.length > 1){
+          s += '<polyline class="' + lineCls + '" points="' + seg.map(function(pt){
+            return xOf(pt[0]).toFixed(1) + ',' + yFn(pt[1]).toFixed(1);
+          }).join(' ') + '"/>';
+        }
+        seg.forEach(function(pt){
+          dots += '<circle class="' + dotCls + '" cx="' + xOf(pt[0]).toFixed(1) + '" cy="' + yFn(pt[1]).toFixed(1) + '" r="2.6"><title>' + pt[0] + '일 · ' + pt[1] + '</title></circle>';
+        });
+      });
+      return s + dots;
+    }
+    sv += draw(sleepSegs, ySleep, 'sv-sleep-line', 'sv-sleep-dot');
+    sv += draw(moodSegs, yMood, 'sv-mood-line', 'sv-mood-dot');
+
+    labelDays(n, xOf, 14).forEach(function(dd){
+      sv += '<text class="sv-lbl" x="' + xOf(dd).toFixed(1) + '" y="' + (h - 5) + '" text-anchor="middle">' + dd + '</text>';
+    });
+    sv += '<line class="sv-axis" x1="' + padL + '" x2="' + (w - padR) + '" y1="' + (padT + ph) + '" y2="' + (padT + ph) + '"/>';
+    sv += '</svg>';
+    host.innerHTML = sv;
+  }
+
+  /* ---------- master render ---------- */
+  function renderAll(){
+    renderCover();
+    renderControls();
+    renderGrid();
+    renderJump();
+    renderStats();
+    renderDonut();
+    renderDaily();
+    renderYear();
+    renderMood();
+    centerActiveMonth();
+  }
+
+  function renderAfterRoutineChange(){
+    renderGrid();
+    renderJump();
+    renderStats();
+    renderControls();
+    renderDonut();
+    renderDaily();
+    renderYear();
+    renderCover();
+  }
+
+  /* ---------- views ---------- */
+  function setView(y, m){
+    state.year = y; state.month = m;
+    var n = daysInMonth(y, m);
+    if (state.day > n) state.day = n;
+    try{ SS.setItem('rc_view', y + '-' + m); }catch(e){}
+    renderAll();
+    $('gridScroll').scrollLeft = 0;
+    requestAnimationFrame(function(){ scrollGridToToday(); updateJump(); });
+  }
+
+  function scrollGridToToday(){
+    if (!(state.year === TODAY.y && state.month === TODAY.m)) return;
+    var th = document.querySelector('.dow-row th.todaycol');
+    var box = $('gridScroll');
+    if (!th || !box) return;
+    var r = th.getBoundingClientRect(), c = box.getBoundingClientRect();
+    var target = box.scrollLeft + (r.left - c.left) - Math.max(0, (c.width - r.width) / 2);
+    box.scrollLeft = Math.max(0, target);
+  }
+
+  /* ---------- tick ---------- */
+  function toggleTick(btn){
+    var td = btn.closest('td');
+    if (!td) return;
+    var rid = td.getAttribute('data-r');
+    var d = +td.getAttribute('data-d');
+    var key = ckKey(state.year, state.month, rid, d);
+    var on = !btn.classList.contains('on');
+    if (on){
+      try{ LS.setItem(key, '1'); }catch(e){}
+      cache.check.add(key);
+      btn.classList.add('on');
+    } else {
+      try{ LS.removeItem(key); }catch(e){}
+      cache.check.delete(key);
+      btn.classList.remove('on');
+    }
+    btn.setAttribute('aria-pressed', on);
+    var lbl = btn.getAttribute('aria-label') || '';
+    btn.setAttribute('aria-label', lbl.replace(on ? '미완료' : '완료', on ? '완료' : '미완료'));
+    btn.classList.remove('pop');
+    void btn.offsetWidth;
+    btn.classList.add('pop');
+
+    renderStats();
+    renderDonut();
+    renderDaily();
+    renderYear();
+    renderCover();
+  }
+
+  /* ---------- mood actions ---------- */
+  function setMood(y, m, d, v){
+    var key = moodKey(y, m, d);
+    if (getMood(y, m, d) === v) delNum(cache.mood, key);
+    else setNum(cache.mood, key, v);
+  }
+  function stepSleep(y, m, d, dir){
+    var cur = getSleep(y, m, d);
+    var next = (cur == null ? 7 + dir * 0.5 : cur + dir * 0.5);
+    next = Math.max(4, Math.min(12, Math.round(next * 2) / 2));
+    setNum(cache.sleep, sleepKey(y, m, d), next);
+  }
+  function clearDay(y, m, d){
+    delNum(cache.mood, moodKey(y, m, d));
+    delNum(cache.sleep, sleepKey(y, m, d));
+  }
+
+  /* ---------- sheet ---------- */
+  function openSheet(mode, id){
+    var src = null;
+    if (mode === 'edit'){
+      src = state.routines.filter(function(r){ return r.id === id; })[0] || null;
+      if (!src) return;
+    }
+    state.sheet = {
+      mode: mode,
+      id: src ? src.id : 'r' + Date.now().toString(36),
+      icon: src ? src.icon : '⏰',
+      name: src ? src.name : '',
+      days: src ? src.days.slice() : [1,1,1,1,1,1,1]
+    };
+    buildSheet();
+    requestAnimationFrame(function(){ document.body.classList.add('sheet-open'); });
+    setTimeout(function(){ var f = $('shName'); if (f) f.focus(); }, 260);
+  }
+  function closeSheet(){
+    document.body.classList.remove('sheet-open');
+    state.sheet = null;
+  }
+  function buildSheet(){
+    var s = state.sheet;
+    if (!s) return;
+    var shell = $('sheet');
+    var icoHtml = EMOJI.map(function(e){
+      return '<button class="ico-b' + (e === s.icon ? ' on' : '') + '" data-ico="' + e + '" aria-pressed="' + (e === s.icon) + '" aria-label="아이콘 ' + e + '">' + e + '</button>';
+    }).join('');
+    var dowHtml = WK.map(function(w, i){
+      return '<button class="dow-b' + (s.days[i] ? ' on' : '') + '" data-dow="' + i + '" aria-pressed="' + !!s.days[i] + '">' + w + '</button>';
+    }).join('');
+
+    shell.innerHTML =
+      '<div class="sh-grip"></div>' +
+      '<div class="sh-head"><h3>' + (s.mode === 'add' ? '루틴 추가' : '루틴 편집') + '</h3>' +
+      '<button class="sh-x" id="shClose" aria-label="닫기">✕</button></div>' +
+      '<label class="fld"><span class="fl">이름</span>' +
+      '<input class="fi" id="shName" type="text" maxlength="18" placeholder="예: 아침 스트레칭" value="' + esc(s.name) + '" autocomplete="off" enterkeyhint="done"></label>' +
+      '<div class="fld"><span class="fl">아이콘</span><div class="icos">' + icoHtml + '</div></div>' +
+      '<div class="fld"><span class="fl">목표 요일</span><div class="dows">' + dowHtml + '</div></div>' +
+      '<p class="sh-prev" id="shPrev"></p>' +
+      '<p class="sh-err" id="shErr" hidden></p>' +
+      '<div class="sh-actions"><button class="btn ghost" id="shCancel">취소</button><button class="btn primary" id="shSave">저장</button></div>' +
+      (s.mode === 'edit' ? '<div class="sh-delwrap" id="shDelWrap"><button class="btn del" id="shDel">이 루틴 삭제</button></div>' : '');
+
+    updatePrev();
+
+    $('shClose').addEventListener('click', closeSheet);
+    $('shCancel').addEventListener('click', closeSheet);
+    $('shSave').addEventListener('click', saveSheet);
+    $('shName').addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter'){ ev.preventDefault(); saveSheet(); }
+    });
+    $('shName').addEventListener('input', function(){ hideErr(); });
+
+    Array.prototype.forEach.call(shell.querySelectorAll('[data-ico]'), function(b){
+      b.addEventListener('click', function(){
+        s.icon = b.getAttribute('data-ico');
+        Array.prototype.forEach.call(shell.querySelectorAll('[data-ico]'), function(x){
+          var on = x.getAttribute('data-ico') === s.icon;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on);
+        });
+      });
+    });
+
+    Array.prototype.forEach.call(shell.querySelectorAll('[data-dow]'), function(b){
+      b.addEventListener('click', function(){
+        var i = +b.getAttribute('data-dow');
+        if (s.days[i] && s.days.filter(Boolean).length === 1){
+          showErr('목표 요일은 하루 이상 골라 주세요');
+          return;
+        }
+        s.days[i] = s.days[i] ? 0 : 1;
+        b.classList.toggle('on', !!s.days[i]);
+        b.setAttribute('aria-pressed', !!s.days[i]);
+        hideErr();
+        updatePrev();
+      });
+    });
+
+    if (s.mode === 'edit') $('shDel').addEventListener('click', askDelete);
+  }
+  function updatePrev(){
+    var s = state.sheet;
+    if (!s) return;
+    var y = state.year, m = state.month, n = daysInMonth(y, m), c = 0;
+    for (var d = 1; d <= n; d++){ if (s.days[dowMon(y, m, d)]) c++; }
+    var p = $('shPrev');
+    if (p) p.textContent = y + '년 ' + m + '월 목표 ' + c + '일 · 주 ' + s.days.filter(Boolean).length + '일 반복';
+  }
+  function showErr(msg){
+    var e = $('shErr');
+    if (e){ e.textContent = msg; e.hidden = false; }
+  }
+  function hideErr(){
+    var e = $('shErr');
+    if (e) e.hidden = true;
+  }
+  function saveSheet(){
+    var s = state.sheet;
+    if (!s) return;
+    var input = $('shName');
+    var name = (input && input.value ? input.value : '').trim().replace(/\s+/g, ' ');
+    var mm2 = name.match(/^([\p{Extended_Pictographic}\u200d\ufe0f]+)\s*/u);
+    if (mm2 && mm2[1] && name.slice(mm2[0].length).trim()){
+      s.icon = mm2[1];
+      name = name.slice(mm2[0].length).trim();
+    }
+    if (!name){ showErr('루틴 이름을 적어 주세요'); if (input) input.focus(); return; }
+    if (!s.days.filter(Boolean).length){ showErr('목표 요일은 하루 이상 골라 주세요'); return; }
+
+    if (s.mode === 'add'){
+      state.routines.push({ id: s.id, icon: s.icon, name: name, days: s.days.slice() });
+    } else {
+      for (var i = 0; i < state.routines.length; i++){
+        if (state.routines[i].id === s.id){
+          state.routines[i].icon = s.icon;
+          state.routines[i].name = name;
+          state.routines[i].days = s.days.slice();
+          break;
+        }
+      }
+    }
+    persistRoutines();
+    closeSheet();
+    renderAfterRoutineChange();
+    renderMood();
+  }
+  function askDelete(){
+    var s = state.sheet;
+    if (!s) return;
+    var input = $('shName');
+    if (input) s.name = input.value;
+    var wrap = $('shDelWrap');
+    if (!wrap) return;
+    wrap.innerHTML = '<p class="del-q">이 루틴과 기록을 지울까요? 되돌릴 수 없어요.</p>' +
+      '<div class="del-btns"><button class="btn ghost" id="delNo">취소</button><button class="btn danger" id="delYes">삭제</button></div>';
+    $('delNo').addEventListener('click', function(){ buildSheet(); });
+    $('delYes').addEventListener('click', function(){ doDelete(s.id); });
+  }
+  function doDelete(id){
+    var kept = [];
+    for (var i = 0; i < state.routines.length; i++){
+      if (state.routines[i].id !== id) kept.push(state.routines[i]);
+    }
+    state.routines = kept;
+
+    var pref = 'rc_check_';
+    var drop = [];
+    cache.check.forEach(function(k){
+      var rest = k.slice(pref.length);
+      if (rest.slice(8) === id || rest.slice(8).indexOf(id + '_') === 0) drop.push(k);
+    });
+    drop.forEach(function(k){ try{ LS.removeItem(k); }catch(e){} cache.check.delete(k); });
+
+    persistRoutines();
+    closeSheet();
+    renderAfterRoutineChange();
+    renderMood();
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!(t instanceof Element)) return;
+
+    var yb = t.closest('[data-y]');
+    if (yb){ setView(+yb.getAttribute('data-y'), state.month); return; }
+
+    var mm = t.closest('[data-mm]');
+    if (mm){ setView(state.year, +mm.getAttribute('data-mm')); return; }
+
+    var mb = t.closest('.mbtn[data-m]');
+    if (mb){ setView(state.year, +mb.getAttribute('data-m')); return; }
+
+    if (t.closest('#todayBtn')){
+      if (TODAY.y === 2026 || TODAY.y === 2027){
+        state.day = TODAY.d;
+        setView(TODAY.y, TODAY.m);
+      }
+      return;
+    }
+
+    var tick = t.closest('button.tick');
+    if (tick){
+      if (!tick.disabled) toggleTick(tick);
+      return;
+    }
+
+    var ed = t.closest('[data-edit]');
+    if (ed){ openSheet('edit', ed.getAttribute('data-edit')); return; }
+
+    if (t.closest('#addRoutine')){ openSheet('add'); return; }
+
+    var jc = t.closest('.jchip[data-from]');
+    if (jc){ scrollGridToDay(+jc.getAttribute('data-from'), true); return; }
+
+    if (t.closest('#jumpToday')){
+      if (!(state.year === TODAY.y && state.month === TODAY.m)) setView(TODAY.y, TODAY.m);
+      state.day = TODAY.d;
+      requestAnimationFrame(function(){ scrollGridToToday(); updateJump(); });
+      return;
+    }
+
+    if (t.closest('#gridPrev')){ scrollGridByCols(-7, true); return; }
+    if (t.closest('#gridNext')){ scrollGridByCols(7, true); return; }
+
+    var dc = t.closest('.dchip');
+    if (dc){
+      state.day = +dc.getAttribute('data-day');
+      renderMood();
+      return;
+    }
+
+    var mbtn = t.closest('[data-mood]');
+    if (mbtn){
+      setMood(state.year, state.month, state.day, +mbtn.getAttribute('data-mood'));
+      renderMood();
+      return;
+    }
+
+    var sbtn = t.closest('[data-sleep]');
+    if (sbtn){
+      stepSleep(state.year, state.month, state.day, +sbtn.getAttribute('data-sleep'));
+      renderMood();
+      return;
+    }
+
+    if (t.closest('[data-clear]')){
+      clearDay(state.year, state.month, state.day);
+      renderMood();
+      return;
+    }
+
+    if (t.closest('[data-next]')){
+      var n = daysInMonth(state.year, state.month);
+      state.day = state.day >= n ? 1 : state.day + 1;
+      renderMood();
+      var sel = document.querySelector('.dchip.sel');
+      if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      return;
+    }
+
+    if (t.closest('#sheetBack')){ closeSheet(); return; }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && document.body.classList.contains('sheet-open')) closeSheet();
+  });
+
+  /* ---------- responsive charts ---------- */
+  var rafId = 0;
+  var jumpRaf = 0;
+  function redrawCharts(){
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(function(){
+      renderDaily();
+      renderYear();
+      renderMoodChart();
+    });
+  }
+  if (window.ResizeObserver){
+    var ro = new ResizeObserver(function(){ redrawCharts(); });
+    ['dailyChart', 'yearChart', 'moodChart'].forEach(function(id){
+      var h = $(id);
+      if (h) ro.observe(h);
+    });
+  } else {
+    window.addEventListener('resize', redrawCharts);
+  }
+
+  /* ---------- boot ---------- */
+  loadCache();
+  renderAll();
+  guardHScroll($('gridScroll'));
+  guardHScroll($('months'));
+  $('gridScroll').addEventListener('scroll', function(){
+    if (jumpRaf) return;
+    jumpRaf = requestAnimationFrame(function(){ jumpRaf = 0; updateJump(); });
+  }, { passive: true });
+  window.addEventListener('resize', function(){ updateJump(); });
+  requestAnimationFrame(function(){ scrollGridToToday(); updateJump(); });
+  window.addEventListener('pageshow', function(ev){
+    if (ev.persisted){ loadCache(); renderAll(); requestAnimationFrame(updateJump); }
+  });
+})();
+</script>
+</body>
+</html>
