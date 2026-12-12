@@ -956,6 +956,16 @@ body.sheet-open .sheet-back{opacity:1;pointer-events:auto}
     if (!box) return;
     scrollBoxTo(box, box.scrollLeft + n * gridColW(), smooth);
   }
+  function gridEdgeState(){
+    var box = $('gridScroll'), out = { left: true, right: true };
+    if (!box) return out;
+    var ths = box.querySelectorAll('th[data-day]');
+    if (!ths.length) return out;
+    var c = box.getBoundingClientRect(), l = c.left + nameWpx();
+    out.left = ths[0].getBoundingClientRect().left >= l - 1;
+    out.right = ths[ths.length - 1].getBoundingClientRect().right <= c.right + 1;
+    return out;
+  }
   function visibleGridDays(){
     var box = $('gridScroll'), out = [];
     if (!box) return out;
@@ -1002,8 +1012,9 @@ body.sheet-open .sheet-back{opacity:1;pointer-events:auto}
     var isCur = (state.year === TODAY.y && state.month === TODAY.m);
     if (tb) tb.classList.toggle('on', canScroll && isCur && vis.indexOf(TODAY.d) >= 0);
     var prev = $('gridPrev'), next = $('gridNext');
-    if (prev) prev.disabled = box.scrollLeft <= 1;
-    if (next) next.disabled = box.scrollLeft >= maxL - 1;
+    var edges = gridEdgeState();
+    if (prev) prev.disabled = edges.left;
+    if (next) next.disabled = edges.right;
   }
 
   /* ---------- horizontal swipe guard ---------- */
