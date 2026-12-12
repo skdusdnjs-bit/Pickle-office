@@ -940,13 +940,16 @@ body.sheet-open .sheet-back{opacity:1;pointer-events:auto}
     if (smooth && box.scrollTo){ box.scrollTo({ left: target, behavior: 'smooth' }); }
     else { box.scrollLeft = target; }
   }
-  function scrollGridToDay(d, smooth){
+  function scrollGridToDay(d, smooth, align){
     var box = $('gridScroll');
     if (!box) return;
     var th = box.querySelector('th[data-day="' + d + '"]');
     if (!th) return;
     var r = th.getBoundingClientRect(), c = box.getBoundingClientRect();
-    scrollBoxTo(box, box.scrollLeft + (r.left - c.left) - nameWpx() - 1, smooth);
+    var target = (align === 'end')
+      ? box.scrollLeft + (r.right - c.right)
+      : box.scrollLeft + (r.left - c.left) - nameWpx() - 1;
+    scrollBoxTo(box, target, smooth);
   }
   function scrollGridByCols(n, smooth){
     var box = $('gridScroll');
@@ -985,6 +988,8 @@ body.sheet-open .sheet-back{opacity:1;pointer-events:auto}
     var box = $('gridScroll'), chips = $('jumpChips');
     if (!box || !chips) return;
     var vis = visibleGridDays();
+    var maxL = gridMaxLeft();
+    var canScroll = maxL > 1;
     var btns = chips.querySelectorAll('.jchip[data-from]');
     var best = -1, bestCnt = 0;
     for (var i = 0; i < btns.length; i++){
@@ -992,12 +997,11 @@ body.sheet-open .sheet-back{opacity:1;pointer-events:auto}
       for (var k = 0; k < vis.length; k++){ if (vis[k] >= f && vis[k] <= t) cnt++; }
       if (cnt > bestCnt){ bestCnt = cnt; best = i; }
     }
-    for (var j = 0; j < btns.length; j++){ btns[j].classList.toggle('on', j === best); }
+    for (var j = 0; j < btns.length; j++){ btns[j].classList.toggle('on', canScroll && bestCnt > 0 && j === best); }
     var tb = $('jumpToday');
     var isCur = (state.year === TODAY.y && state.month === TODAY.m);
-    if (tb) tb.classList.toggle('on', isCur && vis.indexOf(TODAY.d) >= 0);
+    if (tb) tb.classList.toggle('on', canScroll && isCur && vis.indexOf(TODAY.d) >= 0);
     var prev = $('gridPrev'), next = $('gridNext');
-    var maxL = gridMaxLeft();
     if (prev) prev.disabled = box.scrollLeft <= 1;
     if (next) next.disabled = box.scrollLeft >= maxL - 1;
   }
@@ -1514,7 +1518,12 @@ body.sheet-open .sheet-back{opacity:1;pointer-events:auto}
     if (t.closest('#addRoutine')){ openSheet('add'); return; }
 
     var jc = t.closest('.jchip[data-from]');
-    if (jc){ scrollGridToDay(+jc.getAttribute('data-from'), true); return; }
+    if (jc){
+      var jTo = +jc.getAttribute('data-to');
+      var atEnd = jTo >= daysInMonth(state.year, state.month);
+      scrollGridToDay(atEnd ? jTo : +jc.getAttribute('data-from'), true, atEnd ? 'end' : 'start');
+      return;
+    }
 
     if (t.closest('#jumpToday')){
       if (!(state.year === TODAY.y && state.month === TODAY.m)) setView(TODAY.y, TODAY.m);
