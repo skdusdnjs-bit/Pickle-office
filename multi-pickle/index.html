@@ -166,7 +166,7 @@ pre code{color:inherit;background:none;border:0;padding:0}
   display:flex;align-items:center;gap:8px;background:var(--code-bg);border-radius:10px;
   padding:10px 12px;margin:8px 0
 }
-.cmd code{flex:1;color:var(--code-ink);font-size:12.5px;overflow:auto;white-space:nowrap}
+.cmd code{flex:1;color:var(--code-ink);background:none;border:0;padding:0;font-size:12.5px;overflow:auto;white-space:nowrap}
 .copy{
   flex:0 0 auto;font-size:11.5px;font-weight:700;color:#cfe4f7;background:rgba(255,255,255,.1);
   border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:4px 9px;cursor:pointer
@@ -297,7 +297,7 @@ footer a{color:var(--muted);text-decoration:underline}
   <h2>3단계로 끝내기</h2>
   <ol class="steps">
     <li>
-      <b>① 앱플레이어에 피클을 2개 준비합니다</b>
+      <b>앱플레이어에 피클을 2개 준비합니다</b>
       <p class="small">앱플레이어 안에서 <b>피클 안드로이드 앱을 설치하고 로그인</b>해 둡니다. 두 번째 피클은 새 인스턴스를 하나 더 만들어 그 안에서 <b>다른 계정</b>으로 로그인하세요.</p>
 
       <div class="grid2">
@@ -320,13 +320,13 @@ footer a{color:var(--muted);text-decoration:underline}
     </li>
 
     <li>
-      <b>② 두 파일을 같은 폴더에 둡니다</b>
+      <b>두 파일을 같은 폴더에 둡니다</b>
       <p class="small">예: <code>C:\Users\내이름\Desktop\피클런처\</code><br>
       이 폴더에 <code>run-pickle-dual.bat</code>과 <code>pickle-dual-launcher.ps1</code>을 함께 둡니다. 폴더 이름에 한글이 있어도 됩니다.</p>
     </li>
 
     <li>
-      <b>③ run-pickle-dual.bat 더블클릭</b>
+      <b>run-pickle-dual.bat 더블클릭</b>
       <p class="small">검은 콘솔 창이 잠깐 뜨면서 설치된 앱을 찾고, 두 개를 켜고, 창을 좌우에 맞춥니다. 처음 한 번은 앱 로딩 때문에 30초쯤 걸릴 수 있습니다.</p>
       <pre><code>============================================================
  피클 2개 동시 실행 런처
