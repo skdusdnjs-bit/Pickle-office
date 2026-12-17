@@ -290,7 +290,7 @@ function Find-LdPlayerExe {
   $drive = $env:SystemDrive
   if ([string]::IsNullOrWhiteSpace($drive)) { $drive = 'C:' }
 
-  $suffixes = @('LDPlayer9', 'LDPlayer64', 'LDPlayer4.0', 'LDPlayer4', 'LDPlayer')
+  $suffixes = @('LDPlayer14', 'LDPlayer9', 'LDPlayer64', 'LDPlayer4.0', 'LDPlayer4', 'LDPlayer')
   foreach ($s in $suffixes) {
     Add-Found $found (Join-Path $drive ("LDPlayer\$s\dnplayer.exe"))
     if ($env:ProgramFiles) { Add-Found $found (Join-Path $env:ProgramFiles ("LDPlayer\$s\dnplayer.exe")) }
