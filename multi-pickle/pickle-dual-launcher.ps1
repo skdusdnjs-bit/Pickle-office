@@ -386,12 +386,13 @@ function Get-BlueStacksInstances {
 
 function Find-PickleDesktop {
   $result = New-Object System.Collections.Generic.List[object]
+  $excludeRe = '(?i)피클모아|picklemoa|moa|unins|uninstall|setup|update|crash|report|helper|squirrel|elevate|notification'
 
   # (1) 시작 메뉴에 등록된 앱 (스토어/ MSIX 형태 포함)
   try {
     $startApps = Get-StartApps -ErrorAction Stop
     foreach ($a in $startApps) {
-      if ($a.Name -match '피클|Pickle') {
+      if ($a.Name -match '피클|Pickle' -and $a.Name -notmatch $excludeRe -and [string]$a.AppID -notmatch $excludeRe) {
         if ([string]$a.AppID -like '*!*') {
           $result.Add([pscustomobject]@{ Kind = 'appx'; AppId = [string]$a.AppID; Name = [string]$a.Name; Exe = '' }) | Out-Null
         }
@@ -402,7 +403,7 @@ function Find-PickleDesktop {
   # (2) 바로가기
   foreach ($t in (Get-ShortcutTargets '피클|Pickle')) {
     $leaf = Split-Path $t -Leaf
-    if ($leaf -notmatch '(?i)unins|uninstall|setup|update') {
+    if ($t -notmatch $excludeRe -and $leaf -notmatch $excludeRe) {
       $result.Add([pscustomobject]@{ Kind = 'exe'; AppId = ''; Name = $leaf; Exe = $t }) | Out-Null
     }
   }
@@ -422,7 +423,7 @@ function Find-PickleDesktop {
       $files = Get-ChildItem -LiteralPath $root.Path -Filter '*ickle*.exe' -Recurse -Depth $root.Depth -File -ErrorAction SilentlyContinue
     } catch { continue }
     foreach ($f in $files) {
-      if ($f.Name -match '(?i)unins|uninstall|setup|update|crash|report|helper|squirrel|elevate|notification') { continue }
+      if ($f.Name -match $excludeRe -or $f.FullName -match '(?i)피클모아|picklemoa|moa') { continue }
       $result.Add([pscustomobject]@{ Kind = 'exe'; AppId = ''; Name = $f.Name; Exe = $f.FullName }) | Out-Null
     }
   }
@@ -431,7 +432,7 @@ function Find-PickleDesktop {
   $map = Get-RunningProcessIndex
   foreach ($p in $map.Values) {
     if ($p.Name -match '(?i)pickle' -and $p.Path) {
-      if ($p.Path -notmatch '(?i)unins|update|setup') {
+      if ($p.Path -notmatch $excludeRe -and $p.Name -notmatch $excludeRe) {
         $result.Add([pscustomobject]@{ Kind = 'exe'; AppId = ''; Name = $p.Name; Exe = $p.Path }) | Out-Null
       }
     }
@@ -543,10 +544,12 @@ function Test-AppEntry {
   $kind = [string]$App.kind
   if ($kind -eq 'appx') {
     if ([string]::IsNullOrWhiteSpace([string]$App.appId)) { return 'appId 가 없습니다.' }
+    if ([string]$App.appId -match '(?i)피클모아|picklemoa|moa') { return '비공식 앱(피클모아)이 저장되어 있어 다시 찾습니다.' }
     return ''
   }
   $exe = [string]$App.exe
   if ([string]::IsNullOrWhiteSpace($exe)) { return ('실행 파일 경로(exe)가 비어 있습니다. - ' + [string]$App.label) }
+  if ($exe -match '(?i)피클모아|picklemoa|moa') { return ('비공식 앱(피클모아)이 저장되어 있어 다시 찾습니다: ' + $exe) }
   if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { return ('실행 파일이 없습니다: ' + $exe) }
   return ''
 }
