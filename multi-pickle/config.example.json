@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "note": "예시 파일입니다. 실제로는 run-pickle-dual.bat 을 처음 실행할 때 이 폴더에 config.json 이 자동으로 만들어지고, 그 파일을 고치면 됩니다.",
+  "split": 2,
+  "windowWaitSeconds": 60,
+  "apps": [
+    {
+      "order": 1,
+      "label": "피클 PC 앱",
+      "kind": "exe",
+      "exe": "C:\\Users\\me\\AppData\\Local\\Programs\\Pickle\\Pickle.exe",
+      "appId": "",
+      "args": [],
+      "slot": 0,
+      "instance": "",
+      "processName": "Pickle.exe",
+      "titleMatch": "피클|Pickle"
+    },
+    {
+      "order": 2,
+      "label": "LD플레이어 1번째",
+      "kind": "ldplayer",
+      "exe": "C:\\LDPlayer\\LDPlayer9\\dnplayer.exe",
+      "appId": "",
+      "args": ["index=0"],
+      "slot": 0,
+      "instance": "",
+      "processName": "dnplayer.exe",
+      "titleMatch": ""
+    }
+  ]
+}

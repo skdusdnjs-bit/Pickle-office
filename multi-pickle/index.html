@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1626">
+<meta name="description" content="피클을 PC에서 2개 이상 나란히 띄우는 무료 런처. 공식 Windows 앱 + 안드로이드 앱플레이어, 또는 앱플레이어 멀티 인스턴스 2개를 더블클릭 한 번으로 좌우에 딱 맞춰 배치합니다.">
+<title>피클 2개 동시에 — 무료 PC 런처</title>
+<style>
+:root{
+  --bg:#0a1420;
+  --bg2:#0d1b2b;
+  --panel:#ffffff;
+  --ink:#0e1b2a;
+  --ink2:#3b4c60;
+  --muted:#6b7c91;
+  --line:#dfe8f1;
+  --line2:#c9d8e6;
+  --ice:#2f8fd0;
+  --ice2:#57b0e8;
+  --ice-soft:#eaf4fc;
+  --mint:#0f9d7a;
+  --warn:#b45309;
+  --warn-soft:#fff7e6;
+  --danger:#b42318;
+  --code-bg:#0f2135;
+  --code-ink:#dbeafe;
+  --shadow:0 1px 2px rgba(10,30,50,.06), 0 18px 40px -26px rgba(10,30,50,.55);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#070f18;
+    --bg2:#0a1622;
+    --panel:#0f1d2c;
+    --ink:#e8f1f9;
+    --ink2:#b7c8d8;
+    --muted:#8ba0b5;
+    --line:#1c2f43;
+    --line2:#27405a;
+    --ice:#4aa8e4;
+    --ice2:#6cc0f2;
+    --ice-soft:#12293d;
+    --mint:#35c79b;
+    --warn:#f0b45c;
+    --warn-soft:#2a2113;
+    --danger:#ff8a7d;
+    --code-bg:#0a1a2a;
+    --code-ink:#cfe4f7;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 40px -26px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(87,176,232,.22), transparent 62%),
+    radial-gradient(900px 480px at 92% 4%, rgba(47,143,208,.18), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 42%, var(--bg2) 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Roboto,"Noto Sans KR",sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  -webkit-text-size-adjust:100%;
+  word-break:keep-all;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 72px}
+a{color:var(--ice);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- hero ---------- */
+header.hero{padding:54px 0 30px;color:#eaf4fc}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:700;letter-spacing:.02em;
+  background:rgba(105,192,242,.16);border:1px solid rgba(105,192,242,.34);
+  color:#bfe4fb;padding:5px 12px;border-radius:999px;
+}
+.hero h1{margin:16px 0 10px;font-size:31px;line-height:1.28;letter-spacing:-.025em;font-weight:800}
+.hero h1 em{font-style:normal;color:#8fd3f7}
+.hero p{margin:0;color:#a9c4d8;font-size:14.5px;max-width:640px}
+.hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .badges span{
+  font-size:12px;font-weight:700;color:#d6ebfa;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  padding:6px 11px;border-radius:10px;
+}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px;margin:16px 0;
+}
+.card > h2{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}
+.card > .lead{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+h3{font-size:15px;margin:22px 0 8px;letter-spacing:-.01em}
+h3:first-child{margin-top:0}
+p{margin:0 0 12px;color:var(--ink2)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* ---------- flow ---------- */
+.flow{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:720px){ .flow{grid-template-columns:repeat(3,1fr)} }
+.flow .step{
+  border:1px solid var(--line);border-radius:13px;padding:14px;background:var(--ice-soft);
+}
+.flow .step .n{
+  display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;
+  background:var(--ice);color:#fff;font-size:12.5px;font-weight:800;margin-bottom:8px;
+}
+.flow .step b{display:block;font-size:13.5px;margin-bottom:3px}
+.flow .step span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block}
+
+/* ---------- download ---------- */
+.dl{border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.dl .row{
+  display:flex;align-items:center;gap:12px;padding:13px 15px;border-top:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.dl .row:first-child{border-top:0;background:var(--ice-soft)}
+.dl .row .name{font-weight:700;font-size:13.5px}
+.dl .row .desc{font-size:12.5px;color:var(--muted)}
+.dl .row .grow{flex:1 1 220px;min-width:0}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;justify-content:center;
+  font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:10px;
+  border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;
+  text-decoration:none;white-space:nowrap;
+}
+.btn:hover{text-decoration:none;border-color:var(--ice)}
+.btn.primary{
+  background:linear-gradient(160deg,var(--ice2),var(--ice));color:#fff;border-color:transparent;
+  box-shadow:0 8px 18px -12px rgba(47,143,208,.9);
+}
+.btn.big{padding:12px 20px;font-size:14.5px}
+.size{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- steps ---------- */
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps > li{
+  position:relative;padding:0 0 20px 42px;counter-increment:s;border-left:2px dashed var(--line2);margin-left:13px;
+}
+ol.steps > li:last-child{border-left-color:transparent;padding-bottom:0}
+ol.steps > li::before{
+  content:counter(s);position:absolute;left:-14px;top:-2px;
+  width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+  background:var(--ice);color:#fff;font-size:12.5px;font-weight:800;
+}
+ol.steps > li > b{display:block;font-size:14.5px;margin-bottom:5px;letter-spacing:-.01em}
+
+/* ---------- code ---------- */
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding",monospace}
+:not(pre) > code{
+  background:var(--ice-soft);border:1px solid var(--line);border-radius:6px;
+  padding:1px 5px;font-size:12.5px;color:var(--ink);
+}
+pre{
+  background:var(--code-bg);color:var(--code-ink);border-radius:12px;
+  padding:14px 15px;overflow:auto;font-size:12.5px;line-height:1.7;margin:10px 0;
+}
+pre code{color:inherit;background:none;border:0;padding:0}
+.cmd{
+  display:flex;align-items:center;gap:8px;background:var(--code-bg);border-radius:10px;
+  padding:10px 12px;margin:8px 0
+}
+.cmd code{flex:1;color:var(--code-ink);font-size:12.5px;overflow:auto;white-space:nowrap}
+.copy{
+  flex:0 0 auto;font-size:11.5px;font-weight:700;color:#cfe4f7;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:4px 9px;cursor:pointer
+}
+.copy:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- callouts ---------- */
+.note{
+  border:1px solid var(--line);border-left:3px solid var(--ice);border-radius:10px;
+  background:var(--ice-soft);padding:12px 14px;font-size:13px;color:var(--ink2);margin:14px 0;
+}
+.note.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.note b{color:var(--ink)}
+
+/* ---------- table ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.tbl th,.tbl td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:12px;color:var(--muted);font-weight:700;background:transparent}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- misc ---------- */
+.grid2{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:720px){ .grid2{grid-template-columns:1fr 1fr} }
+.pill{
+  display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;
+  background:var(--ice-soft);color:var(--ice);border:1px solid var(--line);
+}
+.pill.ok{color:var(--mint);border-color:rgba(15,157,122,.35)}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9}
+footer a{color:var(--muted);text-decoration:underline}
+.kv{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">❄ 멀티 피클 런처 · 무료</span>
+  <h1>피클 <em>2개</em>를 PC에서<br>왼쪽·오른쪽에 나란히</h1>
+  <p>공식 피클 Windows 앱 하나와 안드로이드 앱플레이어 하나, 또는 앱플레이어 멀티 인스턴스 2개를 더블클릭 한 번으로 화면에 딱 맞춰 배치합니다. 피클모아 같은 유료 라이선스가 필요 없습니다.</p>
+  <div class="badges">
+    <span>무료 · 라이선스 없음</span>
+    <span>공식 앱만 사용</span>
+    <span>설치 3분</span>
+    <span>창 좌우 자동 정렬</span>
+  </div>
+</header>
+
+<section class="card">
+  <h2>이 런처가 하는 일</h2>
+  <p class="lead">프로그램을 새로 설치하는 게 아니라, 이미 설치된 앱을 “두 개 켜고 자리만 잡아 주는” 작은 스크립트입니다.</p>
+  <div class="flow">
+    <div class="step">
+      <span class="n">1</span>
+      <b>앱 두 개를 찾아서</b>
+      <span>LD플레이어·블루스택·피클 PC 앱이 어디에 설치돼 있는지 자동으로 찾습니다. 한 번 찾으면 <code>config.json</code>에 저장해 다음부터 바로 씁니다.</span>
+    </div>
+    <div class="step">
+      <span class="n">2</span>
+      <b>없는 것만 켜고</b>
+      <span>이미 떠 있는 창은 새로 켜지 않습니다. 중복 실행으로 인스턴스가 꼬이지 않습니다.</span>
+    </div>
+    <div class="step">
+      <span class="n">3</span>
+      <b>작업 표시줄을 뺀 화면에</b>
+      <span>주 모니터의 작업 영역을 정확히 반으로 나눠 왼쪽 50% / 오른쪽 50%에 맞춥니다. 고해상도(DPI) 배율에서도 어긋나지 않습니다.</span>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="download">
+  <h2>내려받기</h2>
+  <p class="lead">아래 두 파일은 <b>반드시 같은 폴더</b>에 있어야 합니다. 귀찮으면 zip 하나만 받아서 압축을 풀어도 됩니다.</p>
+
+  <div class="dl">
+    <div class="row">
+      <div class="grow">
+        <div class="name">pickle-dual.zip <span class="pill">일괄 다운로드</span></div>
+        <div class="desc">두 파일 + 사용법 메모가 들어 있는 압축 파일. 압축을 풀고 <code>run-pickle-dual.bat</code>을 더블클릭하세요.</div>
+      </div>
+      <a class="btn primary big" href="./pickle-dual.zip" download>zip 받기</a>
+    </div>
+    <div class="row">
+      <div class="grow">
+        <div class="name">run-pickle-dual.bat <span class="size" data-size="./run-pickle-dual.bat"></span></div>
+        <div class="desc">더블클릭으로 실행하는 파일. PowerShell을 안전하게 호출합니다. (영문/ASCII로 작성해 콘솔에서 안 깨집니다)</div>
+      </div>
+      <a class="btn" href="./run-pickle-dual.bat" download>받기</a>
+    </div>
+    <div class="row">
+      <div class="grow">
+        <div class="name">pickle-dual-launcher.ps1 <span class="size" data-size="./pickle-dual-launcher.ps1"></span></div>
+        <div class="desc">실제 동작을 담은 스크립트. 한글이 깨지지 않도록 UTF-8(BOM)로 저장돼 있습니다.</div>
+      </div>
+      <a class="btn" href="./pickle-dual-launcher.ps1" download>받기</a>
+    </div>
+    <div class="row">
+      <div class="grow">
+        <div class="name">config.example.json</div>
+        <div class="desc">경로를 직접 적고 싶을 때 참고하는 설정 예시. (실제로는 첫 실행 때 <code>config.json</code>이 자동으로 만들어집니다)</div>
+      </div>
+      <a class="btn" href="./config.example.json" download>받기</a>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <b>Windows SmartScreen “PC 보호” 창이 뜨면</b><br>
+    내려받은 배치 파일은 서명이 없어서 윈도우가 한 번 막습니다. 창의 <b>추가 정보</b> → <b>실행</b>을 누르면 됩니다.
+    브라우저가 “위험할 수 있는 파일”이라고 물으면 <b>유지</b>를 고르세요.
+    이 파일이 무엇을 하는지는 아래 <a href="#safe">안전 안내</a>와 <a href="https://github.com/skdusdnjs-bit/Pickle-office/tree/main/multi-pickle" target="_blank" rel="noopener">깃허브 소스</a>에서 그대로 확인할 수 있습니다.
+  </div>
+</section>
+
+<section class="card">
+  <h2>준비물</h2>
+  <table class="tbl">
+    <tr><th>항목</th><th>필요한 것</th></tr>
+    <tr><td>윈도우</td><td>Windows 10 / 11 (64비트). PowerShell 5.1은 윈도우에 기본으로 들어 있습니다.</td></tr>
+    <tr><td>앱플레이어</td><td>LD플레이어 또는 블루스택 5 중 하나. (없으면 먼저 설치)</td></tr>
+    <tr><td>피클 계정</td><td>두 개의 피클을 띄우려면 계정도 두 개가 필요합니다. 앱마다 다른 계정으로 로그인하세요.</td></tr>
+    <tr><td>권한</td><td>관리자 권한은 필요 없습니다. 단, 앱플레이어를 관리자 권한으로 켰다면 런처도 관리자 권한으로 실행해야 창을 잡을 수 있습니다.</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>3단계로 끝내기</h2>
+  <ol class="steps">
+    <li>
+      <b>① 앱플레이어에 피클을 2개 준비합니다</b>
+      <p class="small">앱플레이어 안에서 <b>피클 안드로이드 앱을 설치하고 로그인</b>해 둡니다. 두 번째 피클은 새 인스턴스를 하나 더 만들어 그 안에서 <b>다른 계정</b>으로 로그인하세요.</p>
+
+      <div class="grid2">
+        <div>
+          <h3>LD플레이어</h3>
+          <p class="small">LD플레이어 설치 폴더의 <code>LDMultiPlayer.exe</code>(멀티 인스턴스 관리자)를 열고 <b>새 인스턴스</b>를 한 개 추가합니다.<br>
+          런처는 <code>dnplayer.exe index=0</code> / <code>index=1</code>로 첫 번째·두 번째 인스턴스를 켭니다.</p>
+        </div>
+        <div>
+          <h3>블루스택 5</h3>
+          <p class="small"><b>멀티 인스턴스 관리자</b>에서 인스턴스를 하나 더 만듭니다.<br>
+          런처는 <code>C:\ProgramData\BlueStacks_nxt\bluestacks.conf</code>에서 실제 인스턴스 이름(Pie64, Nougat32 …)을 읽어 <code>--instance 이름</code>으로 켭니다.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>피클 공식 PC 앱을 쓰는 방법이 더 가볍습니다.</b><br>
+        피클은 윈도우 앱도 있습니다(<a href="https://pickle.com" target="_blank" rel="noopener">pickle.com</a> → Windows용 앱 다운로드, Windows 11 24H2 이상). 이 앱이 설치돼 있으면 런처가 <b>피클 PC 앱 + 앱플레이어 1개</b> 조합을 자동으로 추천합니다. 앱을 하나만 켜면 되니 메모리도 덜 씁니다.
+      </div>
+    </li>
+
+    <li>
+      <b>② 두 파일을 같은 폴더에 둡니다</b>
+      <p class="small">예: <code>C:\Users\내이름\Desktop\피클런처\</code><br>
+      이 폴더에 <code>run-pickle-dual.bat</code>과 <code>pickle-dual-launcher.ps1</code>을 함께 둡니다. 폴더 이름에 한글이 있어도 됩니다.</p>
+    </li>
+
+    <li>
+      <b>③ run-pickle-dual.bat 더블클릭</b>
+      <p class="small">검은 콘솔 창이 잠깐 뜨면서 설치된 앱을 찾고, 두 개를 켜고, 창을 좌우에 맞춥니다. 처음 한 번은 앱 로딩 때문에 30초쯤 걸릴 수 있습니다.</p>
+      <pre><code>============================================================
+ 피클 2개 동시 실행 런처
+============================================================
+ * 설치된 앱을 찾는 중... (처음 한 번만, 몇 초 걸립니다)
+ [완료] 4개 항목을 찾았습니다.
+ [완료] 설정을 저장했습니다: ...\config.json
+
+ 배치 계획 (2분할)
+ 1) 왼쪽 : 피클 PC 앱
+        C:\...\Pickle.exe
+ 2) 오른쪽 : LD플레이어 1번째
+        C:\LDPlayer\LDPlayer9\dnplayer.exe index=0
+
+ [완료] 피클 PC 앱 창을 1번 자리에 맞췄습니다.
+ [완료] LD플레이어 1번째 창을 2번 자리에 맞췄습니다.</code></pre>
+    </li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>실행 뒤에 알아 두면 좋은 것</h2>
+  <table class="tbl">
+    <tr><th>하고 싶은 것</th><th>방법</th></tr>
+    <tr><td>그냥 다시 정렬</td><td>런처를 또 더블클릭하면 됩니다. 이미 떠 있는 창은 새로 켜지 않고 위치만 다시 맞춥니다.</td></tr>
+    <tr><td>앱 다시 고르기</td><td><code>run-pickle-dual.bat setup</code> — 찾은 앱 목록에서 번호로 고르거나, 경로를 직접 입력할 수 있습니다.</td></tr>
+    <tr><td>찾은 앱 보기</td><td><code>run-pickle-dual.bat list</code></td></tr>
+    <tr><td>3분할 / 4분할</td><td><code>run-pickle-dual.bat 3</code> · <code>run-pickle-dual.bat 4</code><br><span class="muted small">3분할은 세로 3칸, 4분할은 2×2입니다. 앱이 3~4개 필요합니다.</span></td></tr>
+    <tr><td>바로가기 만들기</td><td><code>run-pickle-dual.bat</code>을 마우스 오른쪽 클릭 → <b>보내기 → 바탕 화면에 바로 가기 만들기</b>.</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>경로가 다르거나 앱을 직접 지정하고 싶을 때</h2>
+  <p>첫 실행 때 만들어진 <code>config.json</code>을 메모장으로 열면 됩니다. <b>exe 경로만 바꿔도 바로 동작합니다.</b></p>
+  <div class="cmd"><code>notepad "%USERPROFILE%\Desktop\피클런처\config.json"</code><button class="copy" data-copy="notepad &quot;%USERPROFILE%\Desktop\피클런처\config.json&quot;">복사</button></div>
+  <pre><code>{
+  "version": 1,
+  "split": 2,
+  "windowWaitSeconds": 60,
+  "apps": [
+    { "order": 1, "label": "피클 PC 앱", "kind": "exe",
+      "exe": "C:\\Users\\me\\AppData\\Local\\Programs\\Pickle\\Pickle.exe",
+      "args": [], "processName": "Pickle.exe", "titleMatch": "피클|Pickle" },
+
+    { "order": 2, "label": "LD플레이어 1번째", "kind": "ldplayer",
+      "exe": "C:\\LDPlayer\\LDPlayer9\\dnplayer.exe",
+      "args": ["index=0"], "slot": 0, "processName": "dnplayer.exe" }
+  ]
+}</code></pre>
+  <div class="scroll">
+    <table class="tbl">
+      <tr><th>항목</th><th>설명</th></tr>
+      <tr><td><code>kind</code></td><td><code>exe</code> 일반 프로그램 · <code>ldplayer</code> LD플레이어 · <code>bluestacks</code> 블루스택 · <code>appx</code> 시작 메뉴(스토어) 앱 · <code>generic</code> 그 외</td></tr>
+      <tr><td><code>exe</code></td><td>실행 파일 전체 경로. <code>\</code>는 두 번(<code>\\</code>) 씁니다.</td></tr>
+      <tr><td><code>args</code></td><td>실행 인자. LD플레이어는 <code>index=0</code>/<code>index=1</code>, 블루스택은 <code>--instance 이름</code>.</td></tr>
+      <tr><td><code>slot</code></td><td>LD플레이어 인스턴스 번호(0부터). 다른 앱은 0으로 두면 됩니다.</td></tr>
+      <tr><td><code>processName</code></td><td>창을 찾을 때 쓰는 프로세스 이름. 앱이 다르게 뜨면 여기를 실제 이름으로 바꾸세요.</td></tr>
+      <tr><td><code>split</code></td><td>2(좌우) · 3(세 칸) · 4(2×2). <code>apps</code> 개수와 맞춰 주세요.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>안 될 때</h2>
+  <table class="tbl">
+    <tr><th>증상</th><th>해결</th></tr>
+    <tr><td>“창을 찾지 못했습니다”</td><td>앱이 실제로 켜졌는지 작업 표시줄을 확인하세요. 앱플레이어를 관리자 권한으로 켰다면 런처도 관리자 권한으로 실행하세요. 그래도 안 되면 <code>config.json</code>의 <code>processName</code>을 실제 프로세스 이름으로 바꿔 주세요.</td></tr>
+    <tr><td>창이 하나만 잡힘</td><td>앱플레이어 멀티 인스턴스가 2개인지 확인하세요. LD플레이어는 <code>LDMultiPlayer</code>, 블루스택은 멀티 인스턴스 관리자에서 추가합니다. 또는 <code>run-pickle-dual.bat setup</code>으로 직접 고르세요.</td></tr>
+    <tr><td>두 창이 겹쳐 보임</td><td>앱이 창 크기를 스스로 되돌리는 경우입니다. 런처를 한 번 더 실행하면 다시 맞춥니다. 앱플레이어 설정에서 “창 크기 기억” 같은 옵션을 끄면 덜합니다.</td></tr>
+    <tr><td>콘솔 한글이 깨짐</td><td>윈도우 10 이전이거나 콘솔 글꼴이 한글을 못 그리는 경우입니다. 윈도우 설정 → 시간 및 언어 → 언어에서 <b>한국어</b>가 기본인지 확인하세요. 런처 자체는 콘솔 코드페이지를 UTF-8로 맞추고 실행합니다.</td></tr>
+    <tr><td>“PC 보호” 창</td><td><b>추가 정보 → 실행</b>. 서명이 없는 배치 파일이라 한 번 뜨는 안내입니다.</td></tr>
+    <tr><td>실행 정책(ExecutionPolicy) 오류</td><td>이 배치 파일을 쓰면 자동으로 <code>-ExecutionPolicy Bypass</code>로 실행되므로 뜨지 않습니다. <code>.ps1</code>을 직접 실행하지 마세요.</td></tr>
+    <tr><td>앱 경로를 못 찾음</td><td><code>run-pickle-dual.bat list</code>로 찾은 목록을 확인하고, 없으면 <code>setup</code>에서 <code>d</code>를 입력해 경로를 직접 넣으세요.</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>피클모아와 무엇이 다른가요</h2>
+  <div class="scroll">
+    <table class="tbl">
+      <tr><th></th><th>이 런처</th><th>유료 멀티 프로그램</th></tr>
+      <tr><td>비용</td><td>무료</td><td>정품 라이선스 결제(만료되면 다시 결제)</td></tr>
+      <tr><td>쓰는 앱</td><td>공식 피클 PC 앱과 공식 앱플레이어</td><td>프로그램이 앱을 대신 실행·조작</td></tr>
+      <tr><td>하는 일</td><td>앱 실행 + 창 위치 정렬</td><td>여러 인스턴스 실행·관리, 매크로류 기능</td></tr>
+      <tr><td>계정 위험</td><td>직접 로그인, 자동 조작 없음</td><td>자동 조작 기능에 따라 계정 정책 위험이 있음</td></tr>
+      <tr><td>업데이트</td><td>앱이 스스로 업데이트해도 그대로 동작</td><td>앱 구조가 바뀌면 프로그램도 업데이트 필요</td></tr>
+    </table>
+  </div>
+  <p class="small muted">이 런처는 대신 로그인·결제·자동 입력을 하지 않습니다. 창을 띄우고 자리만 잡습니다.</p>
+</section>
+
+<section class="card" id="safe">
+  <h2>안전 안내</h2>
+  <p>이 런처는 두 개의 텍스트 파일입니다. 설치 프로그램이 아니고, 윈도우에 무언가를 등록하지도 않습니다.</p>
+  <table class="tbl">
+    <tr><td>하는 일</td><td>설치된 앱 찾기 → 앱 실행 → <code>MoveWindow</code>로 창 위치·크기 지정. 그게 전부입니다.</td></tr>
+    <tr><td>안 하는 일</td><td>인터넷 전송, 계정 정보 수집, 레지스트리 쓰기, 자동 로그인·결제, 파일 삭제. <code>config.json</code> 하나만 이 폴더에 만듭니다.</td></tr>
+    <tr><td>확인 방법</td><td>받은 <code>.ps1</code>을 메모장으로 열어 그대로 읽어 볼 수 있습니다. <a href="https://github.com/skdusdnjs-bit/Pickle-office/tree/main/multi-pickle" target="_blank" rel="noopener">깃허브 소스</a>와 같은 파일입니다.</td></tr>
+    <tr><td>되돌리기</td><td>폴더째 지우면 끝입니다. 앱플레이어·피클 앱에는 아무 변화가 없습니다.</td></tr>
+  </table>
+</section>
+
+<footer>
+  <b>얼음왕자 합동 비서실</b> · 피클 멀티 런처<br>
+  <a href="../">← 비서실로 돌아가기</a> · <a href="https://github.com/skdusdnjs-bit/Pickle-office" target="_blank" rel="noopener">GitHub 저장소</a><br>
+  만든 사람: 왕자님오신날
+</footer>
+
+</div>
+<script>
+// 파일 크기 표시 (HEAD 요청이 실패하면 조용히 생략)
+(function () {
+  var nodes = document.querySelectorAll('[data-size]');
+  Array.prototype.forEach.call(nodes, function (el) {
+    var url = el.getAttribute('data-size');
+    fetch(url, { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) { return; }
+      var len = r.headers.get('content-length');
+      if (!len) { return; }
+      var kb = Math.round(parseInt(len, 10) / 1024);
+      el.textContent = '· ' + (kb < 1 ? '1KB 미만' : kb + 'KB');
+    }).catch(function () { });
+  });
+
+  // 명령 복사 버튼
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy') || '';
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '복사됨';
+        setTimeout(function () { btn.textContent = old; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
